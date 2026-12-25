@@ -28,7 +28,7 @@ import { queryTabsWithoutAccessPrompt } from "./tabs-without-access-prompt"
 
 const log = createLogger("background/translation-signal")
 
-// Tabs Read Frog does not run in (browser pages, the store) have no receiver,
+// Tabs Read Yuri does not run in (browser pages, the store) have no receiver,
 // so this failing is routine and kept out of the local log.
 function notifyPageTranslationStateChanged(tabId: number, enabled: boolean) {
   void sendMessage("notifyTranslationStateChanged", { enabled }, tabId).catch((error) =>

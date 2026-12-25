@@ -13,19 +13,9 @@ import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { i18n } from "@/utils/i18n"
 
 const mocks = vi.hoisted(() => ({
-  save: vi.fn<(...args: any[]) => any>(),
   sendMessage: vi.fn<(...args: any[]) => any>(),
   toastAdd: vi.fn<(...args: any[]) => any>(),
   track: vi.fn<(...args: any[]) => any>(),
-}))
-
-vi.mock(
-  "@/hooks/use-maimemo-connected",
-  () => import("@/hooks/__tests__/use-maimemo-connected-stub"),
-)
-
-vi.mock("@/components/custom-action/use-save-to-notebase", () => ({
-  useSaveToNotebase: () => ({ save: mocks.save, isSaving: false }),
 }))
 
 vi.mock("@/utils/message", () => ({
@@ -56,7 +46,7 @@ function createAction(
     name: "Dictionary",
     enabled: true,
     icon: "tabler:book-2",
-    providerId: "read-frog-ai:gpt-6-luna",
+    providerId: "openai-default",
     systemPrompt: "system",
     prompt: "prompt",
     outputSchema: [
@@ -73,6 +63,15 @@ function createAction(
         description: "",
       },
     ],
+    anki: {
+      enabled: true,
+      deckName: "Read Yuri",
+      modelName: "Basic",
+      mappings: [
+        { fieldId: "field-term", ankiField: "Front" },
+        { fieldId: "field-definition", ankiField: "Back" },
+      ],
+    },
     ...overrides,
   }
 }
@@ -100,6 +99,7 @@ function createStoreWithAction(action?: SelectionToolbarCustomAction) {
   const config = structuredClone(DEFAULT_CONFIG)
   config.selectionToolbar.customActions = action ? [action] : []
   config.selectionToolbar.noteSuggestion.actionId = action?.id ?? "default-dictionary"
+  config.connectedApps.anki.connected = true
   store.set(configAtom, config)
   return store
 }
@@ -134,7 +134,9 @@ function clickSave() {
 describe("NoteSuggestionCard", () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mocks.save.mockResolvedValue("saved")
+    mocks.sendMessage.mockImplementation(async (type: string) =>
+      type === "saveToConnectedApp" ? { ok: true, saved: 1, duplicates: 0 } : undefined,
+    )
   })
 
   it("saves to the action's default app, and says so", async () => {
@@ -145,7 +147,7 @@ describe("NoteSuggestionCard", () => {
       saveDestination: "anki",
       anki: {
         enabled: true,
-        deckName: "Read Frog",
+        deckName: "Read Yuri",
         modelName: "Basic",
         mappings: [
           { fieldId: "field-term", ankiField: "Front" },
@@ -172,7 +174,7 @@ describe("NoteSuggestionCard", () => {
       expect(mocks.sendMessage).toHaveBeenCalledWith("saveToConnectedApp", {
         payload: expect.objectContaining({
           app: "anki",
-          deckName: "Read Frog",
+          deckName: "Read Yuri",
           notes: [{ fields: { Front: "ephemeral", Back: "lasting a very short time" } }],
         }),
       }),
@@ -180,7 +182,6 @@ describe("NoteSuggestionCard", () => {
     expect(
       await screen.findByRole("button", { name: i18n.t("noteSuggestion.savedTo.anki") }),
     ).toBeDisabled()
-    expect(mocks.save).not.toHaveBeenCalled()
   })
 
   // The hub shows the same card: Save goes to the action's default app there too, and the save
@@ -193,7 +194,7 @@ describe("NoteSuggestionCard", () => {
       saveDestination: "anki",
       anki: {
         enabled: true,
-        deckName: "Read Frog",
+        deckName: "Read Yuri",
         modelName: "Basic",
         mappings: [
           { fieldId: "field-term", ankiField: "Front" },
@@ -244,64 +245,9 @@ describe("NoteSuggestionCard", () => {
         destination: "anki",
       }),
     )
-    expect(mocks.save).not.toHaveBeenCalled()
   })
 
-  it("shows the notes saved when a failed app save goes to the Notebase instead", async () => {
-    mocks.sendMessage.mockImplementation(async (type: string) =>
-      type === "saveToConnectedApp"
-        ? { ok: false, error: { kind: "unavailable", reason: "not_running" } }
-        : undefined,
-    )
-    const action = createAction({
-      saveDestination: "anki",
-      anki: {
-        enabled: true,
-        deckName: "Read Frog",
-        modelName: "Basic",
-        mappings: [{ fieldId: "field-term", ankiField: "Front" }],
-      },
-    })
-    const store = createStoreWithAction(action)
-    const config = store.get(configAtom)
-    store.set(configAtom, {
-      ...config,
-      connectedApps: {
-        ...config.connectedApps,
-        anki: { ...config.connectedApps.anki, connected: true },
-      },
-    })
-    await storage.setItem("local:config", store.get(configAtom))
-    renderCard(store, action)
-
-    clickSave()
-    await waitFor(() =>
-      expect(mocks.toastAdd).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "connectedApps.toast.anki.unavailable" }),
-      ),
-    )
-    expect(screen.getByRole("button", { name: i18n.t("noteSuggestion.save") })).toBeEnabled()
-    const failure = mocks.toastAdd.mock.calls.at(-1)?.[0] as {
-      data: { secondaryActions: Array<{ children: string; onClick: () => void }> }
-    }
-    failure.data.secondaryActions
-      .find((button) => button.children === "connectedApps.toast.saveToNotebaseInstead")!
-      .onClick()
-
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-    expect(mocks.save).toHaveBeenCalledWith({
-      action,
-      results: [{ Term: "ephemeral", Definition: "lasting a very short time" }],
-      analyticsSource: "note_suggestion",
-      surface: ANALYTICS_SURFACE.SELECTION_TOOLBAR,
-      origin: PAGE_ORIGIN,
-    })
-    expect(
-      await screen.findByRole("button", { name: i18n.t("noteSuggestion.savedTo.notebase") }),
-    ).toBeDisabled()
-  })
-
-  it("says which notes didn't go into Anki, and saves only those to the Notebase", async () => {
+  it("says which notes didn't go into Anki", async () => {
     mocks.sendMessage.mockImplementation(async (type: string) =>
       type === "saveToConnectedApp"
         ? {
@@ -319,20 +265,12 @@ describe("NoteSuggestionCard", () => {
       saveDestination: "anki",
       anki: {
         enabled: true,
-        deckName: "Read Frog",
+        deckName: "Read Yuri",
         modelName: "Basic",
         mappings: [{ fieldId: "field-term", ankiField: "Front" }],
       },
     })
     const store = createStoreWithAction(action)
-    const config = store.get(configAtom)
-    store.set(configAtom, {
-      ...config,
-      connectedApps: {
-        ...config.connectedApps,
-        anki: { ...config.connectedApps.anki, connected: true },
-      },
-    })
     await storage.setItem("local:config", store.get(configAtom))
     const notes = [
       { Term: "ephemeral", Definition: "lasting a very short time" },
@@ -352,24 +290,8 @@ describe("NoteSuggestionCard", () => {
       ),
     )
     expect(translate).toHaveBeenCalledWith("connectedApps.toast.anki.partlySaved", ["1"])
-    // The rest went in: the card says saved, and the toast offers the Notebase for the one left.
     expect(
       await screen.findByRole("button", { name: i18n.t("noteSuggestion.savedTo.anki") }),
-    ).toBeDisabled()
-    const partial = mocks.toastAdd.mock.calls.at(-1)?.[0] as {
-      actionProps: { children: string; onClick: () => void }
-      data?: unknown
-    }
-    expect(partial.actionProps.children).toBe("connectedApps.toast.saveToNotebaseInstead")
-    expect(partial.data).toBeUndefined()
-    partial.actionProps.onClick()
-
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-    expect(mocks.save).toHaveBeenCalledWith(
-      expect.objectContaining({ results: [{ Term: "", Definition: "no term" }] }),
-    )
-    expect(
-      screen.getByRole("button", { name: i18n.t("noteSuggestion.savedTo.anki") }),
     ).toBeDisabled()
   })
 
@@ -409,47 +331,55 @@ describe("NoteSuggestionCard", () => {
 
     clickSave()
 
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-    expect(mocks.save).toHaveBeenCalledWith({
-      action: liveAction,
-      results: [{ Term: "ephemeral", Definition: "lasting a very short time" }],
-      analyticsSource: "note_suggestion",
-      surface: ANALYTICS_SURFACE.SELECTION_TOOLBAR,
-      origin: PAGE_ORIGIN,
-    })
-    expect(mocks.toastAdd).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(mocks.sendMessage).toHaveBeenCalledWith("saveToConnectedApp", {
+        payload: expect.objectContaining({
+          app: "anki",
+          deckName: "Read Yuri",
+          notes: [{ fields: { Front: "ephemeral", Back: "lasting a very short time" } }],
+        }),
+      }),
+    )
   })
 
-  // Accepting is the click; note_save reports whether the notes arrived, so a
-  // login round trip no longer counts as an acceptance only some of the time.
-  it.each(["saved", "dialog_opened", "failed"] as const)(
-    "records the acceptance on click even when the save ends %s",
-    async (outcome) => {
-      mocks.save.mockResolvedValueOnce(outcome)
-      const action = createAction()
-      renderCard(createStoreWithAction(action), action)
+  it.each([
+    ["saved", { ok: true, saved: 1, duplicates: 0 }],
+    ["failed", { ok: false, error: { kind: "unavailable", reason: "not_running" } }],
+  ] as const)("records the acceptance on click even when the save ends %s", async (_label, res) => {
+    mocks.sendMessage.mockImplementation(async (type: string) =>
+      type === "saveToConnectedApp" ? res : undefined,
+    )
+    const action = createAction()
+    renderCard(createStoreWithAction(action), action)
 
-      clickSave()
+    clickSave()
 
-      await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-      expect(mocks.track).toHaveBeenCalledWith(
-        expect.objectContaining({ action_id: "suggestion_accepted", action_name: action.name }),
-      )
-    },
-  )
+    await waitFor(() =>
+      expect(mocks.sendMessage).toHaveBeenCalledWith("saveToConnectedApp", expect.anything()),
+    )
+    expect(mocks.track).toHaveBeenCalledWith(
+      expect.objectContaining({ action_id: "suggestion_accepted", action_name: action.name }),
+    )
+  })
 
   it("records one acceptance per suggestion when a failed save is retried", async () => {
-    mocks.save.mockResolvedValueOnce("failed").mockResolvedValueOnce("saved")
+    let attempt = 0
+    mocks.sendMessage.mockImplementation(async (type: string) => {
+      if (type !== "saveToConnectedApp") return undefined
+      attempt += 1
+      return attempt === 1
+        ? { ok: false, error: { kind: "unavailable", reason: "not_running" } }
+        : { ok: true, saved: 1, duplicates: 0 }
+    })
     const action = createAction()
     const store = createStoreWithAction(action)
-    // The config reloads from storage before the retry; keep the action there.
     await storage.setItem("local:config", store.get(configAtom))
     renderCard(store, action)
 
     clickSave()
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(attempt).toBe(1))
     clickSave()
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(attempt).toBe(2))
 
     const acceptances = mocks.track.mock.calls.filter(
       ([event]) => event.action_id === "suggestion_accepted",
@@ -488,10 +418,14 @@ describe("NoteSuggestionCard", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: /transient/ }))
     clickSave()
 
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-    expect(mocks.save.mock.calls[0]?.[0]?.results).toEqual([
-      { Term: "ephemeral", Definition: "lasting a very short time" },
-    ])
+    await waitFor(() =>
+      expect(mocks.sendMessage).toHaveBeenCalledWith("saveToConnectedApp", {
+        payload: expect.objectContaining({
+          app: "anki",
+          notes: [{ fields: { Front: "ephemeral", Back: "lasting a very short time" } }],
+        }),
+      }),
+    )
   })
 
   it("marks the suggestion stale when its action was deleted", async () => {
@@ -507,7 +441,7 @@ describe("NoteSuggestionCard", () => {
         title: i18n.t("noteSuggestion.staleSuggestion"),
       }),
     )
-    expect(mocks.save).not.toHaveBeenCalled()
+    expect(mocks.sendMessage).not.toHaveBeenCalledWith("saveToConnectedApp", expect.anything())
   })
 
   it("marks the suggestion stale when the action schema changed", async () => {
@@ -528,7 +462,7 @@ describe("NoteSuggestionCard", () => {
     clickSave()
 
     await waitFor(() => expect(mocks.toastAdd).toHaveBeenCalledTimes(1))
-    expect(mocks.save).not.toHaveBeenCalled()
+    expect(mocks.sendMessage).not.toHaveBeenCalledWith("saveToConnectedApp", expect.anything())
   })
 
   it("uses the live action when identity, provider, and connection changed but schema did not", async () => {
@@ -536,22 +470,13 @@ describe("NoteSuggestionCard", () => {
     const liveAction = createAction({
       name: "Live Dictionary",
       providerId: "new-provider",
-      notebaseConnection: {
-        notebaseId: "notebase-live",
-        notebaseNameSnapshot: "Live Notes",
-        connectedAccount: {
-          id: "account-live",
-          name: "Reader",
-          email: "reader@example.com",
-          image: null,
-        },
+      anki: {
+        enabled: true,
+        deckName: "Live Deck",
+        modelName: "Basic",
         mappings: [
-          {
-            id: "mapping-live",
-            localFieldId: "field-term",
-            notebaseColumnId: "column-live",
-            notebaseColumnNameSnapshot: "Term",
-          },
+          { fieldId: "field-term", ankiField: "Front" },
+          { fieldId: "field-definition", ankiField: "Back" },
         ],
       },
     })
@@ -560,9 +485,14 @@ describe("NoteSuggestionCard", () => {
 
     clickSave()
 
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
-    expect(mocks.save.mock.calls[0]?.[0]?.action).toEqual(liveAction)
-    expect(mocks.toastAdd).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(mocks.sendMessage).toHaveBeenCalledWith("saveToConnectedApp", {
+        payload: expect.objectContaining({
+          app: "anki",
+          deckName: "Live Deck",
+        }),
+      }),
+    )
   })
 
   it("preserves the selected action when toggling Note suggestion", async () => {

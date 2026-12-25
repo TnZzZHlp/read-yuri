@@ -15,7 +15,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/base-ui/sheet"
 import { QuickInsertableTextarea } from "@/components/ui/insertable-textarea"
-import { mergeEdited } from "@/utils/config-sync/merge-edited"
 import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { i18n } from "@/utils/i18n"
 import { cn } from "@/utils/styles/utils"
@@ -75,9 +74,7 @@ export function ConfigurePrompt({
     setConfig({
       ...config,
       patterns: isEditingCustomPrompt
-        ? _patterns.map((p) =>
-            p.id === prompt.id ? mergeEdited(openedPromptRef.current, prompt, p) : p,
-          )
+        ? _patterns.map((p) => (p.id === prompt.id ? prompt : p))
         : [..._patterns, prompt],
       promptId: isCopyingBuiltIn ? prompt.id : config.promptId,
     })

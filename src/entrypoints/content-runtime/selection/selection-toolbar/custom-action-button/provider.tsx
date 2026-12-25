@@ -7,12 +7,10 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { use, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { customActionRequestAtom } from "@/components/custom-action/atoms"
 import { CustomActionPanel } from "@/components/custom-action/custom-action-panel"
-import { isSaveToNotebaseDialogOpenAtom } from "@/components/custom-action/save-to-notebase-dialog-atom"
 import { toastManager } from "@/components/ui/base-ui/toast"
 import { SelectionPopover } from "@/components/ui/selection-popover"
 import { useSelectionFollowUpOn } from "@/components/ui/selection-popover/follow-up"
 import { createSelectionToolbarPrecheckError } from "@/components/ui/selection-popover/inline-error"
-import { ReviewDueTab } from "@/components/ui/selection-popover/review-due-tab"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureUsed } from "@/utils/analytics"
 import { classifyResolvedProvider, UNKNOWN_FEATURE_PROVIDER } from "@/utils/analytics-provider"
@@ -60,7 +58,6 @@ export function SelectionCustomActionProvider({ children }: { children: ReactNod
   const providersConfig = useAtomValue(configFieldsAtomMap.providersConfig)
   const [customActionRequest, setCustomActionRequest] = useAtom(customActionRequestAtom)
   const setIsSelectionToolbarOpen = useSetAtom(isSelectionToolbarOpenAtom)
-  const isSaveToNotebaseDialogOpen = useAtomValue(isSaveToNotebaseDialogOpenAtom)
   const shadowWrapper = use(ShadowWrapperContext)
   const selectionSurface = useSelectionSurface()
   const pendingOpenRequestRef = useRef<SelectionCustomActionPendingOpenRequest | null>(null)
@@ -273,7 +270,6 @@ export function SelectionCustomActionProvider({ children }: { children: ReactNod
         onAnchorChange={setAnchor}
         actionsRef={popoverActionsRef}
         onReuseRequest={handleReuseRequest}
-        disablePointerDismissal={isSaveToNotebaseDialogOpen}
       >
         <SelectionPopover.Content
           key={customActionRequest?.sessionKey ?? 0}
@@ -282,7 +278,6 @@ export function SelectionCustomActionProvider({ children }: { children: ReactNod
           <CustomActionPanel.Root>
             <CustomActionPanel.Header />
             <CustomActionPanel.Body />
-            <ReviewDueTab source="extension_custom_ai_action" />
             <CustomActionPanel.Footer followUp={followUpOn}>
               <CustomActionPanel.ProviderSelect />
             </CustomActionPanel.Footer>

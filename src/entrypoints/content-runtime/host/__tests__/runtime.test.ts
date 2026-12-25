@@ -368,13 +368,13 @@ describe("bootstrapHostContent URL changes", () => {
   })
 
   it("leaves the restore of the page's own text for scripts that read the page, past invalidation too", async () => {
-    delete window.__READ_FROG_RESTORE_SOURCE_IN_COPY__
+    delete window.__READ_YURI_RESTORE_SOURCE_IN_COPY__
     const { ctx, invalidate } = createContentScriptContext()
 
     await bootstrapHostContent(ctx, null)
-    expect(window.__READ_FROG_RESTORE_SOURCE_IN_COPY__).toBe(restoreSourceInCopy)
+    expect(window.__READ_YURI_RESTORE_SOURCE_IN_COPY__).toBe(restoreSourceInCopy)
 
     invalidate()
-    expect(window.__READ_FROG_RESTORE_SOURCE_IN_COPY__).toBe(restoreSourceInCopy)
+    expect(window.__READ_YURI_RESTORE_SOURCE_IN_COPY__).toBe(restoreSourceInCopy)
   })
 })

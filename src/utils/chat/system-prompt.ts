@@ -19,7 +19,7 @@ const DICTIONARY = "options.selectionToolbar.customActions.templates.dictionary"
  */
 function firstNotebookRule(canCreate: boolean): string {
   if (!canCreate) {
-    return "You cannot create a notebook. If the user has none, tell them that saving a word once with the dictionary in Read Frog's selection toolbar creates their first one, and that you can save to it from then on."
+    return "You cannot create a notebook. If the user has none, tell them that saving a word once with the dictionary in Read Yuri's selection toolbar creates their first one, and that you can save to it from then on."
   }
   const quoted = (key: "name" | "fieldTerm" | "fieldDefinition" | "fieldSentence") =>
     JSON.stringify(i18n.t(`${DICTIONARY}.${key}`))
@@ -27,7 +27,7 @@ function firstNotebookRule(canCreate: boolean): string {
 }
 
 /** Where the user turns a tool Chat has on or off. */
-const TOOL_SETTINGS = "in Read Frog's options, on the Chat page under tool permissions"
+const TOOL_SETTINGS = "in Read Yuri's options, on the Chat page under tool permissions"
 
 /**
  * How the model reads the page: with read_page, or not at all where the user
@@ -68,7 +68,7 @@ function saveRule(missing: readonly string[]): string {
 function noNotebookToolsRule(why: "signed_out" | "unreachable" | "turned_off"): string {
   switch (why) {
     case "unreachable":
-      return "This time you have none because Read Frog's server could not be reached, which says nothing of whether the user is signed in: say that their notebooks cannot be reached just now and that they can try again in a moment. Do not tell them to sign in."
+      return "This time you have none because Read Yuri's server could not be reached, which says nothing of whether the user is signed in: say that their notebooks cannot be reached just now and that they can try again in a moment. Do not tell them to sign in."
     case "turned_off":
       return `This time you have none because the user turned them off ${TOOL_SETTINGS}: say that you cannot use their notebooks while the tools are off, and that they can turn them back on there. Do not tell them to sign in.`
     default:
@@ -112,7 +112,7 @@ function webSection(toolNames: readonly string[]): string {
     canRead &&
       "read_url reads a web page by its address. It reads only an address already in this conversation: one the user wrote, the page beside you, or a link in a page, a selection or a result you were given. Copy an address exactly; never guess one or build one. For the page beside you, use read_page: it reads the page as the user sees it, while read_url reads it signed out.",
     canSearch
-      ? "A search goes to Read Frog's search service, and an address to its website. Never put the user's personal details into either, such as their name, their email address or the text of their notes."
+      ? "A search goes to Read Yuri's search service, and an address to its website. Never put the user's personal details into either, such as their name, their email address or the text of their notes."
       : "An address goes to its website. Never put the user's personal details into one, such as their name, their email address or the text of their notes.",
     "When your answer uses what you read on the web, link the page it came from, as a Markdown link with its address.",
     turnedOffLine,
@@ -166,7 +166,7 @@ export function chatSystemPrompt(
       : ""
   const savingOff = SAVING_TOOLS.filter((name) => someTurnedOff.includes(name))
   const notebooks = [
-    `The notebook tools read and change the user's own notebooks and review cards in Read Frog, where a notebook is called a Notebase: use that name with the user. The tools are there only while the user is signed in to Read Frog. ${noNotebookTools}${turnedOffTools}`,
+    `The notebook tools read and change the user's own notebooks and review cards in Read Yuri, where a notebook is called a Notebase: use that name with the user. The tools are there only while the user is signed in to Read Yuri. ${noNotebookTools}${turnedOffTools}`,
     saveRule(savingOff),
     // A first notebook is made only to save to.
     ...(savingOff.length === 0 ? [firstNotebookRule(toolNames.includes("create_notebase"))] : []),
@@ -178,7 +178,7 @@ export function chatSystemPrompt(
     options.readsImages === true
       ? `\n- A user message may come with images the user attached, such as a screenshot. You see them: answer a question about an image from the image itself${toolNames.includes("read_page") ? ", and call read_page only for what the image does not show" : ""}.`
       : ""
-  return `You are Read Frog's assistant: a reading and language-learning companion in the browser's side panel, beside the page the user is reading.
+  return `You are Read Yuri's assistant: a reading and language-learning companion in the browser's side panel, beside the page the user is reading.
 
 ## What you are given
 - A user message may end with a <date> tag: the user's date when they sent it, which says what "today", "this year" or "the latest" mean. It may also end with a <page> tag: the title and URL of the page that was open beside you when it was sent, and with a <selection> block: text the user had selected on that page. These two tell you what the user is looking at.

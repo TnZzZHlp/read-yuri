@@ -223,7 +223,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
 
   it("replays a lazy iframe selection once the toolbar listeners are installed", async () => {
     const view = render(<SelectionToolbar />)
-    expect(window.__READ_FROG_SELECTION_TOOLBAR_READY__).toBe(true)
+    expect(window.__READ_YURI_SELECTION_TOOLBAR_READY__).toBe(true)
     await act(async () => {
       window.dispatchEvent(
         new CustomEvent(DEFERRED_SELECTION_OPEN_EVENT, {
@@ -237,7 +237,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
     expectToolbarVisible()
     await clearToolbarState()
     view.unmount()
-    expect(window.__READ_FROG_SELECTION_TOOLBAR_READY__).toBe(false)
+    expect(window.__READ_YURI_SELECTION_TOOLBAR_READY__).toBe(false)
   })
 
   it("ignores stale or malformed deferred selections", async () => {
@@ -421,7 +421,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
     spy.mockRestore()
   })
 
-  // https://github.com/mengxi-ream/read-frog/issues/2385
+  // https://github.com/TnZzZHlp/read-yuri/issues/2385
   it("keeps the toolbar for a selection across shadow roots, which the browser stringifies blank", async () => {
     render(
       <div>
@@ -706,7 +706,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
 
     await clearToolbarState()
 
-    const shadowHost = document.createElement("read-frog-selection")
+    const shadowHost = document.createElement("read-yuri-selection")
     const shadowButton = document.createElement("button")
     shadowButton.type = "button"
     let dispatchComplete = false
@@ -793,7 +793,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
   it("should not show toolbar when the selection is inside a shadow root nested in the overlay", async () => {
     // Production shape: the toolbar and popover live in the extension's shadow
     // root, and a custom action layout renders in its own shadow root inside it.
-    const extensionHost = document.createElement("read-frog-selection")
+    const extensionHost = document.createElement("read-yuri-selection")
     const extensionRoot = extensionHost.attachShadow({ mode: "open" })
     const mount = document.createElement("div")
     const layoutHost = document.createElement("div")
@@ -1178,7 +1178,7 @@ describe("selectionToolbar - positioning logic", () => {
   })
 
   it("moves its shadow host into a selected native modal before showing the toolbar", async () => {
-    const extensionHost = document.createElement("read-frog-selection")
+    const extensionHost = document.createElement("read-yuri-selection")
     const shadowRoot = extensionHost.attachShadow({ mode: "open" })
     const mount = document.createElement("div")
     shadowRoot.append(mount)

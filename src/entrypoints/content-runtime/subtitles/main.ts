@@ -9,7 +9,7 @@ import { isSubtitlesOffOnHost } from "@/utils/subtitles/platform-host"
 
 declare global {
   interface Window {
-    __READ_FROG_SUBTITLES_INJECTED__?: boolean
+    __READ_YURI_SUBTITLES_INJECTED__?: boolean
   }
 }
 
@@ -18,8 +18,8 @@ declare global {
 // entrypoints/subtitles-loader.content.ts). The platform code is still in
 // entrypoints/subtitles.content.
 export async function runSubtitlesContent(ctx: ContentScriptContext) {
-  if (window.__READ_FROG_SUBTITLES_INJECTED__) return
-  window.__READ_FROG_SUBTITLES_INJECTED__ = true
+  if (window.__READ_YURI_SUBTITLES_INJECTED__) return
+  window.__READ_YURI_SUBTITLES_INJECTED__ = true
 
   const config = await getLocalConfig()
   if (
@@ -27,14 +27,14 @@ export async function runSubtitlesContent(ctx: ContentScriptContext) {
     isSubtitlesOffOnHost(config.videoSubtitles, window.location.hostname) ||
     !(await isSiteEnabledHere(config))
   ) {
-    window.__READ_FROG_SUBTITLES_INJECTED__ = false
+    window.__READ_YURI_SUBTITLES_INJECTED__ = false
     return
   }
 
   await initI18n(config.uiLanguage)
 
   ctx.onInvalidated(() => {
-    window.__READ_FROG_SUBTITLES_INJECTED__ = false
+    window.__READ_YURI_SUBTITLES_INJECTED__ = false
   })
 
   bootstrapSubtitlesRuntime(ctx)

@@ -23,7 +23,7 @@ type ActionSaveSettings = Pick<
 
 /**
  * Which apps are connected, as far as the caller knows: Anki from the
- * settings, Maimemo from the reader's Read Frog account, which keeps its
+ * settings, Maimemo from the reader's Read Yuri account, which keeps its
  * connection (see `useMaimemoConnected`).
  */
 export type ConnectedAppStates = Record<ConnectedAppId, boolean>
@@ -77,7 +77,7 @@ export function getEffectiveSaveDestination(
 export interface AnkiDefaultNames {
   /** The deck a new setup saves to: the app's name in the reader's language. */
   deckName: string
-  /** The note type Read Frog makes for this action, named in the reader's language. */
+  /** The note type Read Yuri makes for this action, named in the reader's language. */
   modelName: string
   /** The field that says where a note came from, in the reader's language. */
   originFieldName: string
@@ -206,7 +206,7 @@ export function getAnkiSetupProblem(
       ? mappings.length === 0
       : !mappings.some((mapping) => mapping.ankiField === firstField)
   if (firstFieldEmpty) return { kind: "first_field_empty", firstField }
-  // A note type Read Frog made has the fields it was made with, and a save
+  // A note type Read Yuri made has the fields it was made with, and a save
   // leaves out a mapping into any other (getValidAnkiMappings). One of the
   // reader's own is checked only when a save reads its fields from Anki.
   if (!settings.createdModelFields && fields) {

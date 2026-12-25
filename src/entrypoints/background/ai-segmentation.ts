@@ -46,16 +46,6 @@ function cleanVttResponse(text: string): string {
   return cleaned
 }
 
-/** How many cues the subtitle JSON holds, or nothing when it is not a list of them. */
-function countCues(jsonContent: string): number | undefined {
-  try {
-    const cues: unknown = JSON.parse(jsonContent)
-    return Array.isArray(cues) && cues.length > 0 ? cues.length : undefined
-  } catch {
-    return undefined
-  }
-}
-
 /**
  * Run AI segmentation on JSON subtitle content
  */
@@ -92,25 +82,17 @@ export async function runAiSegmentSubtitles(data: AiSegmentSubtitlesData): Promi
     await db.aiSegmentationCache.delete(cacheKey)
   }
 
-  const { systemPrompt, prompt, diagnostics } = getSubtitlesSegmentationPrompt(jsonContent, {
+  const { systemPrompt, prompt } = getSubtitlesSegmentationPrompt(jsonContent, {
     recut,
   })
 
   try {
     const segmentedVtt = await generateTextForProviderRef({
       providerRef,
-      // Its own route, not videoSubtitles: segmentation emits a whole WebVTT
-      // block and needs the wider output budget that route reserves.
       hostedFeature: "videoSubtitlesSegmentation",
-      // One block: the system prompt never changes, so a BYOK Claude request
-      // caches it for the video's next chunk (see `InstructionBlocks`).
       instructions: [systemPrompt],
       prompt,
       requestId: getRandomUUID(),
-      builtInAiDiagnostics: {
-        ...diagnostics,
-        meta: { v: 1, task: "segmentation", cues: countCues(jsonContent) },
-      },
     })
 
     const result = cleanVttResponse(segmentedVtt)

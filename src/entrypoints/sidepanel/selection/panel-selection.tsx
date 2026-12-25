@@ -9,7 +9,6 @@ import type { SelectionMenuAction } from "@/utils/context-menu"
 import { useAtomValue } from "jotai"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { createPortal } from "react-dom"
-import { SaveToNotebaseDialogHost } from "@/components/custom-action/save-to-notebase-dialog-host"
 import { SelectionFollowUpSendContext } from "@/components/ui/selection-popover/follow-up"
 import { NoAnnotationProvider } from "@/entrypoints/content-runtime/selection/annotation/provider"
 import { SelectionSurfaceContext } from "@/entrypoints/content-runtime/selection/selection-surface"
@@ -136,8 +135,6 @@ export function PanelSelection({ target }: { target: PanelTarget | null }) {
                     <NoAnnotationProvider>
                       <MenuReadAloud />
                       <SelectionToolbar />
-                      {/* The panel's one: Save on Translate's cards opens its dialogs here too. */}
-                      <SaveToNotebaseDialogHost />
                     </NoAnnotationProvider>
                   </SelectionSpeechProvider>
                 </SelectionCustomActionProvider>

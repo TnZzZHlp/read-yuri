@@ -7,8 +7,6 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { fakeBrowser } from "wxt/testing/fake-browser"
 import { FeatureProviderSelectorList } from "@/components/llm-providers/feature-provider-selector-list"
 import { configAtom } from "@/utils/atoms/config"
-import { CONFIG_SYNC_LOCKED_STORAGE_KEY } from "@/utils/config-sync/constants"
-import { configSyncLockedAtom } from "@/utils/config-sync/locked"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 
 // Keep the render shallow — we only care about which custom-action rows appear,
@@ -35,13 +33,12 @@ function makeAction(
   }
 }
 
-function renderWithConfig(config: Config, locked: string[] = []) {
+function renderWithConfig(config: Config) {
   const store = createStore()
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
   store.set(configAtom, config)
-  store.set(configSyncLockedAtom, new Set(locked))
   render(
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
@@ -69,25 +66,6 @@ describe("featureProviderSelectorList custom action filtering", () => {
 
     expect(screen.getByText("Enabled Action")).toBeInTheDocument()
     expect(screen.queryByText("Disabled Action")).not.toBeInTheDocument()
-  })
-
-  // A newer build changed it: this build does not change it (`locked.ts`).
-  it("leaves out an action that needs an update", async () => {
-    const config = cloneConfig(DEFAULT_CONFIG)
-    const providerId = config.providersConfig[0]!.id
-    config.selectionToolbar.customActions = [
-      makeAction({ id: "open-action", name: "Open Action", providerId }),
-      makeAction({ id: "locked-action", name: "Locked Action", providerId }),
-    ]
-    // What the locked list reads once mounted.
-    await fakeBrowser.storage.local.set({
-      [CONFIG_SYNC_LOCKED_STORAGE_KEY]: ["ai_action/locked-action"],
-    })
-
-    renderWithConfig(config, ["ai_action/locked-action"])
-
-    expect(screen.getByText("Open Action")).toBeInTheDocument()
-    expect(screen.queryByText("Locked Action")).not.toBeInTheDocument()
   })
 
   it("treats actions without an explicit enabled flag as enabled", () => {

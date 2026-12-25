@@ -30,12 +30,12 @@ describe("context menu preview", () => {
     testState.config = structuredClone(DEFAULT_CONFIG)
   })
 
-  it("names Read Frog's submenu as the browser does, in the browser's language", () => {
-    const getMessage = vi.spyOn(browser.i18n, "getMessage").mockReturnValue("Read Frog (browser)")
+  it("names Read Yuri's submenu as the browser does, in the browser's language", () => {
+    const getMessage = vi.spyOn(browser.i18n, "getMessage").mockReturnValue("Read Yuri (browser)")
 
     render(<ContextMenuPreview />)
 
     expect(getMessage).toHaveBeenCalledWith("extName")
-    expect(screen.getByRole("img")).toHaveTextContent("Read Frog (browser)")
+    expect(screen.getByRole("img")).toHaveTextContent("Read Yuri (browser)")
   })
 })

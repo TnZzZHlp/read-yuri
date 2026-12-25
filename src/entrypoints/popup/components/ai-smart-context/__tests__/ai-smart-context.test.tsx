@@ -8,10 +8,7 @@ import { AISmartContext } from ".."
 const mocks = vi.hoisted(() => ({
   toastAdd: vi.fn<(toast: Record<string, any>) => string>(() => "toast"),
   toastClose: vi.fn<(id?: string) => void>(),
-  openInNewTab: vi.fn<(url: string) => Promise<void>>(async () => {}),
   openOptionsPage: vi.fn<(options: { route: string }) => Promise<void>>(async () => {}),
-  session: { data: null as { user: { id: string } } | null, isPending: false },
-  plan: null as string | null | undefined,
   statuses: [] as Array<{ featureKey: string; hasLLMProvider: boolean }>,
 }))
 
@@ -23,12 +20,7 @@ vi.mock("@/utils/i18n", () => ({
   formatUiList: (items: string[]) => items.join("、"),
 }))
 vi.mock("@/utils/navigation", () => ({
-  openInNewTab: mocks.openInNewTab,
   openOptionsPage: mocks.openOptionsPage,
-}))
-vi.mock("@/utils/auth/auth-client", () => ({ authClient: { useSession: () => mocks.session } }))
-vi.mock("@/components/user-account-menu/shared", () => ({
-  useResolvedAccountPlan: () => mocks.plan,
 }))
 vi.mock("@/components/llm-providers/use-llm-feature-statuses", () => ({
   useLlmFeatureStatuses: () => mocks.statuses,
@@ -67,48 +59,21 @@ function turnOn() {
 }
 
 afterEach(() => {
-  mocks.session = { data: null, isPending: false }
-  mocks.plan = null
   mocks.statuses = ON_LLM
   vi.clearAllMocks()
 })
 
 describe("AI Smart Context in the popup", () => {
-  it("turns on, and asks a guest to upgrade in a toast even with every feature on an LLM", () => {
-    mocks.statuses = ON_LLM
-    const toggle = turnOn()
-
-    expect(toggle).toHaveAttribute("aria-checked", "true")
-    expect(mocks.toastAdd).toHaveBeenCalledTimes(1)
-    const toast = mocks.toastAdd.mock.calls[0]![0]
-    expect(toast).toMatchObject({ type: "warning", title: "popup.aiSmartContextNotice.upgrade" })
-    // A toast from the bottom of the popup, as MengXi asked: none anchored on the switch.
-    expect(toast.positionerProps).toBeUndefined()
-    toast.actionProps.onClick()
-    expect(mocks.openInNewTab).toHaveBeenCalledWith(
-      expect.stringContaining("entry=extension_upgrade"),
-    )
-  })
-
-  it("asks a free account to upgrade too", () => {
-    mocks.session = { data: { user: { id: "u" } }, isPending: false }
-    mocks.plan = "free"
-    turnOn()
-
-    expect(mocks.toastAdd.mock.calls[0]![0].title).toBe("popup.aiSmartContextNotice.upgrade")
-  })
-
-  it("names a member's features that run on no LLM, with the way to their settings", () => {
-    mocks.session = { data: { user: { id: "u" } }, isPending: false }
-    mocks.plan = "pro"
+  it("names features that run on no LLM, with the way to their settings", () => {
     mocks.statuses = [
       { featureKey: "pageTranslation", hasLLMProvider: false },
       { featureKey: "videoSubtitles", hasLLMProvider: false },
       { featureKey: "selectionTranslation", hasLLMProvider: true },
       { featureKey: "inputTranslation", hasLLMProvider: true },
     ]
-    turnOn()
+    const toggle = turnOn()
 
+    expect(toggle).toHaveAttribute("aria-checked", "true")
     const toast = mocks.toastAdd.mock.calls[0]![0]
     expect(toast).toMatchObject({
       type: "warning",
@@ -116,20 +81,22 @@ describe("AI Smart Context in the popup", () => {
       description:
         "popup.aiSmartContextNotice.noLlm.description(options.apiProviders.featureProviders.features.pageTranslation、options.apiProviders.featureProviders.features.videoSubtitles)",
     })
+    expect(toast.positionerProps).toBeUndefined()
     toast.actionProps.onClick()
     expect(mocks.openOptionsPage).toHaveBeenCalledWith({
       route: "/api-providers?section=ai-content-aware",
     })
   })
 
-  it("says nothing to a member whose features all run on an LLM, nor on turning it off", () => {
-    mocks.session = { data: { user: { id: "u" } }, isPending: false }
-    mocks.plan = "ultra"
+  it("says nothing when features all run on an LLM, nor on turning it off", () => {
+    mocks.statuses = ON_LLM
     const toggle = turnOn()
+    expect(toggle).toHaveAttribute("aria-checked", "true")
     expect(mocks.toastAdd).not.toHaveBeenCalled()
 
     fireEvent.click(toggle)
     expect(toggle).toHaveAttribute("aria-checked", "false")
     expect(mocks.toastAdd).not.toHaveBeenCalled()
+    expect(mocks.toastClose).toHaveBeenCalledTimes(1)
   })
 })

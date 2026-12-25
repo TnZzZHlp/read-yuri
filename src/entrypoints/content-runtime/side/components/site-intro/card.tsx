@@ -4,7 +4,7 @@ import type { SiteIntro, SiteIntroCopy } from "@/utils/site-intro/registry"
 import { IconArrowUpRight, IconX } from "@tabler/icons-react"
 import { useId } from "react"
 import { browser } from "#imports"
-import readFrogLogo from "@/assets/icons/read-frog.png?url&no-inline"
+import readYuriLogo from "@/assets/icons/read-yuri.png?url&no-inline"
 import { Button } from "@/components/ui/base-ui/button"
 import { UNASKED_CARD_Z_INDEX } from "@/utils/constants/selection-overlay-layers"
 import { i18n } from "@/utils/i18n"
@@ -14,7 +14,7 @@ import { buildSiteIntrosSettingRoute } from "@/utils/navigation"
 import { INTRO_ART_CSS } from "./art-css"
 import { INTRO_SCENES } from "./scenes"
 
-const readFrogLogoUrl = new URL(readFrogLogo, browser.runtime.getURL("/")).href
+const readYuriLogoUrl = new URL(readYuriLogo, browser.runtime.getURL("/")).href
 
 // The top right, under a site's own top bar: on ChatGPT, that covers none of its controls.
 const CARD_TOP = 72
@@ -129,7 +129,7 @@ export function SiteIntroCard({ intro, onDone }: { intro: SiteIntro; onDone: () 
         </div>
         <div className="flex min-w-0 flex-1 flex-col pt-1.5 pb-0.5">
           <div className="flex items-center gap-1.5 text-xs leading-none text-muted-foreground">
-            <img src={readFrogLogoUrl} alt="" className="size-3.5 rounded-full" />
+            <img src={readYuriLogoUrl} alt="" className="size-3.5 rounded-full" />
             {i18n.t("name")}
           </div>
           <p

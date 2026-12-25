@@ -25,7 +25,7 @@ describe("mountSubtitlesToast", () => {
       toastManager.add({ title: "Subtitles unavailable", type: "error" })
     })
 
-    const shadowRoot = document.getElementById("read-frog-subtitles-toast-host")?.shadowRoot
+    const shadowRoot = document.getElementById("read-yuri-subtitles-toast-host")?.shadowRoot
     const toast = shadowRoot?.querySelector('[data-slot="toast"]')
     expect(toast).toBeTruthy()
     expect(toast?.closest(`.${SUBTITLES_THEME}`)).toBeTruthy()
@@ -33,14 +33,14 @@ describe("mountSubtitlesToast", () => {
 
   it("replaces a toast host left by a dead instance of the script", async () => {
     const staleHost = document.createElement("div")
-    staleHost.id = "read-frog-subtitles-toast-host"
+    staleHost.id = "read-yuri-subtitles-toast-host"
     document.body.appendChild(staleHost)
 
     await act(async () => {
       cleanup = mountSubtitlesToast()
     })
 
-    const host = document.getElementById("read-frog-subtitles-toast-host")
+    const host = document.getElementById("read-yuri-subtitles-toast-host")
     expect(staleHost.isConnected).toBe(false)
     expect(host?.shadowRoot).toBeTruthy()
   })

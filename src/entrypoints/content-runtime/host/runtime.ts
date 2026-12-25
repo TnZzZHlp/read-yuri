@@ -40,7 +40,7 @@ export async function bootstrapHostContent(
   // extension's content scripts in the tabs that are open when it starts), which has no
   // record of what the old runtime translated: `serializeSourceDocument`
   // (host/translate/webpage-context) reads the page then.
-  window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = restoreSourceInCopy
+  window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = restoreSourceInCopy
 
   // No toast surface of its own: the selection UI renders the content
   // runtime's toasts (see content-runtime/selection/app.tsx).
@@ -201,7 +201,7 @@ export async function bootstrapHostContent(
     cleanupPageDiagnosisListener()
     closePageDiagnosisPanel()
     window.removeEventListener("extension:URLChange", handleExtensionUrlChange)
-    window.__READ_FROG_HOST_INJECTED__ = false
+    window.__READ_YURI_HOST_INJECTED__ = false
     clearEffectiveSiteControlUrl()
   })
 

@@ -14,10 +14,7 @@ import type { FeatureTag } from "@/utils/features"
  */
 export const ROUTE_DEFS = [
   { path: "/" },
-  { path: "/usage", titleKey: "options.usage.title" },
   { path: "/preference", titleKey: "options.preference.title" },
-  // Shortcuts moved into Preference; this path only exists so links made before that change still
-  // land on it.
   { path: "/shortcuts" },
   { path: "/api-providers", titleKey: "options.apiProviders.title" },
   { path: "/custom-actions", titleKey: "options.selectionToolbar.customActions.title" },
@@ -40,29 +37,15 @@ export const ROUTE_DEFS = [
     feature: "fileTranslation",
     titleKey: "options.fileTranslation.title",
   },
-  // PDFs and Ebooks were pages of their own before they shared File Translation; these paths only
-  // exist so links made before that change still land on it.
   { path: "/pdf", feature: "fileTranslation" },
   { path: "/ebooks", feature: "fileTranslation" },
   { path: "/tts", titleKey: "options.tts.title" },
-  // Chat lives in the side panel.
   { path: "/chat", feature: "sidePanel", titleKey: "options.chat.title" },
-  { path: "/notebase", titleKey: "options.notebase.title" },
-  { path: "/mcp", titleKey: "options.mcp.title" },
-  { path: "/difficult-words", feature: "difficultWords", titleKey: "options.difficultWords.title" },
-  // Advanced is a sidebar GROUP with no page of its own; this path only exists
-  // so links made before that change still land somewhere.
   { path: "/advanced" },
   { path: "/help-and-community", titleKey: "options.helpAndCommunity.title" },
-  // Only a yearly member who can gift friends sees it; the page sends anyone else home.
-  { path: "/gift" },
-
-  // The Advanced group's pages, then detail pages drilled into from a `ConfigNavItem`. The detail
-  // pages own no sidebar entry, but route exactly like any other page.
   { path: "/advanced/glossary", feature: "glossary", titleKey: "options.advanced.glossary.title" },
   { path: "/advanced/glossary/:glossaryId", feature: "glossary" },
   { path: "/advanced/simple-mode", titleKey: "options.simpleMode.title" },
-  { path: "/advanced/other-settings", titleKey: "options.advanced.otherSettings.title" },
   { path: "/preference/config-backup" },
   { path: "/preference/manual-sync" },
   { path: "/preference/extension-activation" },

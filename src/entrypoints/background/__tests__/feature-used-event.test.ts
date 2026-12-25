@@ -8,12 +8,6 @@ type Handler = (message: {
 
 const handlers = new Map<string, Handler>()
 const recordFeatureActiveDayMock = vi.fn<() => Promise<void>>()
-const captureMock =
-  vi.fn<
-    (properties: FeatureUsedEventProperties, tab?: { id?: number; url?: string }) => Promise<void>
-  >()
-
-const captureLevelEventMock = vi.fn<(event: unknown) => Promise<void>>()
 
 vi.mock("@/utils/message", () => ({
   onMessage: (key: string, handler: Handler) => {
@@ -23,14 +17,6 @@ vi.mock("@/utils/message", () => ({
 
 vi.mock("@/utils/feature-active-days", () => ({
   recordFeatureActiveDay: () => recordFeatureActiveDayMock(),
-}))
-
-vi.mock("../analytics", () => ({
-  captureFeatureUsedEventInBackground: (
-    properties: FeatureUsedEventProperties,
-    tab?: { id?: number; url?: string },
-  ) => captureMock(properties, tab),
-  captureDifficultWordsLevelEventInBackground: (event: unknown) => captureLevelEventMock(event),
 }))
 
 const { setupFeatureUsedEventHandlers } = await import("../feature-used-event")
@@ -58,7 +44,6 @@ describe("setupFeatureUsedEventHandlers", () => {
   beforeEach(() => {
     handlers.clear()
     recordFeatureActiveDayMock.mockReset().mockResolvedValue(undefined)
-    captureMock.mockReset().mockResolvedValue(undefined)
     setupFeatureUsedEventHandlers()
   })
 
@@ -91,43 +76,22 @@ describe("setupFeatureUsedEventHandlers", () => {
     })
 
     expect(recordFeatureActiveDayMock).not.toHaveBeenCalled()
-    expect(captureMock).toHaveBeenCalledTimes(1)
   })
 
-  it("still reports a failure to analytics", async () => {
-    await send("failure")
-    expect(captureMock).toHaveBeenCalledWith({ ...BASE_EVENT, outcome: "failure" }, undefined)
-  })
-
-  it("fans the same event out to both consumers", async () => {
-    await send("success")
-    expect(recordFeatureActiveDayMock).toHaveBeenCalledTimes(1)
-    expect(captureMock).toHaveBeenCalledWith({ ...BASE_EVENT, outcome: "success" }, undefined)
-  })
-
-  it("does not wait on the active-day write before reporting to analytics", async () => {
+  it("does not wait on the active-day write before returning", async () => {
     // A write that never settles stands in for a slow one. If the handler awaited it
     // instead of firing and forgetting, this send would hang and the test would time out.
     recordFeatureActiveDayMock.mockReturnValue(new Promise<void>(() => {}))
 
     await send("success")
 
-    expect(captureMock).toHaveBeenCalledTimes(1)
+    expect(recordFeatureActiveDayMock).toHaveBeenCalledTimes(1)
   })
 
-  it("reports a level picker event without counting an active day", async () => {
+  it("does not count an active day for a level picker event", async () => {
     const event = { event: "difficult_words_level_picked", properties: { lang: "en" } }
     await handlers.get("trackDifficultWordsLevelEvent")!({ data: event as never })
 
-    expect(captureLevelEventMock).toHaveBeenCalledExactlyOnceWith(event)
     expect(recordFeatureActiveDayMock).not.toHaveBeenCalled()
-  })
-
-  it("hands the sender tab to analytics without interpreting it", async () => {
-    await send("success", "https://mail.google.com/mail/u/0/#inbox/abc?x=1")
-    expect(captureMock).toHaveBeenCalledWith(
-      { ...BASE_EVENT, outcome: "success" },
-      { id: 42, url: "https://mail.google.com/mail/u/0/#inbox/abc?x=1" },
-    )
   })
 })

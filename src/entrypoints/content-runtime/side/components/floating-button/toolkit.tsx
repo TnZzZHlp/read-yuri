@@ -34,7 +34,7 @@ import {
 import { useAtom, useAtomValue } from "jotai"
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react"
 import { browser } from "#imports"
-import readFrogLogo from "@/assets/icons/read-frog.png?url&no-inline"
+import readYuriLogo from "@/assets/icons/read-yuri.png?url&no-inline"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/base-ui/popover"
 import {
   Select,
@@ -59,7 +59,7 @@ import { shadowWrapper } from "../../main"
 import { FloatingButtonTooltip } from "./components/floating-button-tooltip"
 import { getHiddenButtonClassName } from "./components/hidden-button"
 
-const readFrogLogoUrl = new URL(readFrogLogo, browser.runtime.getURL("/")).href
+const readYuriLogoUrl = new URL(readYuriLogo, browser.runtime.getURL("/")).href
 
 export const OVERLAY_Z_INDEX_CLASS_NAME = "z-2147483647"
 
@@ -251,7 +251,7 @@ function FrogClickRow() {
     // than either being cut off.
     <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md py-1 pr-1 pl-2">
       <span className="flex items-center gap-2 text-[13px] whitespace-nowrap">
-        <img src={readFrogLogoUrl} alt="" className="size-4 shrink-0 rounded-full" />
+        <img src={readYuriLogoUrl} alt="" className="size-4 shrink-0 rounded-full" />
         {title}
       </span>
       <Select

@@ -9,7 +9,6 @@ import { getDetectedCodeFromStorage, getFinalSourceCode } from "@/utils/config/l
 import { createLogger } from "@/utils/logging/logger"
 import {
   canResolvedProviderRefGenerateText,
-  HostedAiProviderUnavailableError,
   resolvePageTranslationProvider,
 } from "@/utils/providers/provider-ref"
 import {
@@ -71,15 +70,7 @@ async function getWebPagePromptContext(
         enableAIContentAware,
         hostedFeature,
       )
-    } catch (error) {
-      // The summary is optional context, so a hosted denial must not abort the
-      // run from inside it. Routes with no page-translation session (input
-      // translation) always resolve here first, so rethrowing would kill the
-      // request before the translation itself — which resolves the same ref —
-      // could surface the error against the feature the user actually invoked.
-      if (!(error instanceof HostedAiProviderUnavailableError)) {
-        throw error
-      }
+    } catch {
       webSummary = undefined
     }
   }

@@ -1,22 +1,15 @@
-import type { SiteIntroEvent } from "@/types/analytics"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { fakeBrowser } from "wxt/testing/fake-browser"
 
 type Handler = (message: { data: any; sender: { tab?: { id?: number; url?: string } } }) => unknown
 
 const handlers = new Map<string, Handler>()
-const captureMock = vi.fn<(event: SiteIntroEvent, tab?: { url?: string }) => Promise<void>>()
 
 vi.mock("@/utils/message", () => ({
   onMessage: (type: string, handler: Handler) => {
     handlers.set(type, handler)
     return () => handlers.delete(type)
   },
-}))
-
-vi.mock("../analytics", () => ({
-  captureSiteIntroEventInBackground: (...args: Parameters<typeof captureMock>) =>
-    captureMock(...args),
 }))
 
 const DAY = 24 * 60 * 60 * 1000
@@ -30,8 +23,6 @@ beforeEach(() => {
   fakeBrowser.reset()
   vi.resetModules()
   handlers.clear()
-  captureMock.mockReset()
-  captureMock.mockResolvedValue(undefined)
 })
 
 describe("claimSiteIntro", () => {
@@ -136,38 +127,23 @@ describe("setupSiteIntroHandlers", () => {
     }
   }
 
-  it("records the showing a claim gets, with the tab it is for", async () => {
+  it("grants only the first claim within the cooldown window", async () => {
     const { claim } = await setup()
 
     await expect(claim("mcp")).resolves.toBe(true)
     await expect(claim("paper")).resolves.toBe(false)
-
-    expect(captureMock.mock.calls).toEqual([
-      [{ event: "site_intro_shown", properties: { intro_id: "mcp", show_count: 1 } }, sender.tab],
-    ])
   })
 
-  it("records what was done with the card", async () => {
+  it("stops introducing a feature after an open action is reported", async () => {
     const { claim, report } = await setup()
-    await claim("mcp")
-    captureMock.mockClear()
+    await expect(claim("mcp")).resolves.toBe(true)
 
     await report("mcp", "close")
     await report("mcp", "never")
     await report("mcp", "open")
 
-    const properties = { intro_id: "mcp", show_count: 1 }
-    expect(captureMock.mock.calls).toEqual([
-      [
-        { event: "site_intro_dismissed", properties: { ...properties, method: "close" } },
-        sender.tab,
-      ],
-      [
-        { event: "site_intro_dismissed", properties: { ...properties, method: "never" } },
-        sender.tab,
-      ],
-      [{ event: "site_intro_clicked", properties }, sender.tab],
-    ])
+    const { claimSiteIntro } = await load()
+    await expect(claimSiteIntro("mcp", Date.now() + 30 * DAY)).resolves.toBe(0)
   })
 
   it("turns down an intro or action this version doesn't know", async () => {
@@ -177,7 +153,6 @@ describe("setupSiteIntroHandlers", () => {
     await report("paper", "snooze")
     await report("subtitles", "open")
 
-    expect(captureMock).not.toHaveBeenCalled()
     // Nothing was stored for them: the first real claim still gets a card.
     await expect(claim("paper")).resolves.toBe(true)
   })

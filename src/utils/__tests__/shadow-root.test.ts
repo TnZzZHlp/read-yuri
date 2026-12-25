@@ -16,7 +16,7 @@ import {
 } from "../shadow-root"
 
 function createOverlayShadowRoot() {
-  const shadowHost = document.createElement("read-frog-selection")
+  const shadowHost = document.createElement("read-yuri-selection")
   const shadow = shadowHost.attachShadow({ mode: "open" })
   const shadowStyle = document.createElement("style")
   const container = document.createElement("div")
@@ -107,7 +107,7 @@ describe("keepShadowHostRendered", () => {
   })
 
   function mountHost() {
-    const shadowHost = document.createElement("read-frog-selection")
+    const shadowHost = document.createElement("read-yuri-selection")
     const shadowRoot = shadowHost.attachShadow({ mode: "open" })
     const button = document.createElement("button")
     shadowRoot.append(button)
@@ -213,7 +213,7 @@ describe("keepShadowHostRendered", () => {
 
     // What createModalDialogHostController does for a selection in an open modal.
     const dialog = document.createElement("dialog")
-    const slot = document.createElement("read-frog-modal-dialog-host-slot")
+    const slot = document.createElement("read-yuri-modal-dialog-host-slot")
     dialog.append(slot)
     if (inShadowRoot) {
       const component = document.createElement("page-modal")
@@ -237,7 +237,7 @@ describe("keepShadowHostRendered", () => {
   })
 
   it("preserves the mounted UI across body replacements and stops after cleanup", async () => {
-    const shadowHost = document.createElement("read-frog-selection")
+    const shadowHost = document.createElement("read-yuri-selection")
     const shadowRoot = shadowHost.attachShadow({ mode: "open" })
     const button = document.createElement("button")
     shadowRoot.append(button)

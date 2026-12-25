@@ -221,10 +221,10 @@ function warnMenuActionNotDelivered(error: unknown) {
 
 /**
  * Whether the menu was opened in a book section of the readfrog.app ebook
- * reader: a blob: frame the site made (see isReadFrogEbookSection). Only its
+ * reader: a blob: frame the site made (see isReadYuriEbookSection). Only its
  * URL is known here.
  */
-function isReadFrogEbookSectionFrame(frameUrl: string | undefined) {
+function isReadYuriEbookSectionFrame(frameUrl: string | undefined) {
   if (!frameUrl?.startsWith("blob:")) {
     return false
   }
@@ -252,7 +252,7 @@ function getSelectionActionDelivery(
     return { target: tabId, data: { selectionText } }
   }
 
-  if (isReadFrogEbookSectionFrame(info.frameUrl)) {
+  if (isReadYuriEbookSectionFrame(info.frameUrl)) {
     return { target: { tabId, frameId: 0 }, data: { selectionText, fromEbookSection: true } }
   }
 

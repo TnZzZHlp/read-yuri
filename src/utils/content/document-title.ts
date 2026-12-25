@@ -6,7 +6,7 @@ declare global {
      * writer (host) and several readers (selection, subtitles) are separate
      * bundles that share only the extension's isolated world.
      */
-    __READ_FROG_TRANSLATED_DOCUMENT_TITLE__?: { source: string; translated: string }
+    __READ_YURI_TRANSLATED_DOCUMENT_TITLE__?: { source: string; translated: string }
   }
 }
 
@@ -23,16 +23,16 @@ declare global {
 export function getSourceDocumentTitle(): string {
   const currentTitle = document.title || ""
   const applied =
-    typeof window === "undefined" ? undefined : window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
+    typeof window === "undefined" ? undefined : window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
   // Compared rather than trusted: once the page sets a title of its own, that
   // title is the source again.
   return applied?.translated === currentTitle ? applied.source : currentTitle
 }
 
 export function setAppliedDocumentTitleTranslation(source: string, translated: string): void {
-  window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__ = { source, translated }
+  window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__ = { source, translated }
 }
 
 export function clearAppliedDocumentTitleTranslation(): void {
-  delete window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
+  delete window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
 }

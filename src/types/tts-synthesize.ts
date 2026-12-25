@@ -21,7 +21,7 @@ export interface ReadFrogSpeechErrorPayload {
 export interface TTSSynthesizeFailure {
   ok: false
   error: EdgeTTSErrorPayload | ReadFrogSpeechErrorPayload
-  /** Edge TTS failed for a Pro or Ultra account that reads with it: offer the Read Frog voice. */
+  /** Edge TTS failed for a Pro or Ultra account that reads with it: offer the Read Yuri voice. */
   canSwitchToReadFrogVoice?: boolean
 }
 

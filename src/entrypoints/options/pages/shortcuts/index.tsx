@@ -2,7 +2,6 @@ import { i18n } from "@/utils/i18n"
 import { ConfigDetailSection } from "../../components/config-detail-section"
 import { PageLayout } from "../../components/page-layout"
 import { ActionShortcuts } from "./action-shortcuts"
-import { DifficultWordsShortcut } from "./difficult-words-shortcut"
 import { InputTranslationHotkey } from "./input-translation-hotkey"
 import { NodeTranslationHotkey } from "./node-translation-hotkey"
 import { PageTranslationShortcut } from "./page-translation-shortcut"
@@ -32,7 +31,6 @@ export function ShortcutsPage() {
       <ConfigDetailSection backTo="/preference" title={i18n.t("options.shortcuts.title")}>
         <PageTranslationShortcut />
         <TranslationModeShortcut />
-        <DifficultWordsShortcut />
         <SelectionTranslationShortcut />
         <SelectionSpeakShortcut />
         <SelectionAnnotationShortcut />

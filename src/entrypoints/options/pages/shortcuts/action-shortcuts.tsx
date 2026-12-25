@@ -1,7 +1,6 @@
 import { useAtomValue, useSetAtom } from "jotai"
 import { Icon } from "@/components/icon"
 import { configAtom, configFieldsAtomMap } from "@/utils/atoms/config"
-import { configSyncLockedAtom, isLockedAction } from "@/utils/config-sync/locked"
 import { patchSelectionToolbarAction } from "@/utils/custom-actions"
 import { i18n } from "@/utils/i18n"
 import { buildCustomActionOptionsRoute } from "@/utils/navigation"
@@ -21,10 +20,9 @@ import { ShortcutConfigItem } from "./shortcut-config-item"
  */
 export function ActionShortcuts() {
   const config = useAtomValue(configAtom)
-  const lockedRecords = useAtomValue(configSyncLockedAtom)
   const setSelectionToolbar = useSetAtom(configFieldsAtomMap.selectionToolbar)
   const actions = getSelectionToolbarItems(config).flatMap((item) =>
-    item.kind === "action" && !isLockedAction(lockedRecords, item.action.id) ? [item.action] : [],
+    item.kind === "action" ? [item.action] : [],
   )
 
   return (

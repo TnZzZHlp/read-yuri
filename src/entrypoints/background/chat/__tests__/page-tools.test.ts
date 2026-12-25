@@ -1,5 +1,4 @@
-import type { ToolSet } from "ai"
-import type { LanguageModelV4 } from "../hosted-model"
+import type { LanguageModel, ToolSet } from "ai"
 import { isStepCount, streamText } from "ai"
 import { MockLanguageModelV4 } from "ai/test"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
@@ -7,6 +6,8 @@ import { browser } from "#imports"
 import { env } from "@/env"
 import { createPageTools } from "../page-tools"
 import { toToolSet } from "../tools"
+
+type LanguageModelV4 = Extract<LanguageModel, { specificationVersion: "v4" }>
 
 type StreamPart =
   Awaited<ReturnType<LanguageModelV4["doStream"]>>["stream"] extends ReadableStream<infer Part>
@@ -120,7 +121,7 @@ describe("read_page", () => {
   describe("on the ebook reader's page", () => {
     const READER = `${env.WXT_OFFICIAL_SITE_ORIGINS[0]}/en/ebooks/c6dabd00-9d78-4757-a4b1-1f22a3025bf4`
     const READER_PAGE = {
-      title: "Harbor Lights | Ebooks | Read Frog",
+      title: "Harbor Lights | Ebooks | Read Yuri",
       url: READER,
       markdown: "Tip: turn pages with the ← and → arrow keys",
     }
@@ -148,7 +149,7 @@ describe("read_page", () => {
       })
       expect(output.isError).toBeUndefined()
       expect(output.text).toContain(
-        "Title: 2 • The Lighthouse Method | Harbor Lights | Ebooks | Read Frog",
+        "Title: 2 • The Lighthouse Method | Harbor Lights | Ebooks | Read Yuri",
       )
       expect(output.text).toContain(`URL: ${READER}`)
       expect(output.text).toContain("A lighthouse does not try to light the whole sea.")
@@ -158,7 +159,7 @@ describe("read_page", () => {
     it("reads the reader's page when the browser keeps the reader out of the book's frames", async () => {
       executeScript.mockResolvedValue([{ frameId: 0, result: READER_PAGE }] as never)
       const output = await read(turnTools(7))
-      expect(output.text).toContain("Title: Harbor Lights | Ebooks | Read Frog")
+      expect(output.text).toContain("Title: Harbor Lights | Ebooks | Read Yuri")
       expect(output.text).toContain("arrow keys")
     })
   })

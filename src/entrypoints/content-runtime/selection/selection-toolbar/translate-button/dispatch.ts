@@ -7,7 +7,6 @@ import type { PromptableProviderRef } from "@/utils/providers/provider-ref"
 import type {
   ResolvedProviderRef,
   SelectionTranslationProviderRef,
-  SystemProviderRef,
 } from "@/utils/providers/provider-registry"
 import { LANGUAGE_ENGLISH_NAMES } from "@read-frog/definitions"
 import {
@@ -17,18 +16,15 @@ import {
   isTranslateProviderConfig,
   resolveModelId,
 } from "@read-frog/providers"
-import { classifyProviderConfig, classifyResolvedProvider } from "@/utils/analytics-provider"
+import { classifyProviderConfig } from "@/utils/analytics-provider"
 import { streamBackgroundText } from "@/utils/content-script/background-stream-client"
-import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { resolveGlossaryTermsFromCache } from "@/utils/glossary/active-matcher"
 import { trackGlossaryUsed } from "@/utils/glossary/analytics"
 import { translateTextCore } from "@/utils/host/translate/translate-text"
 import { getOrCreateWebPageContext } from "@/utils/host/translate/webpage-context"
 import { getOrGenerateWebPageSummary } from "@/utils/host/translate/webpage-summary"
-import { getTranslationDiagnostics } from "@/utils/hosted-ai/diagnostics"
 import { DOCUMENT_PAGE_SOURCE, givenPageContext } from "@/utils/page-source"
 import { getTranslatePromptFromConfig } from "@/utils/prompts/translate"
-import { checkProviderAvailability } from "@/utils/providers/provider-ref"
 
 // The three ways a selection gets translated — hosted Built-in AI, a local
 // LLM, a pure translate provider — shared by the translate button and word
@@ -169,95 +165,6 @@ export async function translateWithTextStream({
   return translatedText
 }
 
-export async function translateWithHostedTextStream({
-  preparedText,
-  provider,
-  translateRequest,
-  selectionContext,
-  page,
-  onChunk,
-  registerAbortController,
-}: {
-  preparedText: string
-  provider: SystemProviderRef
-  translateRequest: SelectionToolbarTranslateRequestSlice
-  /** The paragraph(s) the selection sits in; see utils/prompts/selection-context.ts. */
-  selectionContext?: SelectionPromptContext
-  page: PageSource
-  onChunk: (data: BackgroundTextStreamSnapshot) => void
-  registerAbortController: (abortController: AbortController) => void
-}) {
-  const targetLangName = LANGUAGE_ENGLISH_NAMES[translateRequest.language.targetCode]
-  const abortController = new AbortController()
-  registerAbortController(abortController)
-
-  // Smart context on hosted runs mirrors the BYOK LLM path: the summary is
-  // generated (and cached per page + provider) on the same Built-in AI
-  // provider. Fail soft — a summary the tier cannot fund degrades to raw
-  // context instead of blocking the translation, whose own stream surfaces
-  // the real error.
-  let summaryProviderRef: PromptableProviderRef | null = null
-  if (translateRequest.enableAIContentAware) {
-    const availability = await checkProviderAvailability(provider, "selectionTranslation")
-    summaryProviderRef = availability.available ? availability.providerRef : null
-  }
-  const webPageContext = await getSelectionWebPagePromptContext(
-    summaryProviderRef,
-    translateRequest.enableAIContentAware,
-    page,
-  )
-  const glossaryTerms = resolveGlossaryTermsFromCache(
-    preparedText,
-    translateRequest.glossaryEnabled,
-    translateRequest.language.targetCode,
-  )
-  trackGlossaryUsed(
-    "selectionTranslation",
-    glossaryTerms,
-    translateRequest.language.targetCode,
-    classifyResolvedProvider(provider),
-  )
-  if (abortController.signal.aborted) {
-    throw new DOMException("aborted", "AbortError")
-  }
-
-  const { systemPromptBlocks, prompt, diagnostics } = getTranslatePromptFromConfig(
-    { customPromptsConfig: translateRequest.customPromptsConfig },
-    targetLangName,
-    preparedText,
-    {
-      ...(webPageContext
-        ? {
-            context: {
-              webTitle: webPageContext.webTitle,
-              webDescription: webPageContext.webDescription,
-              webContent: webPageContext.webContent,
-              webSummary: webPageContext.webSummary,
-            },
-          }
-        : {}),
-      glossaryTerms,
-      selectionContext,
-    },
-  )
-
-  return streamBackgroundText(
-    {
-      providerKind: "system",
-      providerId: provider.id,
-      requestId: getRandomUUID(),
-      hostedFeature: "selectionTranslation",
-      instructions: systemPromptBlocks,
-      prompt,
-      builtInAiDiagnostics: getTranslationDiagnostics("selectionTranslation", diagnostics, 1),
-    },
-    {
-      signal: abortController.signal,
-      onChunk,
-    },
-  )
-}
-
 export async function translateWithStandardProvider({
   text,
   provider,
@@ -338,17 +245,6 @@ export async function translateSelection({
   registerAbortController: (abortController: AbortController) => void
 }): Promise<{ output: string; thinking: ThinkingSnapshot | null }> {
   const handleChunk = onChunk ?? (() => {})
-  if (provider.kind === "system") {
-    return translateWithHostedTextStream({
-      preparedText,
-      provider,
-      translateRequest,
-      selectionContext,
-      page,
-      onChunk: handleChunk,
-      registerAbortController,
-    })
-  }
   if (!isTranslateProviderConfig(provider.config)) {
     throw new Error("The configured provider cannot translate a selection.")
   }

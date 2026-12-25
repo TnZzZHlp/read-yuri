@@ -1,7 +1,6 @@
 import type { ProviderConfig } from "@read-frog/providers"
 import { describe, expect, it } from "vitest"
 import {
-  BUILT_IN_AI_FEATURE_PROVIDER,
   classifyProviderConfig,
   classifyResolvedProvider,
   classifySerializedProvider,
@@ -9,7 +8,6 @@ import {
   normalizeFeatureProviderAnalytics,
   UNKNOWN_FEATURE_PROVIDER,
 } from "@/utils/analytics-provider"
-import { DEFAULT_BUILT_IN_AI_PROVIDER_ID } from "@/utils/providers/provider-registry"
 
 const openAIProvider = {
   id: "openai-provider-id",
@@ -45,32 +43,21 @@ describe("feature provider analytics", () => {
     })
   })
 
-  it("maps a Built-in AI model to the analytics-only name, recording the model", () => {
+  it("classifies a resolved local provider using its canonical provider type", () => {
     expect(
       classifyResolvedProvider({
-        kind: "system",
-        id: DEFAULT_BUILT_IN_AI_PROVIDER_ID,
-        name: "GPT-6 Luna",
-        model: "gpt-6-luna",
+        kind: "local",
+        id: openAIProvider.id,
+        name: openAIProvider.name,
+        config: openAIProvider,
       }),
-    ).toEqual({ ...BUILT_IN_AI_FEATURE_PROVIDER, built_in_ai_model: "gpt-6-luna" })
-    expect(BUILT_IN_AI_FEATURE_PROVIDER).toEqual({
-      provider: "read-frog-built-in-ai",
+    ).toEqual({
+      provider: "openai",
       backend_kind: "llm",
     })
   })
 
-  it("classifies a serialized ref the same way, reading the id a transport keeps", () => {
-    expect(
-      classifySerializedProvider({
-        kind: "system",
-        providerId: DEFAULT_BUILT_IN_AI_PROVIDER_ID,
-        model: "gpt-6-luna",
-        modelTier: "normal",
-        modelRevision: "rev-1",
-        reasoning: null,
-      }),
-    ).toEqual({ ...BUILT_IN_AI_FEATURE_PROVIDER, built_in_ai_model: "gpt-6-luna" })
+  it("classifies a serialized local ref", () => {
     expect(classifySerializedProvider({ kind: "local", config: googleTranslateProvider })).toEqual({
       provider: "google-translate",
       backend_kind: "non_llm",
@@ -92,24 +79,7 @@ describe("feature provider analytics", () => {
     expect(normalizeFeatureProviderAnalytics("not-a-provider", "llm")).toEqual(
       UNKNOWN_FEATURE_PROVIDER,
     )
-  })
-
-  it("keeps a Built-in AI event's model when it is a model id, and only then", () => {
-    expect(normalizeFeatureProviderAnalytics("read-frog-built-in-ai", "llm", "gpt-6-luna")).toEqual(
-      { ...BUILT_IN_AI_FEATURE_PROVIDER, built_in_ai_model: "gpt-6-luna" },
-    )
-    // From a content script that predates models.
-    expect(normalizeFeatureProviderAnalytics("read-frog-built-in-ai", "llm")).toEqual(
-      BUILT_IN_AI_FEATURE_PROVIDER,
-    )
-    expect(
-      normalizeFeatureProviderAnalytics("read-frog-built-in-ai", "llm", "x".repeat(65)),
-    ).toEqual(BUILT_IN_AI_FEATURE_PROVIDER)
-    expect(normalizeFeatureProviderAnalytics("read-frog-built-in-ai", "llm", 42)).toEqual(
-      BUILT_IN_AI_FEATURE_PROVIDER,
-    )
-    // A model rides only on Built-in AI.
-    expect(normalizeFeatureProviderAnalytics("google-translate", "non_llm", "gpt-6-luna")).toEqual({
+    expect(normalizeFeatureProviderAnalytics("google-translate", "non_llm")).toEqual({
       provider: "google-translate",
       backend_kind: "non_llm",
     })

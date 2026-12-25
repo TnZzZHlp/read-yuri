@@ -54,7 +54,7 @@ describe("chatSystemPrompt", () => {
     const UNREACHABLE = chatSystemPrompt(["read_page"], { notebooksUnreachable: true })
 
     it("has the model say that the notebooks cannot be reached, and not to sign in", () => {
-      expect(UNREACHABLE).toContain("Read Frog's server could not be reached")
+      expect(UNREACHABLE).toContain("Read Yuri's server could not be reached")
       expect(UNREACHABLE).toContain("Do not tell them to sign in.")
       expect(UNREACHABLE).not.toContain("needs signing in")
     })
@@ -129,7 +129,7 @@ describe("chatSystemPrompt", () => {
       expect(ONLINE).toContain("web_search searches the web")
       expect(ONLINE).toContain("do not search for what you know well")
       expect(ONLINE).toContain("read the page with read_url")
-      expect(ONLINE).toContain("A search goes to Read Frog's search service")
+      expect(ONLINE).toContain("A search goes to Read Yuri's search service")
       expect(ONLINE).not.toContain("An address goes to its website.")
       expect(ONLINE).not.toContain("The user turned off")
     })
@@ -137,19 +137,19 @@ describe("chatSystemPrompt", () => {
     // Told of a tool it does not have, a model calls it all the same, and the call fails.
     it("names a web tool the user turned off, and does not tell the model to use it", () => {
       expect(READING).toContain(
-        "The user turned off web_search in Read Frog's options, on the Chat page under tool permissions: when what they ask needs it, say so in one sentence",
+        "The user turned off web_search in Read Yuri's options, on the Chat page under tool permissions: when what they ask needs it, say so in one sentence",
       )
       expect(READING).not.toContain("web_search searches the web")
 
       const SEARCHING = chatSystemPrompt(["read_page", "web_search"])
-      expect(SEARCHING).toContain("The user turned off read_url in Read Frog's options")
+      expect(SEARCHING).toContain("The user turned off read_url in Read Yuri's options")
       expect(SEARCHING).not.toContain("read_url reads a web page")
       expect(SEARCHING).not.toContain("read the page with read_url")
     })
 
     it("says the model cannot reach the web when the user turned both tools off", () => {
       expect(WITHOUT).toContain(
-        "You cannot read or search the web. The user turned off web_search, read_url in Read Frog's options",
+        "You cannot read or search the web. The user turned off web_search, read_url in Read Yuri's options",
       )
       expect(WITHOUT).toContain("they can turn them back on there")
       expect(WITHOUT).not.toContain("read_url reads")
@@ -229,7 +229,7 @@ describe("chatSystemPrompt", () => {
     it("names the tools that are off, and where to turn them back on", () => {
       const prompt = withOff("delete_notes", "list_notes")
       expect(prompt).toContain(
-        "The user turned off list_notes, delete_notes in Read Frog's options, on the Chat page under tool permissions",
+        "The user turned off list_notes, delete_notes in Read Yuri's options, on the Chat page under tool permissions",
       )
       // Saving takes neither, and is told as before.
       expect(prompt).toContain("Save to a notebook when the user asks")

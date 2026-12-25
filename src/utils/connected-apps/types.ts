@@ -91,7 +91,7 @@ export interface AnkiSavePayload {
   app: "anki"
   deckName: string
   modelName: string
-  /** Set when Read Frog makes the note type if Anki lacks it: its fields, in order. */
+  /** Set when Read Yuri makes the note type if Anki lacks it: its fields, in order. */
   createModelFields?: string[]
   /** Every field the notes fill: a note type that exists must have them all. */
   requiredFields: string[]

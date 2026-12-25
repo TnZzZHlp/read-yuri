@@ -5,11 +5,7 @@ import type { SubtitlesPlatform } from "@/types/config/subtitles"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext } from "@/utils/analytics"
 import { getLocalConfig } from "@/utils/config/storage"
-import { SUBTITLES_SOURCE } from "@/utils/constants/subtitles"
 import { isFeatureOn } from "@/utils/features"
-import { i18n } from "@/utils/i18n"
-import { ensureAiSubtitlesAccess } from "@/utils/subtitles/ai/access-guard"
-import { showAiSubtitlesWallToast } from "@/utils/subtitles/toast"
 import { subtitlesSidebarOpenAtom, subtitlesStore } from "../atoms"
 import { createOperationGeneration } from "./operation-generation"
 
@@ -107,33 +103,5 @@ export class SubtitlesStartRequests {
     return this.pendingAiRequestChecks > 0
   }
 
-  requestAiSubtitles = async (): Promise<void> => {
-    const turnOff = this.turnOffGeneration.current()
-    this.pendingAiRequestChecks++
-    try {
-      if (!(await ensureAiSubtitlesAccess())) return
-      // Asked side by side, so a player that never answers costs one wait, not two.
-      const [live, privateVideo] = await Promise.all([
-        this.config.isLiveContent?.(),
-        this.config.isPrivateVideo?.(),
-      ])
-      if (live) {
-        showAiSubtitlesWallToast(
-          this.config.liveContentMessage?.() ?? i18n.t("subtitles.errors.aiLiveReplayUnsupported"),
-        )
-        return
-      }
-      // The server can't open a private video, and the job would fail only after minutes.
-      if (privateVideo) {
-        showAiSubtitlesWallToast(i18n.t("subtitles.errors.aiPrivateVideoUnsupported"))
-        return
-      }
-    } finally {
-      this.pendingAiRequestChecks--
-    }
-    // Subtitles the reader turned off while the checks ran stay off.
-    if (!this.turnOffGeneration.isCurrent(turnOff)) return
-    this.cancelFirstPlayStart()
-    return this.subtitlesSwitch.switchSubtitlesFetcher(SUBTITLES_SOURCE.AI)
-  }
+  requestAiSubtitles = async (): Promise<void> => {}
 }

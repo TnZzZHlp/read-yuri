@@ -96,7 +96,7 @@ describe("isTextShownAt", () => {
     word.textContent = "Immersive Translate"
     block.append("An alternative to ", word)
     const header = document.createElement("header")
-    const overlay = document.createElement("read-frog-selection")
+    const overlay = document.createElement("read-yuri-selection")
     overlay.setAttribute(OVERLAY_HOST_ATTRIBUTE, "")
     const layerHost = document.createElement("div")
     document.body.append(header, block, overlay, layerHost)
@@ -271,7 +271,7 @@ describe("AnnotationLayer", () => {
     // layer, and over it where a <body> with a stacking context of its own
     // keeps the popover under the layer.
     function covered(layerOnTop: boolean) {
-      const overlay = document.createElement("read-frog-selection")
+      const overlay = document.createElement("read-yuri-selection")
       overlay.setAttribute(OVERLAY_HOST_ATTRIBUTE, "")
       document.body.append(overlay)
       return layOut(1, (block, host) => {

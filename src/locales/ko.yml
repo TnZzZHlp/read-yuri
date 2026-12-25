@@ -1,5 +1,5 @@
-name: Read Frog
-extName: "Read Frog - AI 이중 번역·동영상 자막·단어장"
+name: Read Yuri
+extName: "Read Yuri - AI 이중 번역·동영상 자막·단어장"
 extDescription: "웹페이지와 YouTube·Netflix·X 동영상 자막을 AI로 이중 번역합니다. 모르는 단어는 저장해 플래시카드로 복습하세요."
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
 account:
@@ -63,7 +63,7 @@ sidePanel:
     nothingDueTitle: "오늘 복습할 카드가 없습니다"
     signedOut:
       title: "로그인하고 복습 보기"
-      description: "저장한 단어와 복습 기록은 Read Frog 계정에 있습니다. 로그인하면 오늘 복습할 카드 수가 여기에 표시됩니다."
+      description: "저장한 단어와 복습 기록은 Read Yuri 계정에 있습니다. 로그인하면 오늘 복습할 카드 수가 여기에 표시됩니다."
       logIn: "로그인"
     noNotebase:
       title: "아직 복습할 카드가 없습니다"
@@ -157,7 +157,7 @@ sidePanel:
       readingWebPage: "웹 페이지를 읽는 중"
       allowSite: "$1 액세스 허용"
       siteAllowed: "허용했습니다. 다시 물어보면 페이지를 읽을 수 있습니다."
-      allowSiteInBrowser: "Read Frog가 $1을(를) 읽으려면 브라우저의 확장 프로그램 설정에서 이 사이트 접근을 허용한 다음 다시 질문하세요."
+      allowSiteInBrowser: "Read Yuri가 $1을(를) 읽으려면 브라우저의 확장 프로그램 설정에서 이 사이트 접근을 허용한 다음 다시 질문하세요."
       searchedWeb: "웹을 검색함"
       searchingWeb: "웹을 검색하는 중"
       searchedWebFor: "웹에서 “$1” 검색함"
@@ -243,7 +243,7 @@ sidePanel:
       tooLong: "이 대화는 모델이 처리하기에 너무 깁니다. 새 채팅을 시작하세요."
       cutOff: "모델의 답변이 끝나기 전에 끊겼습니다. 다시 시도하거나 한 번에 요청하는 양을 줄여 보세요."
       tooManySteps: "이 답변은 단계가 너무 많아 중단되었습니다. 다시 시도하면 이어서 진행하며, 한 번에 요청하는 양을 줄일 수도 있습니다."
-      disconnected: "Read Frog와의 연결이 끊어졌습니다. 다시 시도하세요."
+      disconnected: "Read Yuri와의 연결이 끊어졌습니다. 다시 시도하세요."
       imagesDropped: "모델이 이미지를 받지 못했습니다. 이미지 없이 다시 시도하거나 이미지를 읽을 수 있는 모델을 선택하세요."
   tooNarrow:
     title: "패널이 너무 좁습니다"
@@ -285,7 +285,7 @@ popup:
     unavailable: 불러올 수 없음
     openUsagePage: 사용량 페이지 열기
   blog:
-    notification: Read Frog의 새로운 소식
+    notification: Read Yuri의 새로운 소식
   aiSmartContext: AI 스마트 컨텍스트
   aiSmartContextDescription: 웹페이지 컨텍스트를 사용하여 번역 품질을 향상시킵니다. LLM 제공업체가 필요합니다.
   aiSmartContextNotice:
@@ -302,7 +302,7 @@ popup:
     tooltip: "이 사이트와 페이지 번역 스위치"
     thisSite: "이 사이트"
   storeReview:
-    title: Read Frog 잘 쓰고 계신가요?
+    title: Read Yuri 잘 쓰고 계신가요?
     description: 스토어에 리뷰를 남기면 더 많은 사람이 찾을 수 있어요.
     action: 리뷰 남기기
     dismiss: 닫기
@@ -366,23 +366,23 @@ options:
     product: 제품
   fileTranslation:
     title: "파일 번역"
-    pageDescription: "Read Frog 웹사이트에서 PDF와 EPUB 전자책을 번역하고 읽을 수 있습니다."
+    pageDescription: "Read Yuri 웹사이트에서 PDF와 EPUB 전자책을 번역하고 읽을 수 있습니다."
     settings: "설정"
   pdf:
     title: "PDF"
     description: "수식, 표, 이미지를 그대로 둔 채 PDF 전체를 번역하고 원문과 나란히 읽습니다. 컴퓨터의 PDF를 열어 선택한 텍스트를 번역할 수도 있습니다."
-    demoImageAlt: "Read Frog 웹사이트에서 PDF 원문과 번역을 나란히 보며, 선택한 단어를 사전에서 찾아본 모습"
+    demoImageAlt: "Read Yuri 웹사이트에서 PDF 원문과 번역을 나란히 보며, 선택한 단어를 사전에서 찾아본 모습"
     translate:
       title: "PDF 번역"
     read:
       title: "PDF 읽기"
       viewerButton:
         title: "브라우저 내장 PDF 뷰어에 '번역 | 읽기' 버튼 표시"
-        description: "확장 프로그램은 브라우저 내장 PDF 뷰어 안에서 작동하지 않습니다. '번역'은 같은 PDF를 Read Frog PDF 번역으로 보내고, '읽기'는 Read Frog PDF 리더에서 엽니다."
+        description: "확장 프로그램은 브라우저 내장 PDF 뷰어 안에서 작동하지 않습니다. '번역'은 같은 PDF를 Read Yuri PDF 번역으로 보내고, '읽기'는 Read Yuri PDF 리더에서 엽니다."
   ebooks:
     title: "전자책"
     description: "EPUB 책을 모든 단락 아래의 번역과 함께 읽을 수 있습니다. 읽던 위치는 자동으로 저장됩니다."
-    demoImageAlt: "Read Frog 리더에서 연 전자책, 각 단락 아래에 번역이 있음"
+    demoImageAlt: "Read Yuri 리더에서 연 전자책, 각 단락 아래에 번역이 있음"
     library:
       progress: "$1% 읽음"
       continue: "이어 읽기"
@@ -394,8 +394,8 @@ options:
       description: "리더의 단락 번역과 선택 영역 번역은 웹 페이지와 같은 설정을 사용합니다."
   notebase:
     title: "Notebase"
-    pageDescription: "읽으면서 저장한 단어와 설명은 Notebase에 모입니다. Read Frog가 이를 카드로 만들고, 잊기 전에 복습하도록 일정을 잡아 줍니다."
-    demoImageAlt: "Read Frog 웹사이트의 Notebase에 기사에서 저장한 단어들이 있고, 그중 한 단어의 복습 카드가 옆에 있는 모습"
+    pageDescription: "읽으면서 저장한 단어와 설명은 Notebase에 모입니다. Read Yuri가 이를 카드로 만들고, 잊기 전에 복습하도록 일정을 잡아 줍니다."
+    demoImageAlt: "Read Yuri 웹사이트의 Notebase에 기사에서 저장한 단어들이 있고, 그중 한 단어의 복습 카드가 옆에 있는 모습"
     yours:
       title: "내 Notebase"
     review:
@@ -418,15 +418,15 @@ options:
         description: "ChatGPT나 Claude를 연결한 뒤 기사를 보내고 어려운 단어를 저장해 달라고 하세요."
   mcp:
     title: "AI 어시스턴트 연결"
-    pageDescription: "ChatGPT, Claude 등 AI 어시스턴트가 내 Read Frog Notebase를 읽고 쓸 수 있게 합니다. 단어 저장, 퀴즈, 복습 계획에 쓸 수 있어요. 이 기능은 MCP로 동작하며 모든 요금제에서 사용할 수 있습니다."
-    demoImageAlt: "AI 어시스턴트가 기사의 어려운 단어를 Read Frog Notebase에 저장하는 모습"
+    pageDescription: "ChatGPT, Claude 등 AI 어시스턴트가 내 Read Yuri Notebase를 읽고 쓸 수 있게 합니다. 단어 저장, 퀴즈, 복습 계획에 쓸 수 있어요. 이 기능은 MCP로 동작하며 모든 요금제에서 사용할 수 있습니다."
+    demoImageAlt: "AI 어시스턴트가 기사의 어려운 단어를 Read Yuri Notebase에 저장하는 모습"
     connect:
       title: "연결"
       chatgpt:
-        description: "Read Frog는 ChatGPT 앱 디렉터리에 등록되어 있습니다. 추가한 뒤 안내에 따라 Read Frog 계정에 로그인하세요."
+        description: "Read Yuri는 ChatGPT 앱 디렉터리에 등록되어 있습니다. 추가한 뒤 안내에 따라 Read Yuri 계정에 로그인하세요."
         action: "ChatGPT에서 연결"
       claude:
-        description: "Read Frog는 Claude 커넥터 디렉터리에 등록되어 있습니다. 추가한 뒤 안내에 따라 Read Frog 계정에 로그인하세요."
+        description: "Read Yuri는 Claude 커넥터 디렉터리에 등록되어 있습니다. 추가한 뒤 안내에 따라 Read Yuri 계정에 로그인하세요."
         action: "Claude에서 연결"
       other:
         title: "기타 클라이언트"
@@ -435,7 +435,7 @@ options:
         guide: "연결 가이드"
     prompts:
       title: "이렇게 물어보세요"
-      saveWords: "이 기사에서 어려운 단어를 Read Frog에 저장해 줘"
+      saveWords: "이 기사에서 어려운 단어를 Read Yuri에 저장해 줘"
       quiz: "이번 주에 저장한 단어로 객관식 문제 5개 내 줘"
       dueToday: "오늘 복습할 카드가 몇 장이야? 시간은 얼마나 걸려?"
       needs: "필요한 권한: $1"
@@ -454,12 +454,12 @@ options:
     translationHub: 번역 허브
   helpAndCommunity:
     title: 도움말 및 커뮤니티
-    pageDescription: Read Frog 사용법을 익히고, 팀에 도움을 요청하거나, 커뮤니티에서 다른 사용자와 교류하세요.
+    pageDescription: Read Yuri 사용법을 익히고, 팀에 도움을 요청하거나, 커뮤니티에서 다른 사용자와 교류하세요.
     help:
       title: 도움말
     tutorial:
       title: 사용 가이드
-      description: 문서를 읽고 Read Frog 사용법을 알아보세요
+      description: 문서를 읽고 Read Yuri 사용법을 알아보세요
     email:
       title: 이메일 문의
       description: support@readfrog.app 으로 팀에 직접 연락하세요
@@ -515,8 +515,8 @@ options:
       loadError: 로그인된 브라우저를 불러오지 못했습니다.
   apiProviders:
     title: API 제공업체
-    pageDescription: Read Frog의 내장 모델을 사용하거나 타사 AI 서비스를 연결하고, 각 기능에 사용할 항목을 선택하세요.
-    description: Read Frog의 내장 모델을 사용하거나 타사 제공업체를 추가합니다. 20개 이상의 제공업체가 사전 설정되어 있으며, Chat Completions 호환 API와 Open Responses API도 사용자 정의로 추가할 수 있습니다.
+    pageDescription: Read Yuri의 내장 모델을 사용하거나 타사 AI 서비스를 연결하고, 각 기능에 사용할 항목을 선택하세요.
+    description: Read Yuri의 내장 모델을 사용하거나 타사 제공업체를 추가합니다. 20개 이상의 제공업체가 사전 설정되어 있으며, Chat Completions 호환 API와 Open Responses API도 사용자 정의로 추가할 수 있습니다.
     configTitle: 제공업체 구성
     addProvider: 제공업체 추가
     builtInProvider: 내장 모델
@@ -643,8 +643,8 @@ options:
         customChatComplete: 사용자 정의 Chat Complete
         customResponses: 사용자 정의 Responses
       attribution:
-        builtInAi: Read Frog가 호스팅하는 표준 모델입니다. 로그인하면 주간 할당량 안에서 무료로 사용할 수 있습니다.
-        builtInAiAdvance: Read Frog가 호스팅하는 고급 모델로, Ultra 멤버 전용입니다.
+        builtInAi: Read Yuri가 호스팅하는 표준 모델입니다. 로그인하면 주간 할당량 안에서 무료로 사용할 수 있습니다.
+        builtInAiAdvance: Read Yuri가 호스팅하는 고급 모델로, Ultra 멤버 전용입니다.
       description:
         openai: GPT 모델을 제공하는 OpenAI 공식 API
         azure: Azure 배포를 통해 OpenAI 모델 사용
@@ -732,12 +732,12 @@ options:
     unsupported: 이 주소는 일치시킬 수 없습니다. 포트와 http, https 이외의 스킴은 지원하지 않습니다.
   preference:
     title: 환경 설정
-    pageDescription: Read Frog의 모양과 실행 범위, 설정 동기화 및 백업 방식을 지정하세요.
+    pageDescription: Read Yuri의 모양과 실행 범위, 설정 동기화 및 백업 방식을 지정하세요.
     appearanceAndLanguage:
       title: 모양 및 언어
       theme:
         title: 테마
-        description: Read Frog의 테마를 선택하세요.
+        description: Read Yuri의 테마를 선택하세요.
         system: 시스템
         light: 라이트
         dark: 다크
@@ -859,7 +859,7 @@ options:
           accountChangedRetry: 대화 상자가 열려 있는 동안 로그인된 Google 계정이 바뀌었습니다. 아무것도 업로드하지 않았습니다. 다시 동기화하세요.
           busy: 다른 탭에서 용어집을 동기화하고 있습니다.
           malformed: 클라우드의 용어집 파일을 읽을 수 없어 아무것도 변경하지 않았습니다.
-          versionTooNew: 해당 용어집 파일은 더 새로운 버전의 Read Frog가 저장한 것입니다. 먼저 확장 프로그램을 업데이트하세요.
+          versionTooNew: 해당 용어집 파일은 더 새로운 버전의 Read Yuri가 저장한 것입니다. 먼저 확장 프로그램을 업데이트하세요.
           duplicateFiles: 클라우드에 용어집 파일이 여러 개 있습니다. 아무것도 변경하지 않았으니 여분의 파일을 삭제해 주세요.
           capExceeded: "병합하면 용어집 한도를 $1개 초과하므로 아무것도 변경하지 않았습니다."
           failed: 용어집 동기화 실패
@@ -872,9 +872,67 @@ options:
             moreConflicts: "다른 $1 개의 차이는 목록에 없습니다. 모두 병합 결과를 따릅니다."
             confirm: 동기화
             cancel: 취소
+      webdav:
+        title: WebDAV 동기화
+        description: 설정(공급자 API 키 포함)과 용어집을 WebDAV 서버와 동기화합니다. WebDAV 자격 증명은 이 기기에만 저장됩니다.
+        configure: 설정
+        sync: 지금 동기화
+        syncing: 동기화 중...
+        syncError: WebDAV 동기화에 실패했습니다. 다시 시도해 주세요
+        busy: 다른 WebDAV 동기화가 이미 진행 중입니다.
+        endpointChangedError: 대화 상자가 열려 있는 동안 WebDAV 서버 또는 경로가 변경되어 업로드가 취소되었습니다. 다시 동기화해 주세요.
+        autoSyncBadge: 자동 동기화
+        pendingConflictHint: 백그라운드 동기화에서 충돌 또는 확인이 필요한 항목이 발견되었습니다. 지금 동기화를 눌러 해결하세요.
+        dialog:
+          title: WebDAV 설정
+          description: WebDAV 서버 URL과 자격 증명을 입력하세요. 설정은 로컬에만 저장됩니다.
+          url: 서버 URL
+          username: 사용자 이름
+          password: 비밀번호
+          showPassword: 비밀번호 표시
+          hidePassword: 비밀번호 숨기기
+          remotePath: 원격 디렉터리
+          allowInsecureHttp: 안전하지 않은 HTTP 허용
+          allowInsecureHttpDescription: 경고：WebDAV 자격 증명과 API 키가 암호화 없이 전송됩니다. 신뢰할 수 있는 로컬 네트워크에서만 사용하세요.
+          autoSync: 정기 자동 동기화
+          autoSyncDescription: 충돌이 없을 때 백그라운드에서 자동으로 동기화합니다.
+          autoSyncInterval: 동기화 간격
+          intervalMinutes: "$1분마다"
+          intervalHours: "$1시간마다"
+          testConnection: 연결 테스트
+          testing: 테스트 중...
+          testSuccess: WebDAV 서버 연결에 성공했습니다
+          testFailed: WebDAV 연결에 실패했습니다
+          clear: 초기화
+          clearSuccess: WebDAV 설정이 삭제되었습니다
+          clearError: WebDAV 설정 삭제에 실패했습니다
+          cancel: 취소
+          save: 저장
+          saveSuccess: WebDAV 설정이 저장되었습니다
+          saveError: WebDAV 설정 저장에 실패했습니다
+        errors:
+          invalidUrl: 올바른 HTTPS WebDAV URL과 원격 경로를 입력하세요.
+          insecureHttp: 기본적으로 HTTPS가 필요합니다. 신뢰할 수 있는 로컬 네트워크에서만 '안전하지 않은 HTTP 허용'을 켜세요.
+          urlCredentialsForbidden: 서버 URL에는 자격 증명, 쿼리 또는 프래그먼트를 포함할 수 없습니다.
+          invalidUsername: 사용자 이름에 콜론(:)을 포함할 수 없습니다.
+          invalidRemotePath: 원격 경로에 '..'을 포함할 수 없습니다.
+          authFailed: 인증에 실패했습니다. 사용자 이름과 비밀번호를 확인하세요.
+          forbidden: WebDAV 서버에서 접근이 거부되었습니다. 폴더 권한을 확인하세요.
+          notFound: 서버에서 WebDAV 경로 또는 파일을 찾을 수 없습니다.
+          preconditionFailed: 동기화 중 원격 파일이 변경되었습니다. 다시 동기화해 주세요.
+          weakValidator: WebDAV 서버가 강한 ETag를 제공하지 않아 안전한 자동 덮어쓰기를 건너뛰었습니다. 수동 동기화를 실행하세요.
+          malformedConfig: 원격 WebDAV 설정 파일이 손상되었거나 올바르지 않습니다.
+          staleConflict: 대화 상자가 열려 있는 동안 로컬 또는 원격 설정이 변경되었습니다. 다시 동기화해 주세요.
+          timeout: WebDAV 요청 시간이 초과되었습니다. 서버와 네트워크를 확인하세요.
+          payloadTooLarge: 원격 WebDAV 파일이 허용된 최대 크기를 초과합니다.
+          redirectBlocked: WebDAV 서버의 안전하지 않은 리디렉션을 차단했습니다.
+          unsupportedDav: 서버가 올바른 WebDAV 응답을 반환하지 않았습니다. URL을 확인하세요.
+          glossaryMalformed: 원격 용어집 파일을 읽을 수 없습니다. 변경 사항이 없습니다.
+          network: WebDAV 서버에 연결할 수 없습니다. URL과 네트워크를 확인하세요.
+          serverError: WebDAV 서버에서 오류가 발생했습니다. 나중에 다시 시도해 주세요.
       manualSyncPage:
         title: "수동 동기화"
-        description: "Google Drive 또는 설정 파일로 원할 때 설정과 용어집을 동기화합니다"
+        description: "Google Drive, WebDAV 또는 설정 파일로 원할 때 설정과 용어집을 동기화합니다"
       manualSync:
         title: "설정 파일 동기화"
         description: "설정을 파일로 내보내거나 파일에서 가져옵니다. 용어집도 함께 포함됩니다"
@@ -889,7 +947,7 @@ options:
         glossaryUndone: 용어집을 가져오기 전 상태로 되돌렸습니다
         glossaryUndoUnavailable: 실행 취소를 더 이상 사용할 수 없습니다 — 이후 용어집이 변경되었습니다.
         glossaryMalformed: 그 파일의 용어집을 읽을 수 없습니다. 아무것도 변경하지 않았습니다.
-        glossaryVersionTooNew: 그 파일의 용어집은 더 새로운 버전의 Read Frog가 저장한 것입니다. 먼저 확장 프로그램을 업데이트하세요.
+        glossaryVersionTooNew: 그 파일의 용어집은 더 새로운 버전의 Read Yuri가 저장한 것입니다. 먼저 확장 프로그램을 업데이트하세요.
         glossaryCapExceeded: "그 파일의 용어집 항목이 한도 $2개보다 $1개 많습니다. 아무것도 변경하지 않았습니다."
         exportOptions:
           title: 내보내기 옵션 선택
@@ -1546,8 +1604,8 @@ options:
         title: 사용자 경험
         analytics:
           title: 사용자 경험 개선에 기여
-          tooltip: 켜면 Read Frog가 익명 사용 신호를 전송하여 버그를 찾아내고, 기능 안정성을 검증하고, 성능과 UX 디테일을 개선하며, 앞으로 무엇을 우선적으로 만들지 결정하는 데 활용합니다.
-          description: 버그를 찾고 UI 레이아웃을 다듬는 등 Read Frog 개선에 기여합니다
+          tooltip: 켜면 Read Yuri가 익명 사용 신호를 전송하여 버그를 찾아내고, 기능 안정성을 검증하고, 성능과 UX 디테일을 개선하며, 앞으로 무엇을 우선적으로 만들지 결정하는 데 활용합니다.
+          description: 버그를 찾고 UI 레이아웃을 다듬는 등 Read Yuri 개선에 기여합니다
     glossary:
       title: 용어집
       pageDescription: 중요한 단어에 고정된 번역을 지정하고, 각 목록이 적용될 곳을 선택하세요.
@@ -1634,7 +1692,7 @@ options:
       importModeMerge: 목록에 추가
       importModeReplace: 목록 교체
       importEmpty: 해당 파일에서 용어를 찾을 수 없습니다.
-      importMissingHeader: "이 파일은 Read Frog 용어집 내보내기 파일이 아닙니다. 다음 열이 필요합니다:"
+      importMissingHeader: "이 파일은 Read Yuri 용어집 내보내기 파일이 아닙니다. 다음 열이 필요합니다:"
       importOverflow: "이 가져오기는 한도를 $1개 초과합니다. 아무것도 변경되지 않았습니다."
       importSuccess: "$1개를 새로 가져오고 $2개를 업데이트했습니다."
       importSkipped: "잘못된 행 $1개와 중복 $2개를 건너뛰었습니다."
@@ -1672,7 +1730,7 @@ options:
       loadError: 읽기 수준을 불러오지 못했습니다. 잠시 후 다시 시도하세요.
   contextMenu:
     title: 컨텍스트 메뉴
-    pageDescription: 브라우저 우클릭 메뉴에 표시되는 Read Frog 항목을 설정하세요.
+    pageDescription: 브라우저 우클릭 메뉴에 표시되는 Read Yuri 항목을 설정하세요.
     demoImageAlt: 컨텍스트 메뉴 데모
   translation:
     title: "웹 페이지"
@@ -1749,7 +1807,7 @@ options:
       description: 다양한 유형의 프롬프트를 사용자 정의하여, 번역 시 프롬프트 유형을 직접 조정할 수 있습니다. 프롬프트는 사용자가 LLM에게 보내는 텍스트를 말합니다.
       managePrompts: 프롬프트 관리
       communityPrompts: 커뮤니티에서 프롬프트 가져오기 또는 공유
-      communityPromptsUrl: https://github.com/mengxi-ream/read-frog/discussions/821
+      communityPromptsUrl: https://github.com/mengxi-ream/read-yuri/discussions/821
       variableReference: 변수 레퍼런스
       variableReferenceUrl: https://readfrog.app/ko/docs/page-translation/prompts/variables
       addPrompt: 프롬프트 추가
@@ -1892,7 +1950,7 @@ options:
       title: "도구 권한"
       description: "AI가 각 도구를 쓰기 전에 먼저 물어볼지 정합니다. 노트를 수정하거나 삭제하는 도구는 기본적으로 매번 묻습니다."
       loading: "도구 목록을 불러오는 중…"
-      unreachable: "지금은 Read Frog에 연결할 수 없어 Notebase 도구를 표시하지 못했습니다."
+      unreachable: "지금은 Read Yuri에 연결할 수 없어 Notebase 도구를 표시하지 못했습니다."
       signedOut: "로그인하면 Notebase 도구도 여기서 설정할 수 있습니다."
       defaultIs: "기본값: $1"
       permission:
@@ -1914,13 +1972,13 @@ options:
       stopPreview: "$1 미리 듣기 중지"
       previewFailed: "$1 음성을 재생하지 못했습니다. 다시 시도"
       readFrog:
-        title: Read Frog 음성 사용
-        description: 켜면 Read Frog의 음성 서비스로, 끄면 Microsoft Edge의 음성 서비스로 읽어 줍니다.
+        title: Read Yuri 음성 사용
+        description: 켜면 Read Yuri의 음성 서비스로, 끄면 Microsoft Edge의 음성 서비스로 읽어 줍니다.
       language:
         title: 언어별 음성
-        description: 언어를 고른 다음 그 언어를 읽어 줄 음성을 지정합니다. 재설정하면 Read Frog가 그 언어에 정해 둔 음성으로 돌아갑니다.
+        description: 언어를 고른 다음 그 언어를 읽어 줄 음성을 지정합니다. 재설정하면 Read Yuri가 그 언어에 정해 둔 음성으로 돌아갑니다.
         reset: 재설정
-        previewSample: Read Frog의 인사입니다! 제가 읽어 드릴 때 이렇게 들립니다.
+        previewSample: Read Yuri의 인사입니다! 제가 읽어 드릴 때 이렇게 들립니다.
       fallback:
         title: 대체 음성
         description: 따로 음성을 지정하지 않은 언어는 이 음성으로 읽습니다.
@@ -2076,7 +2134,7 @@ options:
       title: "팁"
       siteIntros:
         title: "웹사이트에서 기능 소개"
-        description: "ChatGPT, Claude와 논문·전자책·사전 사이트에서 Read Frog로 할 수 있는 일을 카드로 알려 줍니다. 일주일에 한 장까지."
+        description: "ChatGPT, Claude와 논문·전자책·사전 사이트에서 Read Yuri로 할 수 있는 일을 카드로 알려 줍니다. 일주일에 한 장까지."
     features:
       title: "기능"
       customActions:
@@ -2096,7 +2154,7 @@ options:
         description: "입력 필드에서 스페이스바를 빠르게 3번 누르거나 설정한 단축키를 누르면 입력한 내용을 번역합니다"
       floatingButton:
         title: "플로팅 버튼"
-        description: "웹 페이지에 플로팅 버튼을 표시하여 Read Frog 기능에 빠르게 액세스"
+        description: "웹 페이지에 플로팅 버튼을 표시하여 Read Yuri 기능에 빠르게 액세스"
       selectionToolbar:
         title: "선택 툴바"
         description: "웹 페이지에서 텍스트를 선택할 때 도구 모음을 표시하여 빠르게 번역, 읽기, AI 액션을 사용할 수 있습니다"
@@ -2114,7 +2172,7 @@ options:
           description: "선택한 텍스트를 읽어 주는 읽기 버튼을 툴바에 표시합니다"
       contextMenu:
         title: "컨텍스트 메뉴"
-        description: "브라우저 우클릭 메뉴에 표시되는 Read Frog 항목"
+        description: "브라우저 우클릭 메뉴에 표시되는 Read Yuri 항목"
       translationHub:
         title: "번역 허브"
         description: "여러 번역 모델로 동시에 텍스트 번역"
@@ -2126,7 +2184,7 @@ options:
         description: "중요한 단어를 정해 둔 번역으로 옮깁니다"
       fileTranslation:
         title: "파일 번역"
-        description: "Read Frog 웹사이트에서 PDF를 번역하고 전자책을 읽습니다"
+        description: "Read Yuri 웹사이트에서 PDF를 번역하고 전자책을 읽습니다"
       sidePanel:
         title: "사이드 패널"
         description: "페이지 옆 패널에서 채팅하고 번역합니다"
@@ -2154,7 +2212,7 @@ options:
       later: "나중에"
       go: "친구에게 선물하기"
     album:
-      title: "Read Frog 우표첩"
+      title: "Read Yuri 우표첩"
       count: "$1장"
       stampValue: "1개월"
       slot:
@@ -2177,7 +2235,7 @@ options:
       copied: "복사됨"
     how:
       title: "친구가 받는 방법"
-      step1: "보낸 링크를 열고 Read Frog에 로그인"
+      step1: "보낸 링크를 열고 Read Yuri에 로그인"
       step2: "카드를 등록하고 Pro 1개월 무료 체험 시작"
       step3: "끝나기 전에 취소하면 결제되지 않고, 결제하면 1,000만 토큰을 받아요"
       eligibility: "Pro나 Ultra를 구독한 적 없는 계정만"
@@ -2190,7 +2248,7 @@ options:
   rateUs:
     title: 리뷰 남기기
   configMigration:
-    versionTooNew: 가져온 설정 버전이 최신이므로 Read Frog를 최신 버전으로 업그레이드해 주세요
+    versionTooNew: 가져온 설정 버전이 최신이므로 Read Yuri를 최신 버전으로 업그레이드해 주세요
     validationError: 설정 검증 실패
 side:
   sourceLang: 원본 언어
@@ -2239,8 +2297,8 @@ pageDiagnosis:
   framesNotIncluded: "삽입된 프레임 안의 텍스트는 여기에 포함되지 않습니다."
   hint: "이유를 클릭하면 해당 문단을 페이지에 표시합니다."
   close: "닫기"
-  unavailable: "이 페이지에서는 Read Frog를 실행할 수 없습니다"
-  refreshNeeded: "이 페이지를 새로고침하면 Read Frog가 실행됩니다"
+  unavailable: "이 페이지에서는 Read Yuri를 실행할 수 없습니다"
+  refreshNeeded: "이 페이지를 새로고침하면 Read Yuri가 실행됩니다"
   refresh: "새로고침"
   reasons:
     noProse: "번역할 텍스트가 없음"
@@ -2265,8 +2323,8 @@ annotation:
   failed: "뜻을 가져오지 못했습니다"
   remove: "주석 삭제"
   askChat: "채팅에서 질문"
-  chatWaiting: "주석 단 단어에 대해 채팅하려면 Read Frog 사이드 패널을 여세요."
-  chatWaitingShortcut: "주석 단 단어에 대해 채팅하려면 Read Frog 사이드 패널을 열거나 $1 키를 누르세요."
+  chatWaiting: "주석 단 단어에 대해 채팅하려면 Read Yuri 사이드 패널을 여세요."
+  chatWaitingShortcut: "주석 단 단어에 대해 채팅하려면 Read Yuri 사이드 패널을 열거나 $1 키를 누르세요."
   chatFailed: "채팅을 열지 못했습니다. 다시 시도하세요."
 speak:
   readAloudIn: 읽기 언어
@@ -2280,9 +2338,9 @@ speak:
   failedToGenerateSpeech: 음성 생성 실패
   failedToPlaySound: 소리를 재생하지 못했습니다
   playbackBlocked: Safari는 페이지를 클릭한 직후에만 소리를 재생할 수 있습니다. 다시 시도하세요.
-  useReadFrogVoice: Read Frog 음성으로 전환
-  readFrogVoiceDailyLimit: "오늘 Read Frog 음성 사용 한도에 도달했습니다. 나중에 다시 시도하거나 '텍스트 음성 변환' 설정에서 끄세요."
-  readFrogVoiceUnavailable: "지금은 Read Frog 음성을 사용할 수 없습니다. 다시 시도하거나 '텍스트 음성 변환' 설정에서 끄세요."
+  useReadFrogVoice: Read Yuri 음성으로 전환
+  readFrogVoiceDailyLimit: "오늘 Read Yuri 음성 사용 한도에 도달했습니다. 나중에 다시 시도하거나 '텍스트 음성 변환' 설정에서 끄세요."
+  readFrogVoiceUnavailable: "지금은 Read Yuri 음성을 사용할 수 없습니다. 다시 시도하거나 '텍스트 음성 변환' 설정에서 끄세요."
   noTextSelected: 텍스트가 선택되지 않았습니다
   openaiNotConfigured: OpenAI 공급자가 구성되지 않았거나 활성화되지 않았습니다
   openaiApiKeyNotConfigured: OpenAI API 키가 구성되지 않았습니다
@@ -2293,7 +2351,7 @@ pdfViewerButton:
   hide: "이 페이지에서 숨기기"
   openReader: "PDF 리더 열기"
   openTranslation: "PDF 번역 열기"
-  readerHint: "Read Frog PDF 리더에서는 텍스트를 선택해 번역, 사전, 문장 구조 분석, 읽기를 사용할 수 있습니다."
+  readerHint: "Read Yuri PDF 리더에서는 텍스트를 선택해 번역, 사전, 문장 구조 분석, 읽기를 사용할 수 있습니다."
   translateHint: "PDF 전체를 번역합니다. 수식, 표, 그림은 제자리에 두고 원문과 나란히 보여 줍니다."
   failed: "여기서는 이 PDF를 읽을 수 없습니다. 다운로드한 뒤 PDF 리더에서 여세요."
   tooLarge: "이 PDF는 100MB를 넘습니다. 다운로드한 뒤 PDF 리더에서 여세요."
@@ -2316,7 +2374,7 @@ siteIntro:
     action: "PDF 번역"
   ebook:
     title: "내려받은 전자책을 두 언어로"
-    description: "Read Frog 리더에서 EPUB을 열면 문단마다 번역이 나란히 나오고, 선택만 하면 단어를 찾을 수 있습니다."
+    description: "Read Yuri 리더에서 EPUB을 열면 문단마다 번역이 나란히 나오고, 선택만 하면 단어를 찾을 수 있습니다."
     action: "EPUB 리더 열기"
   dictionary:
     title: "찾아본 단어를 문장째 저장"
@@ -2362,8 +2420,8 @@ action:
   saveToNotebaseMissingNotebaseDescription: 이전 Notebase가 없거나 이 계정에서 열 수 없습니다. 새 Notebase를 만들고 저장하거나 Custom AI Actions에서 기존 Notebase를 연결하세요.
   saveToNotebaseAccountUnavailableDescription: 로그인한 계정이 아래의 연결된 계정과 다릅니다. 만들고 저장하면 이전 연결 설정과 필드 매핑이 교체됩니다. Custom AI Actions에서 기존 Notebase를 연결할 수도 있습니다.
   saveToNotebasePendingLogin: 로그인 후 저장 완료
-  saveToNotebasePendingLoginDescription: 로그인 후 Read Frog가 Notebase를 만들고 이 결과를 자동으로 저장합니다.
-  saveToNotebasePendingConnectedLoginDescription: 로그인 후 Read Frog는 가능하면 연결된 Notebase에 저장합니다. 이 계정에서 사용할 수 없으면 새 Notebase를 만들고 저장합니다.
+  saveToNotebasePendingLoginDescription: 로그인 후 Read Yuri가 Notebase를 만들고 이 결과를 자동으로 저장합니다.
+  saveToNotebasePendingConnectedLoginDescription: 로그인 후 Read Yuri는 가능하면 연결된 Notebase에 저장합니다. 이 계정에서 사용할 수 없으면 새 Notebase를 만들고 저장합니다.
   upgrade: 업그레이드
   updatePayment: 결제 수단 업데이트
   buyAiCreditPack: "AI 크레딧 팩 구매"
@@ -2387,8 +2445,8 @@ action:
   followUpPlaceholder: 추가 질문 입력
   followUpSend: 채팅에서 질문
   followUpBack: 뒤로
-  followUpWaiting: 채팅으로 보냈습니다. Read Frog 사이드 패널을 열면 답변을 볼 수 있습니다.
-  followUpWaitingShortcut: "채팅으로 보냈습니다. Read Frog 사이드 패널을 열거나 $1 키를 누르면 답변을 볼 수 있습니다."
+  followUpWaiting: 채팅으로 보냈습니다. Read Yuri 사이드 패널을 열면 답변을 볼 수 있습니다.
+  followUpWaitingShortcut: "채팅으로 보냈습니다. Read Yuri 사이드 패널을 열거나 $1 키를 누르면 답변을 볼 수 있습니다."
   followUpFailed: 질문을 채팅으로 보내지 못했습니다. 다시 시도하세요.
 noteEdit:
   edit: 저장 전에 편집
@@ -2472,7 +2530,7 @@ subtitles:
     downloadTranslatedComplete: 번역 자막을 다운로드했습니다
     downloadSource: 원본 자막 다운로드
   state:
-    loading: Read Frog 자막 로딩 중
+    loading: Read Yuri 자막 로딩 중
     translating: 번역 중…
     error: 오류 발생
   errors:
@@ -2617,8 +2675,8 @@ difficultWords:
   scanTooltip: 모를 만한 단어를 계속 강조 표시합니다
   clearTooltip: 강조 표시를 지우고 멈춥니다
   translationOnlyUnavailable: "'번역만' 모드에서는 페이지에 원문이 남지 않아 사용할 수 없습니다"
-  unavailableHere: 이 페이지에서는 Read Frog가 켜져 있지 않습니다
-  unavailableHereHint: Read Frog를 설치하거나 업데이트하기 전부터 열려 있던 페이지라면 새로고침한 뒤 다시 시도하세요.
+  unavailableHere: 이 페이지에서는 Read Yuri가 켜져 있지 않습니다
+  unavailableHereHint: Read Yuri를 설치하거나 업데이트하기 전부터 열려 있던 페이지라면 새로고침한 뒤 다시 시도하세요.
   known: 알아요
   knownDescription: 아는 단어로 표시합니다. 이 페이지와 다른 페이지에서 더 이상 강조 표시되지 않습니다.
   markKnown: 이 단어를 알아요
@@ -2665,11 +2723,11 @@ connectedApps:
     goConnect: "연결하기"
     goEnable: "켜기"
     changeDefault: "기본 저장 위치 변경"
-  maimemoNotepadBrief: "Read Frog에서 저장한 단어"
+  maimemoNotepadBrief: "Read Yuri에서 저장한 단어"
   maimemoNotepadCreated: "Maimemo에 단어장 “$1”을(를) 만들었습니다"
   maimemoNotepadLimit: "Maimemo 단어장 수가 한도에 도달해 더 만들 수 없습니다. 이미 있는 단어장을 고르세요."
   anki:
-    modelName: "Read Frog · $1"
+    modelName: "Read Yuri · $1"
     originField: "출처"
   toast:
     notSaved: "저장되지 않았습니다."
@@ -2695,7 +2753,7 @@ connectedApps:
       notConnected: "Anki가 연결되지 않았습니다"
       notConnectedDescription: "저장되지 않았습니다. 먼저 설정에서 Anki를 연결하세요."
       badKeyDescription: "저장되지 않았습니다. AnkiConnect API 키가 틀립니다."
-      permissionDeniedDescription: "저장되지 않았습니다. Anki가 Read Frog의 연결을 허용하지 않았습니다."
+      permissionDeniedDescription: "저장되지 않았습니다. Anki가 Read Yuri의 연결을 허용하지 않았습니다."
       addonOutdatedDescription: "저장되지 않았습니다. AnkiConnect 버전이 너무 오래되었습니다. 업데이트한 뒤 다시 시도하세요."
       modelMissingDescription: "저장되지 않았습니다. Anki에 노트 유형 “$1”이(가) 없습니다."
       modelFieldMissingDescription: "저장되지 않았습니다. 노트 유형 “$1”에 필드 “$2”이(가) 없습니다."
@@ -2713,7 +2771,7 @@ connectedApps:
       notConnected: "Maimemo가 연결되지 않았습니다"
       notConnectedDescription: "저장되지 않았습니다. 설정에서 Maimemo를 다시 연결하세요."
       rejected: "Maimemo가 이 단어를 받지 않았습니다"
-      forbidden: "Maimemo가 Read Frog의 요청을 거부했습니다"
+      forbidden: "Maimemo가 Read Yuri의 요청을 거부했습니다"
       emptyFieldDescription: "“$1”이(가) 비어 있습니다."
       rejectedMessage: "저장되지 않았습니다. Maimemo 메시지: $1"
       unknownWord: "Maimemo 사전에 “$1”이(가) 없습니다"
@@ -2743,7 +2801,7 @@ connectedApps:
       stepOpen: "이 컴퓨터에서 Anki 열기"
       stepInstall: "도구 → 부가기능 → 부가기능 받기에서 코드 $1을(를) 입력해 AnkiConnect 설치"
       stepRestart: "Anki를 다시 시작하고 열어 두기"
-      permissionDenied: "Anki가 Read Frog의 연결을 허용하지 않았습니다. AnkiConnect 설정에서 허용한 뒤 다시 시도하세요."
+      permissionDenied: "Anki가 Read Yuri의 연결을 허용하지 않았습니다. AnkiConnect 설정에서 허용한 뒤 다시 시도하세요."
       outdated: "AnkiConnect 버전이 너무 오래되었습니다. Anki의 도구 → 부가기능에서 업데이트를 확인한 뒤 다시 시도하세요"
       refused: "AnkiConnect 응답: $1. AnkiConnect를 업데이트한 뒤 다시 시도하세요"
       badKey: "AnkiConnect에 API 키가 필요합니다"
@@ -2770,9 +2828,9 @@ connectedApps:
       skipUndecidedOne: "이 필드는 저장 안 함"
       skipUndecidedMany: "모두 저장 안 함"
     maimemo:
-      connectHelp: "새 탭에서 Maimemo 승인 페이지를 엽니다. 거기서 Read Frog를 승인한 뒤 이곳으로 돌아오세요. 연결은 Read Frog 계정에 저장되어, 로그인한 모든 브라우저에서 쓸 수 있습니다."
-      needsAccount: "Maimemo를 연결하려면 Read Frog에 로그인해야 합니다. “연결”을 누르면 먼저 로그인 화면이 열립니다."
-      disconnectEverywhere: "Read Frog의 Maimemo 접근 권한이 철회되어, 이 계정으로 로그인한 모든 브라우저에서 연결이 끊어집니다."
+      connectHelp: "새 탭에서 Maimemo 승인 페이지를 엽니다. 거기서 Read Yuri를 승인한 뒤 이곳으로 돌아오세요. 연결은 Read Yuri 계정에 저장되어, 로그인한 모든 브라우저에서 쓸 수 있습니다."
+      needsAccount: "Maimemo를 연결하려면 Read Yuri에 로그인해야 합니다. “연결”을 누르면 먼저 로그인 화면이 열립니다."
+      disconnectEverywhere: "Read Yuri의 Maimemo 접근 권한이 철회되어, 이 계정으로 로그인한 모든 브라우저에서 연결이 끊어집니다."
       disconnectFailed: "Maimemo 연결을 끊지 못했습니다. 잠시 후 다시 시도하세요."
       actionsTitle: "Maimemo에 저장할 수 있는 액션"
       actionsHint: "Maimemo에는 단어만 저장됩니다. 다른 필드는 저장되지 않습니다."
@@ -2799,7 +2857,7 @@ connectedApps:
       createNoteType: "새로 만들기 “$1”"
       offline: "Anki에 연결할 수 없습니다. 다른 덱이나 노트 유형을 고르려면 Anki를 여세요."
       fieldsHint: "필드마다 Anki 필드가 하나씩 생깁니다. 앞면에는 첫 번째 필드, 뒷면에는 나머지가 표시됩니다. 내 노트 유형을 고르면 필드를 하나씩 연결할 수 있습니다."
-      undecidedHint: "이 필드들은 아직 노트 유형에 없습니다. Read Frog는 Anki의 노트 유형을 바꾸지 않습니다. 필드를 바꾸면 다음 동기화 때 Anki가 컬렉션 전체를 업로드하기 때문입니다."
+      undecidedHint: "이 필드들은 아직 노트 유형에 없습니다. Read Yuri는 Anki의 노트 유형을 바꾸지 않습니다. 필드를 바꾸면 다음 동기화 때 Anki가 컬렉션 전체를 업로드하기 때문입니다."
       mappingAction: "액션 필드"
       mappingAnki: "Anki에 저장할 필드"
       skip: "저장 안 함"

@@ -1,4 +1,4 @@
-import type { NoteEdits, NoteValues } from "@/utils/notebase/note-edit"
+import type { NoteEdits, NoteValues } from "@/utils/note-edit"
 import { useCallback, useState } from "react"
 
 interface NoteEditsState {

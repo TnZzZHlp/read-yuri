@@ -7,7 +7,7 @@ import {
 } from "../translate-button"
 
 vi.mock("../../../renderer/render-translate-button", () => ({
-  renderSubtitlesTranslateButton: () => document.createElement("read-frog-button"),
+  renderSubtitlesTranslateButton: () => document.createElement("read-yuri-button"),
 }))
 vi.mock("@/utils/react-shadow-host/create-shadow-host", () => ({
   removeReactShadowHost: (host: Element) => host.remove(),
@@ -37,7 +37,7 @@ describe("mountPrimeVideoTranslateButton", () => {
     mountPrimeVideoTranslateButton(adapter)
 
     const button = row.lastElementChild as HTMLElement
-    expect(button.tagName).toBe("READ-FROG-BUTTON")
+    expect(button.tagName).toBe("READ-YURI-BUTTON")
     expect(button.style.position).toBe("relative")
     expect(button.style.zIndex).toBe("120")
 
@@ -52,7 +52,7 @@ describe("mountPrimeVideoTranslateButton", () => {
     const rebuilt = renderRow()
     mountPrimeVideoTranslateButton(adapter)
 
-    expect(rebuilt.lastElementChild?.tagName).toBe("READ-FROG-BUTTON")
-    expect(document.querySelectorAll("read-frog-button")).toHaveLength(1)
+    expect(rebuilt.lastElementChild?.tagName).toBe("READ-YURI-BUTTON")
+    expect(document.querySelectorAll("read-yuri-button")).toHaveLength(1)
   })
 })

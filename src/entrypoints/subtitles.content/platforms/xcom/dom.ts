@@ -158,7 +158,7 @@ export function isXcomCandidatePlayer(container: HTMLElement | null): boolean {
   return !!video && isCandidateStatusVideo(video)
 }
 
-function getReadFrogXcomStatusVideo(): HTMLVideoElement | null {
+function getReadYuriXcomStatusVideo(): HTMLVideoElement | null {
   return pickSingleCandidate(
     Array.from(
       document.querySelectorAll<HTMLVideoElement>(`${XCOM_PLAYER_CONTAINER_SELECTOR} video`),
@@ -167,5 +167,5 @@ function getReadFrogXcomStatusVideo(): HTMLVideoElement | null {
 }
 
 export function getCurrentXcomSubtitlesVideo(): HTMLVideoElement | null {
-  return getReadFrogXcomStatusVideo() ?? getCurrentPrimaryXcomStatusVideo()
+  return getReadYuriXcomStatusVideo() ?? getCurrentPrimaryXcomStatusVideo()
 }

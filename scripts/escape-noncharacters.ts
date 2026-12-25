@@ -37,7 +37,7 @@ interface OutputChunk {
 /** A build plugin that escapes noncharacters in the finished (minified) chunks. */
 export function escapeNoncharactersPlugin() {
   return {
-    name: "read-frog:escape-noncharacters",
+    name: "read-yuri:escape-noncharacters",
     generateBundle(_options: unknown, bundle: Record<string, OutputChunk>) {
       for (const output of Object.values(bundle)) {
         if (output.type === "chunk" && output.code) output.code = escapeNoncharacters(output.code)

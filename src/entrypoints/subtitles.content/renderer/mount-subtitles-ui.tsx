@@ -5,7 +5,7 @@ import themeCSS from "@/assets/styles/theme.css?inline"
 import { REACT_SHADOW_HOST_CLASS } from "@/utils/constants/dom-labels"
 import {
   DEFAULT_SUBTITLES_UI_Z_INDEX,
-  READ_FROG_SUBTITLES_UI_HOST_ID,
+  READ_YURI_SUBTITLES_UI_HOST_ID,
   SUBTITLES_THEME,
 } from "@/utils/constants/subtitles"
 import { waitForElement } from "@/utils/dom/wait-for-element"
@@ -28,7 +28,7 @@ interface MountSubtitlesUIOptions {
 let mountedHost: HTMLElement | null = null
 
 export function unmountSubtitlesUI(): void {
-  const host = mountedHost ?? document.getElementById(READ_FROG_SUBTITLES_UI_HOST_ID)
+  const host = mountedHost ?? document.getElementById(READ_YURI_SUBTITLES_UI_HOST_ID)
   mountedHost = null
   if (!host) {
     return
@@ -58,7 +58,7 @@ export async function mountSubtitlesUI({
   unmountSubtitlesUI()
 
   const shadowHost = document.createElement("div")
-  shadowHost.id = READ_FROG_SUBTITLES_UI_HOST_ID
+  shadowHost.id = READ_YURI_SUBTITLES_UI_HOST_ID
   shadowHost.classList.add(REACT_SHADOW_HOST_CLASS)
   shadowHost.style.cssText = `
     position: absolute;

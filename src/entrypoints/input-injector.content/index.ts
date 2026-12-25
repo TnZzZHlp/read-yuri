@@ -7,9 +7,9 @@ export default defineContentScript({
   world: "MAIN",
   runAt: "document_start",
   main() {
-    if ((window as any).__READ_FROG_INPUT_INJECTOR__) return
+    if ((window as any).__READ_YURI_INPUT_INJECTOR__) return
 
-    ;(window as any).__READ_FROG_INPUT_INJECTOR__ = true
+    ;(window as any).__READ_YURI_INPUT_INJECTOR__ = true
 
     window.addEventListener("message", (event) => {
       if (event.origin !== window.location.origin) return

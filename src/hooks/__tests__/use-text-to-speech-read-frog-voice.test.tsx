@@ -77,8 +77,8 @@ afterEach(() => {
   ttsWrites.length = 0
 })
 
-describe("useTextToSpeech and the Read Frog voice", () => {
-  it("asks for the Read Frog voice when the setting is on", async () => {
+describe("useTextToSpeech and the Read Yuri voice", () => {
+  it("asks for the Read Yuri voice when the setting is on", async () => {
     sendMessageMock.mockImplementation(async (type) =>
       type === "ttsSynthesize"
         ? { ok: true, audioBase64: "AAA", contentType: "audio/mpeg" }
@@ -107,7 +107,7 @@ describe("useTextToSpeech and the Read Frog voice", () => {
     expect(addToastMock.mock.calls[0]![0].actionProps).toBeUndefined()
   })
 
-  it("offers the Read Frog voice, turns it on and reads the text again", async () => {
+  it("offers the Read Yuri voice, turns it on and reads the text again", async () => {
     sendMessageMock.mockImplementation(async (type, data) => {
       if (type !== "ttsSynthesize") return { ok: true }
       return data.useReadFrogVoice
@@ -232,7 +232,7 @@ describe("useTextToSpeech and the Read Frog voice", () => {
     expect(sendMessageMock).not.toHaveBeenCalledWith("ttsPlaybackStop", expect.anything())
   })
 
-  it("explains a Read Frog voice failure in words", async () => {
+  it("explains a Read Yuri voice failure in words", async () => {
     sendMessageMock.mockImplementation(async (type) =>
       type === "ttsSynthesize"
         ? {

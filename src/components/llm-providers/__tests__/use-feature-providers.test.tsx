@@ -43,7 +43,7 @@ describe("useFeatureProvider", () => {
     expect(optionsRow.result.current.providerId).toBe(DEFAULT_BUILT_IN_AI_PROVIDER_ID)
   })
 
-  it("offers Chat the LLM providers and the Built-in AI models, and no translator", () => {
+  it("offers Chat the LLM providers and no translator", () => {
     const store = createStore()
     store.set(configAtom, structuredClone(DEFAULT_CONFIG))
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -56,7 +56,6 @@ describe("useFeatureProvider", () => {
     })
 
     const ids = result.current.providers.map((provider) => provider.id)
-    expect(ids).toContain(DEFAULT_BUILT_IN_AI_PROVIDER_ID)
     expect(ids).toContain("openai-default")
     expect(ids).not.toContain("microsoft-translate-default")
     expect(ids).not.toContain("google-translate-default")

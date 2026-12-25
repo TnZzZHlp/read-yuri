@@ -1,7 +1,7 @@
 import type { RoutePath } from "./nav-items"
 import { useAtomValue } from "jotai"
 import { useLocation } from "react-router"
-import { adjustmentsHorizontal, api, flask, gauge } from "@/components/icons/animated/defs"
+import { adjustmentsHorizontal, api, flask } from "@/components/icons/animated/defs"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -25,12 +25,6 @@ export function SettingsNav() {
       <SidebarGroupLabel>{i18n.t("options.sidebar.settings")}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
-          <NavLinkItem
-            to="/usage"
-            icon={gauge}
-            label={i18n.t(getPageTitleKey("/usage"))}
-            isActive={isAt(pathname, "/usage")}
-          />
           <NavLinkItem
             to="/api-providers"
             icon={api}
@@ -60,11 +54,6 @@ export function SettingsNav() {
               to="/advanced/simple-mode"
               label={i18n.t(getPageTitleKey("/advanced/simple-mode"))}
               isActive={isAt(pathname, "/advanced/simple-mode")}
-            />
-            <NavSubLinkItem
-              to="/advanced/other-settings"
-              label={i18n.t(getPageTitleKey("/advanced/other-settings"))}
-              isActive={isAt(pathname, "/advanced/other-settings")}
             />
           </NavGroup>
         </SidebarMenu>

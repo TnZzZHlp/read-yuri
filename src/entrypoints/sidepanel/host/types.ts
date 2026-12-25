@@ -69,7 +69,7 @@ export interface PanelHost {
    * before reaches it then.
    */
   ready: () => void
-  /** Asks the user to let Read Frog read sites; null where the panel can't ask from where it is. */
+  /** Asks the user to let Read Yuri read sites; null where the panel can't ask from where it is. */
   readonly requestSiteAccess: ((origins: string[]) => Promise<boolean>) | null
   /**
    * Closes the panel, for the panel's key, and for the close button of the panel in a page: the

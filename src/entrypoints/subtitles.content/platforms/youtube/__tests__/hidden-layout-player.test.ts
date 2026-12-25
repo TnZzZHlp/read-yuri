@@ -110,13 +110,4 @@ describe.each([
 
     expect(subtitlesStore.get(subtitlesVisibleAtom)).toBe(true)
   })
-
-  it("claims the length of the video on screen for AI subtitles", async () => {
-    await expect(
-      getYoutubeConfig({ mode: shown }).createAiSubtitlesContext?.(),
-    ).resolves.toMatchObject({
-      videoId: VIDEO_ID,
-      durationSec: 30,
-    })
-  })
 })

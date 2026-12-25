@@ -89,11 +89,11 @@ const NON_CONTENT_ELEMENT_NAMES = new Set([
 // for the same reason (DONT_WALK_AND_TRANSLATE_TAGS).
 const RUBY_ANNOTATION_ELEMENT_NAMES = new Set(["rp", "rt"])
 const RUBY_ANNOTATION_SELECTOR = "rp, rt"
-// Read Frog's own UI, by the marks Read Frog puts on its shadow hosts: the
+// Read Yuri's own UI, by the marks Read Yuri puts on its shadow hosts: the
 // selection toolbar and side panel, the annotation layer, and the React hosts
 // of page translation, subtitles and the diagnosis panel. Not by the
 // notranslate class, which pages put on their own text too.
-const READ_FROG_UI_HOST_SELECTOR = `[${PROTECTED_HOST_ATTRIBUTE}], [${ANNOTATION_HOST_ATTRIBUTE}], .${REACT_SHADOW_HOST_CLASS}`
+const READ_YURI_UI_HOST_SELECTOR = `[${PROTECTED_HOST_ATTRIBUTE}], [${ANNOTATION_HOST_ATTRIBUTE}], .${REACT_SHADOW_HOST_CLASS}`
 const NON_NEWLINE_WHITESPACE_REGEX = /[^\S\n]+/g
 const LEADING_SPACES_REGEX = /^ +/
 const TRAILING_SPACES_REGEX = / +$/
@@ -262,7 +262,7 @@ function getShadowRootOf(node: Node | null | undefined) {
   return node.shadowRoot ?? readClosedShadowRoot(node)
 }
 
-// https://github.com/mengxi-ream/read-frog/issues/2385
+// https://github.com/TnZzZHlp/read-yuri/issues/2385
 // Chrome hands the legacy selection API (anchorNode, getRangeAt, toString) a
 // selection inside shadow roots as if it sat in the document: anchorNode becomes
 // the outermost host's parent, and toString() only reads the tree the selection
@@ -398,14 +398,14 @@ export function readSelectionSnapshot(selection: Selection | null): SelectionSna
 }
 
 /**
- * Whether a node is part of Read Frog's own UI on the page, by the marks on its shadow hosts:
+ * Whether a node is part of Read Yuri's own UI on the page, by the marks on its shadow hosts:
  * text there, such as a translation in the selection popover, is no part of the page.
  */
-export function isInReadFrogUi(node: Node | null): boolean {
+export function isInReadYuriUi(node: Node | null): boolean {
   let current = node
   while (current) {
     const element = current instanceof Element ? current : current.parentElement
-    if (element?.closest(READ_FROG_UI_HOST_SELECTOR)) {
+    if (element?.closest(READ_YURI_UI_HOST_SELECTOR)) {
       return true
     }
 
@@ -755,13 +755,13 @@ function walkTextPieces(
     if (!inside && !endPaths.has(node)) {
       return
     }
-    // Read Frog's own UI (toolbar, diagnosis panel, annotation layer) hangs off
+    // Read Yuri's own UI (toolbar, diagnosis panel, annotation layer) hangs off
     // <body> in shadow roots. It is no part of the page, unless the selection
     // is in it.
     if (
       !endPaths.has(node) &&
       node instanceof Element &&
-      node.matches(READ_FROG_UI_HOST_SELECTOR)
+      node.matches(READ_YURI_UI_HOST_SELECTOR)
     ) {
       return
     }

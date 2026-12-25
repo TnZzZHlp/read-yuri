@@ -9,20 +9,15 @@ import { configAtom } from "@/utils/atoms/config"
 import { buildFreshDefaultConfig, CONFIG_STORAGE_KEY } from "@/utils/constants/config"
 import { ResetConfigItem } from ".."
 
-const { calls, stored, syncActive, writes } = vi.hoisted(() => {
+const { calls, stored, writes } = vi.hoisted(() => {
   // What `readStoredConfig` gives: set by each test.
   const readable: { config: unknown } = { config: null }
   return {
     calls: [] as string[],
     stored: readable,
-    syncActive: { value: false },
     writes: [] as unknown[],
   }
 })
-
-vi.mock("@/utils/config-sync/use-config-sync", () => ({
-  useConfigSyncActive: () => syncActive.value,
-}))
 
 vi.mock("@/utils/config/storage", () => ({
   readStoredConfig: async () => {
@@ -31,8 +26,8 @@ vi.mock("@/utils/config/storage", () => ({
   },
 }))
 
-vi.mock("@/utils/config-sync/browser-storage", () => ({
-  backUpConfig: async (config: unknown) => {
+vi.mock("@/utils/backup/storage", () => ({
+  addBackup: async (config: unknown) => {
     calls.push(`backup ${JSON.stringify(config)}`)
   },
 }))
@@ -76,7 +71,6 @@ describe("ResetConfigItem", () => {
   beforeEach(() => {
     calls.length = 0
     writes.length = 0
-    syncActive.value = false
     stored.config = freshConfig()
   })
 
@@ -87,31 +81,13 @@ describe("ResetConfigItem", () => {
 
     await waitFor(() => expect(calls).toContain("write"))
     expect(calls).toEqual(["read", `backup ${JSON.stringify(stored.config)}`, "write"])
-    expect(screen.queryByText(/reset\.dialog\.syncNote/)).not.toBeInTheDocument()
   })
 
-  it("says the reset goes to the other devices while cloud sync is on", async () => {
-    syncActive.value = true
-    const { confirm } = await reset()
-
-    expect(
-      screen.getByText(/options\.preference\.config\.reset\.dialog\.syncNote/),
-    ).toBeInTheDocument()
-    fireEvent.click(confirm)
-
-    await waitFor(() => expect(calls).toContain("write"))
-    const written = writes[0] as Config
-    expect(written.selectionToolbar.customActions).toEqual([])
-  })
-
-  // Left out, they would come back from the user's other browsers through
-  // Google Drive sync, which takes only a value as a removal.
   it("clears the API keys and headers the providers had", async () => {
     const config = freshConfig()
-    // A default provider an older install started with, which fresh installs
-    // no longer do.
     config.providersConfig.push({
-      ...DEFAULT_PROVIDER_CONFIG.ifapi,
+      ...DEFAULT_PROVIDER_CONFIG["openai-compatible"],
+      id: "custom-provider",
       apiKey: "sk-old",
       headers: { "X-Team": "1" },
     })

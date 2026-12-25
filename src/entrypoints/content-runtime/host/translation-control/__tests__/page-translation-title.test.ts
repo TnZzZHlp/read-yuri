@@ -46,7 +46,7 @@ vi.mock("@/utils/host/dom/filter", () => ({
   isWalkBlockedElement: vi.fn<(...args: any[]) => any>().mockReturnValue(false),
   isHTMLElement: (node: unknown) => node instanceof HTMLElement,
   isTranslatedWrapperNode: (node: unknown) =>
-    node instanceof HTMLElement && node.classList.contains("read-frog-translated-content-wrapper"),
+    node instanceof HTMLElement && node.classList.contains("read-yuri-translated-content-wrapper"),
 }))
 
 vi.mock("@/utils/host/dom/find", () => ({
@@ -110,7 +110,7 @@ describe("pageTranslationManager title handling", () => {
     document.head.innerHTML = ""
     document.body.innerHTML = "<main>Article body</main>"
     document.title = "Original Title"
-    delete window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
+    delete window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
 
     vi.stubGlobal("IntersectionObserver", MockIntersectionObserver)
 
@@ -218,7 +218,7 @@ describe("pageTranslationManager title handling", () => {
     manager.stop()
 
     expect(document.title).toBe("Updated Source Title")
-    expect(window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__).toBeUndefined()
+    expect(window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__).toBeUndefined()
   })
 
   it("leaves the tab title alone when title translation is switched off", async () => {
@@ -263,7 +263,7 @@ describe("pageTranslationManager title handling", () => {
     manager.setTitleTranslationEnabled(false)
 
     expect(document.title).toBe("Original Title")
-    expect(window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__).toBeUndefined()
+    expect(window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__).toBeUndefined()
     expect(manager.isActive).toBe(true)
     expect(mockRemoveAllTranslatedWrapperNodes).not.toHaveBeenCalled()
 

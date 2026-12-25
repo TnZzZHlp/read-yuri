@@ -82,22 +82,6 @@ describe("provider references in the config", () => {
     expect(config.selectionToolbar.builtInActions.dictionary.providerId).toBe("openai-default")
   })
 
-  it("allows built-in AI for custom actions", () => {
-    const action = createDefaultDictionaryAction()
-    if (!action) {
-      throw new Error("Dictionary definition missing")
-    }
-    const config = parses({
-      ...DEFAULT_CONFIG,
-      selectionToolbar: {
-        ...DEFAULT_CONFIG.selectionToolbar,
-        customActions: [{ ...action, id: "custom-action", providerId: "read-frog-ai:gpt-6-luna" }],
-      },
-    })
-
-    expect(canRun("customAction", config, "read-frog-ai:gpt-6-luna")).toBe(true)
-  })
-
   it("keeps an unknown or disabled provider for selection toolbar translation, which cannot run it", () => {
     for (const [providerId, providersConfig] of [
       ["nonexistent-provider", DEFAULT_CONFIG.providersConfig],
@@ -117,22 +101,6 @@ describe("provider references in the config", () => {
 
       expect(config.selectionToolbar.features.translate.providerId).toBe(providerId)
       expect(canRun("selectionTranslation", config, providerId)).toBe(false)
-    }
-  })
-
-  it("allows built-in AI for every feature that declares the capability", () => {
-    // Subtitles and input translation gained hosted routes, so the built-in
-    // providers declare those capabilities and the features can run on them.
-    for (const providerId of ["read-frog-ai:gpt-6-luna", "read-frog-ai:gpt-6.2-sol"]) {
-      for (const capability of [
-        "pageTranslation",
-        "selectionTranslation",
-        "inputTranslation",
-        "videoSubtitles",
-        "languageDetection",
-      ] as const) {
-        expect(canRun(capability, DEFAULT_CONFIG, providerId)).toBe(true)
-      }
     }
   })
 

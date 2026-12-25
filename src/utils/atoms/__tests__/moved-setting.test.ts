@@ -26,12 +26,11 @@ beforeEach(async () => {
   await storage.setMeta("local:config", {
     schemaVersion: CONFIG_SCHEMA_VERSION,
     lastModifiedAt: 1,
-    syncedPartsModifiedAt: 1,
   })
 })
 
 describe("the theme a page sets", () => {
-  it("goes to the config, as a setting cloud sync keeps in step", async () => {
+  it("goes to the config and updates lastModifiedAt", async () => {
     const store = createStore()
 
     await store.set(themeModeAtom, "dark")
@@ -39,8 +38,7 @@ describe("the theme a page sets", () => {
     expect(store.get(themeModeAtom)).toBe("dark")
     expect((await storedConfig()).theme).toBe("dark")
     const meta = await storage.getMeta<ConfigMeta>("local:config")
-    expect(meta.syncedPartsModifiedAt).toBe(meta.lastModifiedAt)
-    expect(meta.syncedPartsModifiedAt).toBeGreaterThan(1)
+    expect(meta.lastModifiedAt).toBeGreaterThan(1)
   })
 
   // Left there, the old item would still say what the theme is, and the

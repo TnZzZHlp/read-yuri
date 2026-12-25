@@ -1,6 +1,6 @@
 import type { NoteOriginInput } from "@read-frog/definitions"
 
-// What Read Frog writes into Anki: field names it can take, the note type it
+// What Read Yuri writes into Anki: field names it can take, the note type it
 // makes, and field values as Anki's HTML.
 
 /**
@@ -91,7 +91,7 @@ hr#answer { border: none; border-top: 1px solid #d0d7de; margin: 16px 0; }
 `
 
 /**
- * The note type Read Frog makes: the first field on the front, each other
+ * The note type Read Yuri makes: the first field on the front, each other
  * field on the back under its name, left out when it is empty. The reader can
  * restyle it in Anki.
  */
@@ -109,5 +109,5 @@ export function buildDefaultAnkiCardTemplate(fields: readonly string[]): {
         `{{#${name}}}<div class="rf-field"><div class="rf-label">${escapeAnkiHtml(name)}</div><div class="rf-value">${fieldRef(name)}</div></div>{{/${name}}}`,
     ),
   ].join("\n")
-  return { cardTemplates: [{ Name: "Read Frog", Front: front, Back: back }], css: CARD_CSS }
+  return { cardTemplates: [{ Name: "Read Yuri", Front: front, Back: back }], css: CARD_CSS }
 }

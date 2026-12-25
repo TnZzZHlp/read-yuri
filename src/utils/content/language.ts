@@ -5,9 +5,6 @@ import { franc } from "franc"
 import { toastManager } from "@/components/ui/base-ui/toast"
 import { getLocalConfig } from "@/utils/config/storage"
 import { getRandomUUID } from "@/utils/crypto-polyfill"
-import { logInAction } from "@/utils/error-action"
-import { getErrorActionToastProps } from "@/utils/error-action-toast"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
 import { sendMessage } from "@/utils/message"
@@ -15,10 +12,7 @@ import {
   getLanguageDetectionSystemPrompt,
   parseDetectedLanguageCode,
 } from "@/utils/prompts/language-detection"
-import {
-  HostedAiProviderUnavailableError,
-  serializeProviderRef,
-} from "@/utils/providers/provider-ref"
+import { serializeProviderRef } from "@/utils/providers/provider-ref"
 import {
   isUsableProviderRef,
   resolveProviderRefForCapability,
@@ -81,26 +75,13 @@ export async function detectLanguageWithSource(
     } catch (error) {
       log.warn("LLM detection failed, falling back to franc", { error })
       const isSpeaking = options.llmFallbackToastContext === "speak"
-      // A guest may pick a Built-in model for detection, and the run then asks
-      // them to log in, as every other feature does. Settings lists that model
-      // as available, so pointing there would not help.
-      const logIn = getBuiltInAiRefusalKind(error) === "logIn" ? logInAction() : undefined
       toastManager.add({
         type: "warning",
         title: isSpeaking
           ? i18n.t("speak.languageDetectionFallback")
-          : error instanceof HostedAiProviderUnavailableError
-            ? error.message
-            : i18n.t("languageDetection.llmFailed"),
-        description: isSpeaking
-          ? i18n.t(
-              logIn ? "hostedAi.builtInAiPrompt.logInTitle" : "speak.languageDetectionSettingsHint",
-            )
-          : undefined,
+          : i18n.t("languageDetection.llmFailed"),
+        description: isSpeaking ? i18n.t("speak.languageDetectionSettingsHint") : undefined,
         id: LLM_DETECTION_FALLBACK_TOAST_ID,
-        ...(logIn && {
-          actionProps: getErrorActionToastProps(logIn, LLM_DETECTION_FALLBACK_TOAST_ID),
-        }),
       })
     }
   }
@@ -182,15 +163,6 @@ export async function detectLanguageWithLLM(
       }
       ref = await serializeProviderRef(resolved, "languageDetection")
     } catch (error) {
-      // Everything above returns null for "no LLM detection is configured",
-      // which the caller reads as a legal state and quietly resolves with
-      // franc. A plan or quota denial is not that state — collapsing it into
-      // the same null is what made the caller's `languageDetection.llmFailed`
-      // toast unreachable, so a user who turned LLM detection on and can never
-      // run it was told nothing at all.
-      if (error instanceof HostedAiProviderUnavailableError) {
-        throw error
-      }
       log.error("Failed to resolve the language detection provider", { error })
       return null
     }
@@ -205,13 +177,10 @@ export async function detectLanguageWithLLM(
         const response = await sendMessage("backgroundGenerateText", {
           providerRef: ref,
           hostedFeature: "languageDetection",
-          // One block: the system prompt never changes, so a BYOK Claude
-          // request caches it for the next detection (see `InstructionBlocks`).
           instructions: [getLanguageDetectionSystemPrompt()],
           prompt: text,
           requestId: getRandomUUID(),
           maxRetries: 0,
-          builtInAiDiagnostics: { contextChars: 0, contentChars: text.length, meta: { v: 1 } },
         })
         const detectedCode = parseDetectedLanguageCode(response.text)
 

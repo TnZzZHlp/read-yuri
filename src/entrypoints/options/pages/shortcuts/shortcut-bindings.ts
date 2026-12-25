@@ -29,7 +29,7 @@ export const SIDE_PANEL_SHORTCUT_IDS: Record<SidePanelShortcutId, string> = {
 }
 
 /**
- * Every key combination Read Frog listens for on a page. They all hear the same keystrokes, so
+ * Every key combination Read Yuri listens for on a page. They all hear the same keystrokes, so
  * two of them on one key would both run. Hover translation and input translation are in only
  * while they use a custom shortcut: their other hotkeys are a single key, a long press or three
  * spaces, not a combination. Difficult

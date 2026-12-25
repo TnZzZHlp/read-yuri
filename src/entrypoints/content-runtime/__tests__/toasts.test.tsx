@@ -103,7 +103,7 @@ async function mountSubtitlesCornerToasts() {
 }
 
 function getSubtitlesCornerToastTitles() {
-  const shadowRoot = document.getElementById("read-frog-subtitles-toast-host")?.shadowRoot
+  const shadowRoot = document.getElementById("read-yuri-subtitles-toast-host")?.shadowRoot
   return shadowRoot ? getToastTitles(shadowRoot) : []
 }
 

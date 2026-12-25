@@ -23,13 +23,13 @@ vi.mock("../translation-state", () => ({
 function buildParagraphTree(childCount: number): HTMLElement {
   const container = document.createElement("div")
   container.setAttribute(WALKED_ATTRIBUTE, "walk-1")
-  container.setAttribute("data-read-frog-paragraph", "")
-  container.setAttribute("data-read-frog-block-node", "")
+  container.setAttribute("data-read-yuri-paragraph", "")
+  container.setAttribute("data-read-yuri-block-node", "")
   for (let i = 0; i < childCount; i++) {
     const p = document.createElement("p")
     p.setAttribute(WALKED_ATTRIBUTE, "walk-1")
-    p.setAttribute("data-read-frog-paragraph", "")
-    p.setAttribute("data-read-frog-block-node", "")
+    p.setAttribute("data-read-yuri-paragraph", "")
+    p.setAttribute("data-read-yuri-block-node", "")
     p.textContent = `paragraph ${i}`
     container.append(p)
   }

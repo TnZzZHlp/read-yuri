@@ -16,7 +16,6 @@ import { BUILT_IN_DICTIONARY_ACTION_ID } from "@/utils/constants/custom-action"
 import { streamBackgroundText } from "@/utils/content-script/background-stream-client"
 import { invalidateActiveGlossaryMatcher } from "@/utils/glossary/active-matcher"
 import { sendMessage } from "@/utils/message"
-import { DEFAULT_BUILT_IN_AI_PROVIDER_ID } from "@/utils/providers/provider-registry"
 import { PanelSelection } from "../panel-selection"
 import { PANEL_TEXT_ATTRIBUTE } from "../panel-text"
 
@@ -58,12 +57,6 @@ vi.mock("@/components/custom-action/custom-action-panel", () => ({
     Footer: () => null,
     ProviderSelect: () => null,
   },
-}))
-vi.mock("@/components/custom-action/save-to-notebase-dialog-host", () => ({
-  SaveToNotebaseDialogHost: () => null,
-}))
-vi.mock("@/components/ui/selection-popover/review-due-tab", () => ({
-  ReviewDueTab: () => null,
 }))
 
 const window3: PanelTarget = { kind: "window", windowId: 3 }
@@ -172,10 +165,10 @@ async function sentTranslation() {
   return JSON.stringify([request.instructions, request.prompt])
 }
 
-/** Translation on Built-in AI, whose prompt names the page; stored too, as the atom reloads it. */
-async function translateOnBuiltInAi() {
+/** Translation on a local LLM, whose prompt names the page; stored too, as the atom reloads it. */
+async function translateOnLocalLlm() {
   const config = structuredClone(DEFAULT_CONFIG)
-  config.selectionToolbar.features.translate.providerId = DEFAULT_BUILT_IN_AI_PROVIDER_ID
+  config.selectionToolbar.features.translate.providerId = "openai-default"
   await fakeBrowser.storage.local.set({ [CONFIG_STORAGE_KEY]: config })
   store.set(configAtom, config)
 }
@@ -239,8 +232,8 @@ describe("the selection toolbar's cards in the browser's own panel", () => {
   })
 
   it("translates a selection in a Chat message about the page beside the panel, not the panel's own", async () => {
-    await translateOnBuiltInAi()
-    document.title = "Side Panel | Read Frog"
+    await translateOnLocalLlm()
+    document.title = "Side Panel | Read Yuri"
     await selectEdoInAnswer()
 
     pickInMenu(3, { kind: "translate", selectionText: "Edo" })
@@ -251,7 +244,7 @@ describe("the selection toolbar's cards in the browser's own panel", () => {
   })
 
   it("translates the first selection in a panel just opened with the glossary's terms", async () => {
-    await translateOnBuiltInAi()
+    await translateOnLocalLlm()
     glossaryEntries = [{ matchKey: "i:edo", source: "Edo", target: "江户", caseSensitive: false }]
     await selectEdoInAnswer()
 

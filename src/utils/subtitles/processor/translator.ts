@@ -23,7 +23,6 @@ import {
   providerNeedsReselectTitle,
   toastProviderNeedsReselect,
 } from "@/utils/host/translate/translate-text"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
 import { sendMessage } from "@/utils/message"
@@ -31,7 +30,6 @@ import { getSubtitlesTranslatePrompt } from "@/utils/prompts/subtitles"
 import {
   canResolvedProviderRefGenerateText,
   getProviderCacheIdentity,
-  HostedAiProviderUnavailableError,
   serializeProviderRef,
 } from "@/utils/providers/provider-ref"
 import {
@@ -94,7 +92,7 @@ function getProviderStatusMessage(error: unknown): string | undefined {
 }
 
 function toFriendlyErrorMessage(error: unknown, providerRef: SerializableProviderRef): string {
-  // Built-in AI's errors are Read Frog's own, and already say what to do.
+  // Built-in AI's errors are Read Yuri's own, and already say what to do.
   const statusMessage = providerRef.kind === "local" ? getProviderStatusMessage(error) : undefined
   if (statusMessage) {
     return statusMessage
@@ -111,7 +109,7 @@ function toFriendlyErrorMessage(error: unknown, providerRef: SerializableProvide
 
 /**
  * Names the provider an error came from, as the user named it in settings: "OpenAI: You
- * exceeded your current quota…" is OpenAI's balance, not Read Frog's. Built-in AI is Read
+ * exceeded your current quota…" is OpenAI's balance, not Read Yuri's. Built-in AI is Read
  * Frog's own, and its errors already say so.
  */
 function withProviderName(message: string, providerRef: SerializableProviderRef): string {
@@ -283,7 +281,7 @@ export type SubtitlesProviderResolution<
       status: "hostedUnavailable"
       message: string
       action?: ErrorAction
-      error: HostedAiProviderUnavailableError
+      error: Error
     }
   | { status: "notPromptable" }
   /** Gone or turned off (`isUsableProviderRef`): `provider` is what the id resolves to, if anything. */
@@ -340,17 +338,6 @@ export async function resolveSubtitlesProvider(
     }
     return { status: "ok", ref: await serializeProviderRef(resolved, SUBTITLES_TASK_ROUTE[task]) }
   } catch (error) {
-    if (error instanceof HostedAiProviderUnavailableError) {
-      return {
-        status: "hostedUnavailable",
-        message: error.message,
-        action: error.action,
-        error,
-      }
-    }
-    // Nothing else is expected to throw here (serializeProviderRef already
-    // fails open on an unreachable status endpoint). Keep degrading rather
-    // than introducing a new throw into the render path, but leave a trace.
     log.warn("Provider ref resolution failed", { error })
     return { status: "none" }
   }
@@ -532,17 +519,8 @@ export async function translateSubtitles(
     return fragments.map((f) => ({ ...f, translation: "" }))
   }
 
-  // A guest or a spent pool is thrown rather than blanked: the cues stay untranslated
-  // instead of passing as translated, and the caller asks to log in, upgrade or buy a credit
-  // pack.
   const resolution = await resolveSubtitlesProvider(config, "lineTranslation")
-  if (resolution.status === "hostedUnavailable" && getBuiltInAiRefusalKind(resolution.error)) {
-    throw resolution.error
-  }
   const providerRef = announceSubtitlesProviderResolution(resolution)
-  // Any other refusal, such as a model the status says can't run now, is told in the toast,
-  // which can offer another model, and thrown all the same: blanked, the cues would pass as
-  // translated, and nothing short of a reload would ask for them again.
   if (resolution.status === "hostedUnavailable") {
     throw resolution.error
   }
@@ -581,9 +559,8 @@ export async function translateSubtitles(
     new Error(withProviderName(toFriendlyErrorMessage(reason, providerRef), providerRef), {
       cause: reason,
     })
-  const refusal = rejections.find((r) => getBuiltInAiRefusalKind(r.reason))
-  if (refusal || (rejections.length === results.length && results.length)) {
-    throw batchError((refusal ?? rejections[0]!).reason)
+  if (rejections.length === results.length && results.length) {
+    throw batchError(rejections[0]!.reason)
   }
   // Lines that failed while the rest came back: the caller may send them again.
   if (rejections.length > 0) {

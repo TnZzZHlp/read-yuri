@@ -14,7 +14,7 @@ import { openInNewTab } from "@/utils/navigation"
 export const OPEN_WAIT_FOR_POST_MS = 3000
 
 /**
- * The newest post on the Read Frog blog, for the More menu's "What's New": whether there is one
+ * The newest post on the Read Yuri blog, for the More menu's "What's New": whether there is one
  * the user has not opened yet, and how to open it, which also marks it read.
  */
 export function useLatestBlogPost() {

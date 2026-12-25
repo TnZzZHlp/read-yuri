@@ -13,23 +13,14 @@ import { SidePanelApp } from "../app"
 import { browserPanelHost } from "../host/browser"
 import { PanelHostContext } from "../host/context"
 
-const { translateToolMounts, chatToolMounts, reviewDue, trackSidePanelEvent, requestedTool } =
-  vi.hoisted(() => ({
+const { translateToolMounts, chatToolMounts, trackSidePanelEvent, requestedTool } = vi.hoisted(
+  () => ({
     translateToolMounts: { count: 0 },
     chatToolMounts: { count: 0 },
-    reviewDue: { status: "ready", count: 0 } as { status: "ready" | "guest"; count: number },
     trackSidePanelEvent: vi.fn<(event: SidePanelAnalyticsEvent) => void>(),
     requestedTool: { open: (_request: SidePanelToolRequest) => {} },
-  }))
-
-vi.mock("../review/review-tool", () => ({
-  REVIEW_REFETCH_INTERVAL_MS: 60_000,
-  ReviewTool: () => <div data-testid="review-tool" />,
-}))
-
-vi.mock("@/hooks/use-review-due-count", () => ({
-  useReviewDue: () => ({ ...reviewDue, refetch: () => {} }),
-}))
+  }),
+)
 
 vi.mock("@/utils/analytics", () => ({ trackSidePanelEvent }))
 
@@ -62,10 +53,6 @@ vi.mock("../host/hooks", async (importOriginal) => ({
   },
 }))
 
-vi.mock("@/components/user-account-menu", () => ({
-  UserAccountMenuSidePanel: () => null,
-}))
-
 vi.mock("@/utils/i18n", () => ({
   i18n: { t: (key: string) => key },
   getUiLocale: () => "en",
@@ -77,8 +64,6 @@ describe("SidePanelApp", () => {
     vi.spyOn(fakeBrowser.windows, "getCurrent").mockResolvedValue({ id: 1 } as never)
     translateToolMounts.count = 0
     chatToolMounts.count = 0
-    reviewDue.status = "ready"
-    reviewDue.count = 0
     trackSidePanelEvent.mockReset()
   })
 
@@ -147,8 +132,8 @@ describe("SidePanelApp", () => {
     const chatTool = screen.getByTestId("chat-tool")
     expect(chatTool).toHaveAttribute("data-shown", "true")
 
-    fireEvent.click(screen.getByRole("button", { name: "sidePanel.tools.review" }))
-    expect(screen.getByTestId("review-tool")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "sidePanel.tools.translate" }))
+    expect(screen.getByTestId("translate-tool")).toHaveAttribute("data-shown", "true")
     expect(chatTool).toHaveAttribute("data-shown", "false")
 
     fireEvent.click(screen.getByRole("button", { name: "sidePanel.tools.chat" }))
@@ -256,12 +241,6 @@ describe("SidePanelApp", () => {
     act(() => requestedTool.open({ tool: "translate", via: "shortcut" }))
     expect(screen.getByTestId("chat-tool")).toHaveAttribute("data-shown", "true")
     expect(trackSidePanelEvent).not.toHaveBeenCalled()
-
-    act(() => requestedTool.open({ tool: "review", via: "shortcut" }))
-    expect(trackSidePanelEvent).toHaveBeenCalledExactlyOnceWith({
-      event: "side_panel_tool_opened",
-      properties: { tool: "review", via: "shortcut", due_count: 0 },
-    })
   })
 
   it("brings up Chat for a question asked under a selection card, and counts how", async () => {
@@ -270,7 +249,7 @@ describe("SidePanelApp", () => {
         <SidePanelApp />
       </Provider>,
     )
-    fireEvent.click(screen.getByRole("button", { name: /sidePanel\.tools\.review/ }))
+    fireEvent.click(screen.getByRole("button", { name: /sidePanel\.tools\.translate/ }))
     trackSidePanelEvent.mockClear()
 
     act(() => requestedTool.open({ tool: "chat", via: "follow_up" }))
@@ -282,38 +261,7 @@ describe("SidePanelApp", () => {
     })
   })
 
-  it("puts the cards due on Review's rail button, for a signed-in user with cards due", () => {
-    reviewDue.count = 32
-    const { rerender } = render(
-      <Provider>
-        <SidePanelApp />
-      </Provider>,
-    )
-    const review = screen.getByRole("button", { name: /sidePanel\.tools\.review/ })
-    expect(review).toHaveTextContent("32")
-    expect(review).toHaveTextContent("sidePanel.chat.reviewSummary.dueOther")
-
-    reviewDue.count = 120
-    rerender(
-      <Provider>
-        <SidePanelApp />
-      </Provider>,
-    )
-    expect(review).toHaveTextContent("99+")
-
-    reviewDue.status = "guest"
-    reviewDue.count = 0
-    rerender(
-      <Provider>
-        <SidePanelApp />
-      </Provider>,
-    )
-    expect(review).not.toHaveTextContent("99+")
-    expect(review).toHaveAccessibleName("sidePanel.tools.review")
-  })
-
-  it("counts a tool brought up from the rail, with Review's cards due, and not a click on the tool shown", () => {
-    reviewDue.count = 5
+  it("counts a tool brought up from the rail, and not a click on the tool shown", () => {
     render(
       <Provider>
         <SidePanelApp />
@@ -321,12 +269,6 @@ describe("SidePanelApp", () => {
     )
     fireEvent.click(screen.getByRole("button", { name: /sidePanel\.tools\.chat/ }))
     expect(trackSidePanelEvent).not.toHaveBeenCalled()
-
-    fireEvent.click(screen.getByRole("button", { name: /sidePanel\.tools\.review/ }))
-    expect(trackSidePanelEvent).toHaveBeenCalledWith({
-      event: "side_panel_tool_opened",
-      properties: { tool: "review", via: "rail", due_count: 5 },
-    })
 
     fireEvent.click(screen.getByRole("button", { name: /sidePanel\.tools\.translate/ }))
     expect(trackSidePanelEvent).toHaveBeenLastCalledWith({

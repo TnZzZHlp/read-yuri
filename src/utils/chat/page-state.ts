@@ -32,7 +32,7 @@ const VIEWED_FILE = /^(?:application\/pdf|image\/|video\/|audio\/)/i
 
 /**
  * The words annotated on the tab's page, which only the page itself has: none
- * where Read Frog does not run in it.
+ * where Read Yuri does not run in it.
  */
 async function readHighlights(tabId: number): Promise<PageHighlight[]> {
   try {

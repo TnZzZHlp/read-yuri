@@ -6,13 +6,13 @@
 // `style` on host blocks, and a data attribute is not a record it sees.
 
 /** The one registered highlight. Page-global namespace, so prefixed. */
-export const ANNOTATION_HIGHLIGHT_NAME = "read-frog-annotation"
+export const ANNOTATION_HIGHLIGHT_NAME = "read-yuri-annotation"
 
 /** On the element whose line-height the gloss needs taller; see leading.ts. */
-export const ANNOTATION_LEADING_ATTRIBUTE = "data-read-frog-gloss-lh"
+export const ANNOTATION_LEADING_ATTRIBUTE = "data-read-yuri-gloss-lh"
 
 /** On the layer's host element, so text walkers can leave it out. */
-export const ANNOTATION_HOST_ATTRIBUTE = "data-read-frog-annotation-layer"
+export const ANNOTATION_HOST_ATTRIBUTE = "data-read-yuri-annotation-layer"
 
 /** The bilingual "textColor" preset's green (assets/styles/custom-translation-node.css), so marks read as the same family. */
 export const UNDERLINE_COLOR = "oklch(0.693 0.17 162.48)"

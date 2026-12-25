@@ -1,5 +1,3 @@
-import type { ErrorAction } from "@/utils/error-action"
-import { LANGUAGE_ENGLISH_NAMES } from "@read-frog/definitions"
 import { isLLMProviderConfig } from "@read-frog/providers"
 import {
   IconAlertCircle,
@@ -14,8 +12,6 @@ import {
 import { useMutation } from "@tanstack/react-query"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { use, useEffect, useEffectEvent, useRef } from "react"
-import { BuiltInAiRequestId } from "@/components/built-in-ai-request-id"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
 import { Button } from "@/components/ui/base-ui/button"
 import {
   DropdownMenu,
@@ -29,21 +25,9 @@ import { ANALYTICS_FEATURE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureAttempt } from "@/utils/analytics"
 import { classifyResolvedProvider } from "@/utils/analytics-provider"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
-import { streamBackgroundText } from "@/utils/content-script/background-stream-client"
-import { getRandomUUID } from "@/utils/crypto-polyfill"
-import {
-  creditPackAction,
-  isCreditPackAction,
-  logInAction,
-  upgradeAction,
-} from "@/utils/error-action"
 import { resolveGlossaryTerms } from "@/utils/glossary/active-matcher"
 import { executeTranslate } from "@/utils/host/translate/execute-translate"
 import { prepareTranslationText } from "@/utils/host/translate/text-preparation"
-import { getTranslationDiagnostics } from "@/utils/hosted-ai/diagnostics"
-import { TRANSLATION_HUB_REASONING_USE } from "@/utils/hosted-ai/reasoning"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
-import { getBuiltInAiRequestId } from "@/utils/hosted-ai/request-id"
 import { i18n } from "@/utils/i18n"
 import { getTranslatePromptFromConfig } from "@/utils/prompts/translate"
 import { resolveProviderRefForCapability } from "@/utils/providers/provider-registry"
@@ -54,35 +38,6 @@ import {
 } from "../atoms"
 import { TranslationHubSurfaceContext } from "../surface"
 import { HubCard, HubCardHeader } from "./hub-card"
-
-/**
- * The button a card's error leads with when Built-in AI refused it: log in for a guest,
- * upgrade for a spent pool, or the AI credit pack on Ultra, which has no plan above it.
- * The background picked between the last two, so the card keeps its pick and only names
- * itself as the feature. The card has room for the button, so it gets no dialog.
- */
-export function getTranslationHubErrorAction(error: unknown): ErrorAction | undefined {
-  switch (getBuiltInAiRefusalKind(error)) {
-    case "logIn":
-      return logInAction()
-    case "upgrade": {
-      const serverAction =
-        typeof error === "object" && error !== null && "action" in error ? error.action : undefined
-      if (!serverAction) {
-        return undefined
-      }
-      return isCreditPackAction(serverAction)
-        ? creditPackAction(
-            "aiCredit",
-            "extension_quota_exhausted",
-            ANALYTICS_FEATURE.TRANSLATION_HUB,
-          )
-        : upgradeAction("extension_quota_exhausted", ANALYTICS_FEATURE.TRANSLATION_HUB)
-    }
-    default:
-      return undefined
-  }
-}
 
 interface TranslationCardProps {
   providerId: string
@@ -105,13 +60,7 @@ export function TranslationCard({
   const surface = use(TranslationHubSurfaceContext)
   const { play, stop, isFetching, isPlaying } = useTextToSpeech(surface)
 
-  const { models: builtInAiModels } = useBuiltInAiModels()
-  const provider = resolveProviderRefForCapability(
-    "pageTranslation",
-    providersConfig,
-    providerId,
-    builtInAiModels,
-  )
+  const provider = resolveProviderRefForCapability("pageTranslation", providersConfig, providerId)
 
   // Track request IDs to ignore stale responses from slow providers
   const requestIdRef = useRef(0)
@@ -145,11 +94,9 @@ export function TranslationCard({
             level: language.level,
           }
           const preparedText = prepareTranslationText(req.inputText)
-          const glossaryTerms =
-            provider.kind === "system" || isLLMProviderConfig(provider.config)
-              ? (await resolveGlossaryTerms(preparedText, glossary.enabled, req.targetLanguage))
-                  .terms
-              : []
+          const glossaryTerms = isLLMProviderConfig(provider.config)
+            ? (await resolveGlossaryTerms(preparedText, glossary.enabled, req.targetLanguage)).terms
+            : []
           if (abortController.signal.aborted) return undefined
 
           const promptResolver = async (targetLang: string, input: string) =>
@@ -160,39 +107,16 @@ export function TranslationCard({
               { glossaryTerms },
             )
 
-          let result: string
-          if (provider.kind === "system") {
-            const { systemPromptBlocks, prompt, diagnostics } = await promptResolver(
-              LANGUAGE_ENGLISH_NAMES[req.targetLanguage],
-              preparedText,
-            )
-            const response = await streamBackgroundText(
-              {
-                providerKind: "system",
-                providerId: provider.id,
-                requestId: getRandomUUID(),
-                hostedFeature: "pageTranslation",
-                builtInAiReasoningUse: TRANSLATION_HUB_REASONING_USE,
-                instructions: systemPromptBlocks,
-                prompt,
-                builtInAiDiagnostics: getTranslationDiagnostics("pageTranslation", diagnostics, 1),
-              },
-              { signal: abortController.signal },
-            )
-            result = response.output.trim()
-          } else {
-            result = await executeTranslate(
-              preparedText,
-              langConfig,
-              provider.config,
-              promptResolver,
-              {
-                // Typed newlines are always meaningful, as in input translation.
-                preserveLineBreaks: true,
-                signal: abortController.signal,
-              },
-            )
-          }
+          const result = await executeTranslate(
+            preparedText,
+            langConfig,
+            provider.config,
+            promptResolver,
+            {
+              preserveLineBreaks: true,
+              signal: abortController.signal,
+            },
+          )
 
           // Ignore stale responses - return undefined to silently discard
           if (requestIdRef.current !== myRequestId) {
@@ -252,8 +176,6 @@ export function TranslationCard({
   if (!provider) return null
 
   const hasContent = mutation.isError || (mutation.data !== undefined && mutation.data !== "")
-  const errorAction = mutation.isError ? getTranslationHubErrorAction(mutation.error) : undefined
-  const errorRequestId = mutation.isError ? getBuiltInAiRequestId(mutation.error) : undefined
   const speechAction = isFetching
     ? "speak.fetchingAudio"
     : isPlaying
@@ -347,17 +269,6 @@ export function TranslationCard({
                   ? mutation.error.message
                   : i18n.t("translationHub.translationFailedFallback")}
               </p>
-              {errorRequestId && <BuiltInAiRequestId requestId={errorRequestId} className="mt-1" />}
-              {errorAction && (
-                <Button
-                  size="sm"
-                  variant="accent"
-                  className="mt-2"
-                  onClick={() => window.open(errorAction.url, "_blank", "noopener")}
-                >
-                  {errorAction.label}
-                </Button>
-              )}
             </div>
           ) : (
             <>

@@ -49,7 +49,7 @@ interface PlayAudioParams {
   // A run nobody pressed for (a layout reading a field as the answer arrives)
   // fails without a toast; pressing the trigger tries again and reports it.
   quiet?: boolean
-  // Started by the toast's "Use Read Frog voice", not by whoever owns the hook.
+  // Started by the toast's "Use Read Yuri voice", not by whoever owns the hook.
   replay?: boolean
   // Whether that button also reads the text again; see `play`.
   readAgainOnSwitch?: boolean
@@ -321,7 +321,7 @@ export function useTextToSpeech(
           description: getTTSFriendlyErrorDescription(error),
           // Set even when there is no button: Base UI merges a toast added
           // under an id still on screen into it, and an earlier error's
-          // "Use Read Frog voice" would stay on this one.
+          // "Use Read Yuri voice" would stay on this one.
           actionProps: undefined,
           ...(error instanceof TTSSynthesizeError &&
             error.canSwitchToReadFrogVoice && {
@@ -474,7 +474,7 @@ export function useTextToSpeech(
       surface?: SurfaceByFeature["text_to_speech"]
       quiet?: boolean
       // False where the caller shows only the runs it starts itself: the
-      // failure toast's "Use Read Frog voice" then turns the voice on without
+      // failure toast's "Use Read Yuri voice" then turns the voice on without
       // reading the text again, and the caller's own control reads it.
       readAgainOnSwitch?: boolean
     },

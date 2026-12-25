@@ -20,7 +20,7 @@ export interface InPagePanelPage {
  * of. Zero in an element other than `<html>` that is full screen: the panel is under it then, and
  * our UI that follows it there (the selection's, the subtitles sidebar) has the whole screen.
  */
-export const IN_PAGE_PANEL_WIDTH_VAR = "--read-frog-in-page-panel-width"
+export const IN_PAGE_PANEL_WIDTH_VAR = "--read-yuri-in-page-panel-width"
 
 /**
  * A `margin-right` for our UI fixed to the window's right edge: the panel's width while it is

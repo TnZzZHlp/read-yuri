@@ -34,19 +34,19 @@ describe("spinner", () => {
 
     ensurePresetStylesMock.mockImplementation((root: Document | ShadowRoot) => {
       expect(root).toBe(document)
-      expect(wrapper.querySelector(".read-frog-spinner")).toBeNull()
+      expect(wrapper.querySelector(".read-yuri-spinner")).toBeNull()
 
       const style = document.createElement("style")
-      style.id = "read-frog-preset-styles"
+      style.id = "read-yuri-preset-styles"
       document.head.appendChild(style)
     })
 
     const spinner = createSpinnerInside(wrapper)
 
     expect(ensurePresetStylesMock).toHaveBeenCalledOnce()
-    expect(document.head.querySelector("#read-frog-preset-styles")).not.toBeNull()
+    expect(document.head.querySelector("#read-yuri-preset-styles")).not.toBeNull()
     expect(wrapper.lastElementChild).toBe(spinner)
-    expect(spinner.className).toBe("read-frog-spinner")
+    expect(spinner.className).toBe("read-yuri-spinner")
   }, 10_000)
 
   it("ensures preset styles on the containing shadow root before appending the spinner", () => {
@@ -57,25 +57,25 @@ describe("spinner", () => {
 
     ensurePresetStylesMock.mockImplementation((root: Document | ShadowRoot) => {
       expect(root).toBe(shadow)
-      expect(wrapper.querySelector(".read-frog-spinner")).toBeNull()
+      expect(wrapper.querySelector(".read-yuri-spinner")).toBeNull()
 
       const style = document.createElement("style")
-      style.id = "read-frog-preset-styles"
+      style.id = "read-yuri-preset-styles"
       shadow.appendChild(style)
     })
 
     const spinner = createSpinnerInside(wrapper)
 
     expect(ensurePresetStylesMock).toHaveBeenCalledOnce()
-    expect(shadow.querySelector("#read-frog-preset-styles")).not.toBeNull()
+    expect(shadow.querySelector("#read-yuri-preset-styles")).not.toBeNull()
     expect(wrapper.lastElementChild).toBe(spinner)
-    expect(spinner.className).toBe("read-frog-spinner")
+    expect(spinner.className).toBe("read-yuri-spinner")
   }, 10_000)
 
   it("uses a thin gray spinner arc without a background ring", () => {
     const spinner = createLightweightSpinner(document)
 
-    expect(spinner.style.borderTopColor).toBe("var(--read-frog-muted-foreground)")
+    expect(spinner.style.borderTopColor).toBe("var(--read-yuri-muted-foreground)")
     expect(spinner.style.borderRightColor).toBe("transparent")
     expect(spinner.style.borderBottomColor).toBe("transparent")
     expect(spinner.style.borderLeftColor).toBe("transparent")
@@ -84,7 +84,7 @@ describe("spinner", () => {
     // The arc's own width shares a `border-top` shorthand with var(), which the
     // inline style reads back as "" until the variable resolves. Resolve it.
     const host = document.createElement("div")
-    host.style.setProperty("--read-frog-muted-foreground", "rgb(115, 115, 115)")
+    host.style.setProperty("--read-yuri-muted-foreground", "rgb(115, 115, 115)")
     host.appendChild(spinner)
     document.body.appendChild(host)
     const computed = window.getComputedStyle(spinner)
@@ -119,7 +119,7 @@ describe("spinner", () => {
     const spinner = createLightweightSpinner(document)
 
     expect(animateMock).not.toHaveBeenCalled()
-    expect(spinner.style.borderTopColor).toBe("var(--read-frog-muted-foreground)")
+    expect(spinner.style.borderTopColor).toBe("var(--read-yuri-muted-foreground)")
   })
 })
 
@@ -188,7 +188,7 @@ describe("spinner animation registry (#1881)", () => {
     // Above the cap: static muted ring, no new animation.
     const overCap = makeSpinner()
     expect(animateMock).toHaveBeenCalledTimes(MAX_ANIMATED_SPINNERS)
-    expect(overCap.style.borderTopColor).toBe("var(--read-frog-muted-foreground)")
+    expect(overCap.style.borderTopColor).toBe("var(--read-yuri-muted-foreground)")
 
     // Cancelling one frees a slot for the next spinner.
     cancelSpinnerAnimation(createdSpinners[0]!)

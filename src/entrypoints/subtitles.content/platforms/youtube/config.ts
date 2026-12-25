@@ -5,7 +5,6 @@ import {
   YOUTUBE_NAVIGATE_FINISH_EVENT,
   YOUTUBE_NAVIGATE_START_EVENT,
 } from "@/utils/constants/subtitles"
-import { resolveAiSubtitlesContext } from "@/utils/subtitles/ai/ai-subtitles-context"
 import { requestPlayerData } from "@/utils/subtitles/fetchers/youtube"
 import { getYoutubeVideoId } from "@/utils/subtitles/video-id"
 
@@ -34,22 +33,6 @@ function videoInPlayer(player: string): string {
   return `${player} video.html5-main-video`
 }
 
-function createYoutubeAiSubtitlesContext(videoSelector: string) {
-  // The same video element plays the ads, so a request made during one claims the ad's length.
-  // Billing is untouched (the server bills the length it measures and never checks a YouTube
-  // claim), and the wait shown to the reader reads the player's length once the ad is over. The
-  // claim still sets the poll's deadline (`pollTimeoutMs`), and create's length and quota
-  // pre-checks see it, so during an ad a long video can time out early, and a refusal those
-  // checks would give comes later, as the job's failure.
-  return async () =>
-    resolveAiSubtitlesContext({
-      url: location.href,
-      video: document.querySelector<HTMLVideoElement>(videoSelector),
-    })
-}
-
-// A player that doesn't answer lets the request through: the server still decides, as it did
-// before these checks existed.
 async function readPlayerDataFlag(flag: "isLiveContent" | "isPrivate"): Promise<boolean> {
   const videoId = getYoutubeVideoId()
   if (!videoId) {
@@ -96,7 +79,6 @@ const YOUTUBE_MODE_CONFIGS: Record<YoutubeMode, PlatformConfig> = {
     },
     supportsSidebar: true,
     getVideoId: getYoutubeVideoId,
-    createAiSubtitlesContext: createYoutubeAiSubtitlesContext(videoInPlayer(WATCH_PLAYER)),
     isAdPlaying: isYoutubeAdPlaying,
     isLiveContent: isYoutubeLiveContent,
     isPrivateVideo: isYoutubePrivateVideo,
@@ -125,7 +107,6 @@ const YOUTUBE_MODE_CONFIGS: Record<YoutubeMode, PlatformConfig> = {
       checkVisibility: () => true,
     },
     getVideoId: getYoutubeVideoId,
-    createAiSubtitlesContext: createYoutubeAiSubtitlesContext(videoInPlayer(WATCH_PLAYER)),
     isAdPlaying: isYoutubeAdPlaying,
     isLiveContent: isYoutubeLiveContent,
     isPrivateVideo: isYoutubePrivateVideo,
@@ -154,7 +135,6 @@ const YOUTUBE_MODE_CONFIGS: Record<YoutubeMode, PlatformConfig> = {
       checkVisibility: () => true,
     },
     getVideoId: getYoutubeVideoId,
-    createAiSubtitlesContext: createYoutubeAiSubtitlesContext(videoInPlayer(SHORTS_ACTIVE_PLAYER)),
     isAdPlaying: isYoutubeAdPlaying,
     isLiveContent: isYoutubeLiveContent,
     isPrivateVideo: isYoutubePrivateVideo,

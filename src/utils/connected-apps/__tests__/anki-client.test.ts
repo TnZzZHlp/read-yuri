@@ -38,8 +38,8 @@ async function caught(promise: Promise<unknown>) {
 
 const payload = {
   app: "anki" as const,
-  deckName: "Read Frog",
-  modelName: "Read Frog · Dictionary",
+  deckName: "Read Yuri",
+  modelName: "Read Yuri · Dictionary",
   createModelFields: ["Term", "Definition", "Source"],
   requiredFields: ["Term", "Definition", "Source"],
   notes: [{ fields: { Term: "serendipity", Definition: "luck", Source: "" } }],
@@ -61,17 +61,17 @@ describe("anki adapter", () => {
       ok: true,
       saved: 1,
       duplicates: 0,
-      createdModelName: "Read Frog · Dictionary",
+      createdModelName: "Read Yuri · Dictionary",
     })
     expect(anki.requests.map((request) => request.body)).toEqual([
       { action: "deckNames", version: 6, key: "k" },
-      { action: "createDeck", version: 6, params: { deck: "Read Frog" }, key: "k" },
+      { action: "createDeck", version: 6, params: { deck: "Read Yuri" }, key: "k" },
       { action: "modelNames", version: 6, key: "k" },
       {
         action: "createModel",
         version: 6,
         params: {
-          modelName: "Read Frog · Dictionary",
+          modelName: "Read Yuri · Dictionary",
           inOrderFields: ["Term", "Definition", "Source"],
           ...buildDefaultAnkiCardTemplate(["Term", "Definition", "Source"]),
         },
@@ -82,8 +82,8 @@ describe("anki adapter", () => {
         version: 6,
         params: {
           note: {
-            deckName: "Read Frog",
-            modelName: "Read Frog · Dictionary",
+            deckName: "Read Yuri",
+            modelName: "Read Yuri · Dictionary",
             fields: { Term: "serendipity", Definition: "luck", Source: "" },
             options: { allowDuplicate: false, duplicateScope: "deck" },
           },
@@ -100,8 +100,8 @@ describe("anki adapter", () => {
 
   it("uses a note type that exists as it is, and sends no key when there is none", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
       addNote: () => ({ result: 1, error: null }),
     })
@@ -112,14 +112,14 @@ describe("anki adapter", () => {
     expect(anki.requests[2]!.body).toEqual({
       action: "modelFieldNames",
       version: 6,
-      params: { modelName: "Read Frog · Dictionary" },
+      params: { modelName: "Read Yuri · Dictionary" },
     })
   })
 
   it("counts a duplicate apart from a note it added", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
       addNote: (body) =>
         body.params.note.fields.Term === "again"
@@ -192,7 +192,7 @@ describe("anki adapter", () => {
 
   it("needs setup when a note type of the reader's own is gone", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
       modelNames: () => ({ result: ["Basic"], error: null }),
     })
     const { createModelFields: _created, ...ownModel } = payload
@@ -207,15 +207,15 @@ describe("anki adapter", () => {
 
   it("needs setup, naming the field, when the note type lacks one the note fills", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition"], error: null }),
     })
 
     expect(await caught(saveAnkiNotes({ fetch: anki.fetch }, { url: URL }, payload))).toEqual({
       kind: "needs_setup",
       reason: "model_field_missing",
-      modelName: "Read Frog · Dictionary",
+      modelName: "Read Yuri · Dictionary",
       fieldName: "Source",
     })
   })
@@ -253,7 +253,7 @@ describe("anki adapter", () => {
 
   it("makes no note type it would leave without a first field", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
       modelNames: () => ({ result: ["Basic"], error: null }),
     })
 
@@ -276,8 +276,8 @@ describe("anki adapter", () => {
 
   it("rejects a note whose first field is empty, naming that field", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
       addNote: () => ({ result: null, error: "cannot create note because it is empty" }),
     })
@@ -289,8 +289,8 @@ describe("anki adapter", () => {
 
   it("rejects what Anki refuses for another reason, keeping its message", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
       addNote: () => ({ result: null, error: "Note has invalid cloze deletions" }),
     })
@@ -357,7 +357,7 @@ describe("anki adapter", () => {
 
   it("carries on with the note type another save made at the same time", async () => {
     const anki = fakeAnki({
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
       modelNames: () => ({ result: ["Basic"], error: null }),
       createModel: () => ({ result: null, error: "Model name already exists" }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
@@ -384,8 +384,8 @@ describe("anki adapter", () => {
       { fields: { Term: "three", Definition: "3", Source: "" } },
     ]
     const existingModel = {
-      deckNames: () => ({ result: ["Read Frog"], error: null }),
-      modelNames: () => ({ result: ["Read Frog · Dictionary"], error: null }),
+      deckNames: () => ({ result: ["Read Yuri"], error: null }),
+      modelNames: () => ({ result: ["Read Yuri · Dictionary"], error: null }),
       modelFieldNames: () => ({ result: ["Term", "Definition", "Source"], error: null }),
     }
 

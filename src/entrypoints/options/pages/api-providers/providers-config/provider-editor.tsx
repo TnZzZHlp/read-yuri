@@ -1,16 +1,12 @@
-import type { APIProviderConfig, BuiltInAiProviderId } from "@read-frog/providers"
+import type { APIProviderConfig } from "@read-frog/providers"
 import type { AutosaveController } from "@/components/form/autosave-controller"
 import type { FeatureKey } from "@/utils/constants/feature-providers"
-import type { HostedAiUpgradePlan } from "@/utils/hosted-ai/types"
-import { findHostedAiModel, isLLMProvider } from "@read-frog/providers"
+import { isLLMProvider } from "@read-frog/providers"
 import { IconChevronRight } from "@tabler/icons-react"
 import { useSelector } from "@tanstack/react-store"
 import { useAtomValue, useSetAtom } from "jotai"
 import { createContext, use, useId, useState } from "react"
-import { UpgradePlanBadge } from "@/components/badges/upgrade-plan-badge"
 import { useAutosave } from "@/components/form/use-autosave"
-import { ModelIcon } from "@/components/llm-providers/model-icon"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import {
@@ -32,7 +28,6 @@ import {
 } from "@/components/ui/base-ui/collapsible"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configAtom, configFieldsAtomMap, writeConfigAtom } from "@/utils/atoms/config"
-import { configSyncLockedAtom, isLockedAction } from "@/utils/config-sync/locked"
 import {
   buildFeatureProviderPatch,
   FEATURE_PROVIDER_DEFS,
@@ -42,11 +37,6 @@ import {
 import { API_PROVIDER_ITEMS } from "@/utils/constants/providers"
 import { getSelectionToolbarActions, patchSelectionToolbarAction } from "@/utils/custom-actions"
 import { i18n } from "@/utils/i18n"
-import {
-  BUILT_IN_AI_PROVIDER_LOGO,
-  getBuiltInAiModelId,
-  getBuiltInAiProviderName,
-} from "@/utils/providers/provider-registry"
 import { providerSupportsTranslationOnlyMode } from "@/utils/providers/translation-only-gate"
 import { cn } from "@/utils/styles/utils"
 import { APIKeyField } from "./provider-config-form/api-key-field"
@@ -177,27 +167,6 @@ function useProviderEditorValue({
   }
 }
 
-function BuiltInProvider({
-  providerId,
-  children,
-}: {
-  providerId: BuiltInAiProviderId
-  children: React.ReactNode
-}) {
-  const { models } = useBuiltInAiModels()
-  const modelId = getBuiltInAiModelId(providerId)
-  const value = useProviderEditorValue({
-    identity: {
-      id: providerId,
-      logo: BUILT_IN_AI_PROVIDER_LOGO,
-      name: getBuiltInAiProviderName(providerId, models),
-      vendor: (modelId === null ? undefined : findHostedAiModel(models, modelId))?.vendor ?? null,
-    },
-  })
-
-  return <ProviderEditorContext value={value}>{children}</ProviderEditorContext>
-}
-
 export function useProviderForm(
   providerConfig: APIProviderConfig,
   save: (providerConfig: APIProviderConfig, changes: Partial<APIProviderConfig>) => Promise<void>,
@@ -274,18 +243,6 @@ function Form({ children }: { children: React.ReactNode }) {
 
 function Identity() {
   const { identity } = useProviderEditor().state
-  const { theme } = useTheme()
-  if (identity.vendor !== undefined) {
-    return (
-      <ModelIcon
-        vendor={identity.vendor}
-        name={identity.name}
-        theme={theme}
-        size="base"
-        textClassName="font-medium"
-      />
-    )
-  }
   return (
     <ProviderIcon
       logo={identity.logo}
@@ -420,32 +377,22 @@ function AssignmentRow({
   checked,
   children,
   disabled = false,
-  upgradeTo,
   onCheckedChange,
   renderTrailing,
 }: {
   checked: boolean
   children: React.ReactNode
   disabled?: boolean
-  upgradeTo?: HostedAiUpgradePlan
   onCheckedChange: (checked: boolean) => void
-  /**
-   * A control at the row's end, such as the use's reasoning level. Given the
-   * id of the row's name, so the control can be named after the row.
-   */
   renderTrailing?: (nameId: string) => React.ReactNode
 }) {
   const nameId = useId()
-  // A wrapping label gives the switch its accessible name and makes the text
-  // itself a click target. The badge is a sibling of the label text rather
-  // than part of it, so the row's text node stays exactly the feature name.
   const label = (
     <label className="flex w-fit items-center gap-2">
       <Switch checked={checked} disabled={checked || disabled} onCheckedChange={onCheckedChange} />
       <span id={nameId} className="text-sm">
         {children}
       </span>
-      {upgradeTo && <UpgradePlanBadge plan={upgradeTo} />}
     </label>
   )
   if (renderTrailing === undefined) {
@@ -500,13 +447,7 @@ function CompatibleFeatureAssignments() {
     })
 }
 
-function LanguageDetectionAssignment({
-  disabled = false,
-  upgradeTo,
-}: {
-  disabled?: boolean
-  upgradeTo?: HostedAiUpgradePlan
-} = {}) {
+function LanguageDetectionAssignment({ disabled = false }: { disabled?: boolean } = {}) {
   const {
     state: {
       assignmentTarget: { providerId, providerType },
@@ -515,8 +456,6 @@ function LanguageDetectionAssignment({
   } = useProviderEditor()
   const config = useAtomValue(configAtom)
 
-  // Built-in providers have no local providerType, but declare this capability
-  // in the provider registry. Local non-LLM providers still cannot take it.
   if (providerType && !isLLMProvider(providerType)) {
     return null
   }
@@ -528,7 +467,6 @@ function LanguageDetectionAssignment({
     <AssignmentRow
       checked={isAssigned}
       disabled={disabled}
-      upgradeTo={upgradeTo}
       onCheckedChange={(checked) => {
         if (checked) void actions.assignLanguageDetection()
       }}
@@ -538,23 +476,13 @@ function LanguageDetectionAssignment({
   )
 }
 
-/**
- * A single feature row (from FEATURE_KEYS) for the built-in provider editors.
- * Local API providers keep using CompatibleFeatureAssignments; this row exists
- * so the built-in editors can offer their hosted-capable features without
- * pretending to a providerType. `upgradeTo` is the plan this account lacks for
- * it (badged), `disabled` the viewer's actual access.
- */
 function FeatureAssignment({
   featureKey,
   disabled = false,
-  upgradeTo,
   renderTrailing,
 }: {
   featureKey: FeatureKey
   disabled?: boolean
-  upgradeTo?: HostedAiUpgradePlan
-  /** Shown at the row's end while the feature runs on this provider; see AssignmentRow. */
   renderTrailing?: (nameId: string) => React.ReactNode
 }) {
   const {
@@ -570,7 +498,6 @@ function FeatureAssignment({
     <AssignmentRow
       checked={isAssigned}
       disabled={disabled}
-      upgradeTo={upgradeTo}
       onCheckedChange={(checked) => {
         if (checked) void actions.assignFeature(featureKey)
       }}
@@ -583,12 +510,9 @@ function FeatureAssignment({
 
 function CustomActionAssignments({
   disabled = false,
-  upgradeTo,
   renderTrailing,
 }: {
   disabled?: boolean
-  upgradeTo?: HostedAiUpgradePlan
-  /** Shown at the end of the row of an action that runs on this provider; see AssignmentRow. */
   renderTrailing?: (actionId: string, nameId: string) => React.ReactNode
 }) {
   const {
@@ -598,16 +522,12 @@ function CustomActionAssignments({
     actions,
   } = useProviderEditor()
   const config = useAtomValue(configAtom)
-  const lockedRecords = useAtomValue(configSyncLockedAtom)
 
   if (providerType && !isLLMProvider(providerType)) {
     return null
   }
 
-  // Not one a newer build changed: this build does not change it (`locked.ts`).
-  const assignable = getSelectionToolbarActions(config.selectionToolbar).filter(
-    (action) => !isLockedAction(lockedRecords, action.id),
-  )
+  const assignable = getSelectionToolbarActions(config.selectionToolbar)
   return assignable.map((action) => {
     const isAssigned = action.providerId === providerId
     return (
@@ -615,7 +535,6 @@ function CustomActionAssignments({
         key={action.id}
         checked={isAssigned}
         disabled={disabled}
-        upgradeTo={upgradeTo}
         onCheckedChange={(checked) => {
           if (checked) void actions.assignCustomAction(action.id)
         }}
@@ -689,10 +608,6 @@ export const ProviderEditor = {
   CustomActionAssignments,
   DuplicateButton,
   DeleteButton,
-}
-
-export const BuiltInProviderEditor = {
-  Provider: BuiltInProvider,
 }
 
 export const CustomProviderEditor = {

@@ -5,7 +5,6 @@ import { act, render, renderHook, screen, waitFor } from "@testing-library/react
 import { createElement, StrictMode } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { ANALYTICS_SURFACE } from "@/types/analytics"
-import { trackFeatureUsed } from "@/utils/analytics"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { CUSTOM_ACTION_CONTEXT_CHAR_LIMIT } from "@/utils/custom-action-prompt"
 import { findSelectionToolbarAction, getBuiltInDictionaryAction } from "@/utils/custom-actions"
@@ -81,7 +80,10 @@ function WebPageContextProbe({
 }
 
 function createCustomActionRequest() {
-  const action = getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar)
+  const action = {
+    ...getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar),
+    providerId: "openai-default",
+  }
 
   const provider = resolveProviderRefForCapability(
     "customAction",
@@ -280,7 +282,7 @@ describe("useCustomActionExecution", () => {
     const provider = resolveProviderRefForCapability(
       "customAction",
       DEFAULT_CONFIG.providersConfig,
-      action.providerId,
+      "openai-default",
     )
     if (!provider) throw new Error("its provider must be available")
     const [sentence, annotations, translation] = action.outputSchema.map((field) => field.name)
@@ -338,53 +340,6 @@ describe("useCustomActionExecution", () => {
     ])
     expect(payload.instructions).not.toContain(`- key: ${JSON.stringify(sentence)}`)
   })
-
-  it("tracks the run with the Built-in AI model it ran on", async () => {
-    const action = getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar)
-    const provider = resolveProviderRefForCapability(
-      "customAction",
-      DEFAULT_CONFIG.providersConfig,
-      "read-frog-ai:gpt-6-luna",
-    )
-    if (!provider) throw new Error("a Built-in AI model must resolve")
-    streamBackgroundStructuredObjectMock.mockResolvedValue({
-      output: {},
-      thinking: { status: "complete", text: "" },
-    })
-
-    const { result } = renderHook(() =>
-      useCustomActionExecution({
-        analyticsSurface: ANALYTICS_SURFACE.SELECTION_TOOLBAR,
-        bodyRef: { current: null },
-        executionContext: {
-          action,
-          provider,
-          targetCode: "zh-Hans",
-          promptTokens: {
-            selection: "relic",
-            paragraphs: "relic",
-            targetLanguage: "Simplified Chinese",
-            webTitle: "",
-            webUrl: "https://example.com",
-            webContent: "",
-          },
-        },
-        open: true,
-        popoverSessionKey: 1,
-        rerunNonce: 0,
-      }),
-    )
-
-    await waitFor(() => expect(result.current.isRunning).toBe(false))
-    expect(vi.mocked(trackFeatureUsed)).toHaveBeenCalledWith(
-      expect.objectContaining({
-        provider: "read-frog-built-in-ai",
-        backend_kind: "llm",
-        built_in_ai_model: "gpt-6-luna",
-        outcome: "success",
-      }),
-    )
-  })
 })
 
 describe("useCustomActionExecution under StrictMode", () => {
@@ -430,84 +385,5 @@ describe("useCustomActionExecution under StrictMode", () => {
     expect(result.current.result).toMatchObject({ definition: "a thing kept from the past" })
     expect(streamBackgroundStructuredObjectMock).toHaveBeenCalledTimes(2)
     expect(streamBackgroundStructuredObjectMock.mock.calls[0]![1].signal.aborted).toBe(true)
-  })
-})
-
-describe("useCustomActionExecution Built-in AI diagnostics", () => {
-  const promptTokens = {
-    selection: "relic",
-    paragraphs: "An ancient relic.",
-    targetLanguage: "Simplified Chinese",
-    webTitle: "Museum",
-    webUrl: "https://example.com",
-    webContent: "",
-  }
-
-  async function runAction(
-    action: ReturnType<typeof getBuiltInDictionaryAction>,
-    providerId: string,
-  ) {
-    const provider = resolveProviderRefForCapability(
-      "customAction",
-      DEFAULT_CONFIG.providersConfig,
-      providerId,
-    )
-    if (!provider) throw new Error(`${providerId} must resolve`)
-    streamBackgroundStructuredObjectMock.mockResolvedValue({
-      output: {},
-      thinking: { status: "complete", text: "" },
-    })
-
-    const { result } = renderHook(() =>
-      useCustomActionExecution({
-        analyticsSurface: ANALYTICS_SURFACE.SELECTION_TOOLBAR,
-        bodyRef: { current: null },
-        executionContext: { action, provider, targetCode: "zh-Hans", promptTokens },
-        open: true,
-        popoverSessionKey: 1,
-        rerunNonce: 0,
-      }),
-    )
-    await waitFor(() => expect(result.current.isRunning).toBe(false))
-    return streamBackgroundStructuredObjectMock.mock.calls.at(-1)![0]
-  }
-
-  it("counts where the user's own action puts the page's values and the selection", async () => {
-    const payload = await runAction(
-      {
-        ...getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar),
-        id: "my-glossary-action",
-        systemPrompt: "Explain {{selection}} from {{webTitle}} in {{targetLanguage}}.",
-        prompt: "{{paragraphs}}",
-      },
-      "read-frog-ai:gpt-6-luna",
-    )
-
-    expect(payload.builtInAiDiagnostics).toEqual({
-      contextChars: promptTokens.webTitle.length + promptTokens.paragraphs.length,
-      contentChars: promptTokens.selection.length,
-      meta: { v: 1, builtIn: false },
-    })
-    // The background picks the level set for this action on the model.
-    expect(payload.builtInAiReasoningUse).toBe("my-glossary-action")
-  })
-
-  it("marks one of the extension's own actions as built in", async () => {
-    const payload = await runAction(
-      getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar),
-      "read-frog-ai:gpt-6-luna",
-    )
-
-    expect(payload.builtInAiDiagnostics.meta).toEqual({ v: 1, builtIn: true })
-  })
-
-  it("sends none to the user's own provider", async () => {
-    const payload = await runAction(
-      getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar),
-      "openai-default",
-    )
-
-    expect(payload.builtInAiDiagnostics).toBeUndefined()
-    expect(payload).not.toHaveProperty("builtInAiReasoningUse")
   })
 })

@@ -46,7 +46,7 @@ export let shadowWrapper: HTMLElement | null = null
 
 declare global {
   interface Window {
-    __READ_FROG_SELECTION_INJECTED__?: boolean
+    __READ_YURI_SELECTION_INJECTED__?: boolean
   }
 }
 
@@ -99,11 +99,11 @@ async function mountSelectionUI(ctx: ContentScriptContext) {
 // loader content script imports (see entrypoints/content-runtime).
 export async function runSelectionContent(ctx: ContentScriptContext) {
   // Prevent double injection (manifest-based + programmatic injection)
-  if (window.__READ_FROG_SELECTION_INJECTED__) return
-  window.__READ_FROG_SELECTION_INJECTED__ = true
+  if (window.__READ_YURI_SELECTION_INJECTED__) return
+  window.__READ_YURI_SELECTION_INJECTED__ = true
 
   ctx.onInvalidated(() => {
-    window.__READ_FROG_SELECTION_INJECTED__ = false
+    window.__READ_YURI_SELECTION_INJECTED__ = false
     clearEffectiveSiteControlUrl()
     // The glosses are this script's: the next one draws its own.
     disposeAnnotationController()
@@ -113,7 +113,7 @@ export async function runSelectionContent(ctx: ContentScriptContext) {
   const config = await getLocalConfig()
   const siteControlUrl = getEffectiveSiteControlUrl(window.location.href)
   if (!isSiteEnabled(siteControlUrl, config)) {
-    window.__READ_FROG_SELECTION_INJECTED__ = false
+    window.__READ_YURI_SELECTION_INJECTED__ = false
     clearEffectiveSiteControlUrl()
     return
   }

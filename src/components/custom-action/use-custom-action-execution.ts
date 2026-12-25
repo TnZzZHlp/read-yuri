@@ -11,7 +11,6 @@ import type {
 import type { Config } from "@/types/config/config"
 import type { SelectionToolbarCustomAction } from "@/types/config/selection-toolbar"
 import type { CachedWebPageContext } from "@/utils/host/translate/webpage-context"
-import type { BuiltInAiPromptDiagnostics } from "@/utils/hosted-ai/diagnostics"
 import type { PageSource } from "@/utils/page-source"
 import type { CustomActionProviderRef } from "@/utils/providers/provider-registry"
 
@@ -42,7 +41,6 @@ import { classifyResolvedProvider } from "@/utils/analytics-provider"
 import {
   getModelOutputFields,
   getSelectionOutputValues,
-  isBuiltInActionId,
   withSelectionOutputValues,
 } from "@/utils/constants/custom-action"
 import { streamBackgroundStructuredObject } from "@/utils/content-script/background-stream-client"
@@ -51,7 +49,6 @@ import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { truncateContextTextForCustomAction } from "@/utils/custom-action-prompt"
 import {
   buildSelectionToolbarCustomActionSystemPrompt,
-  countSelectionToolbarCustomActionPromptParts,
   replaceSelectionToolbarCustomActionPromptTokens,
 } from "@/utils/custom-action-prompt"
 import { getOrCreateWebPageContext } from "@/utils/host/translate/webpage-context"
@@ -104,7 +101,6 @@ interface CustomActionExecutionRequest {
     reasoning?: AISDKReasoning
     instructions: string
     temperature?: number
-    builtInAiDiagnostics?: BuiltInAiPromptDiagnostics
   }
 }
 
@@ -306,31 +302,18 @@ function buildCustomActionExecutionRequest({
     modelFields,
   )
   const prompt = replaceSelectionToolbarCustomActionPromptTokens(action.prompt, promptTokens)
-  const builtInAiDiagnostics: BuiltInAiPromptDiagnostics | undefined =
-    provider.kind === "system"
-      ? {
-          ...countSelectionToolbarCustomActionPromptParts(
-            [action.systemPrompt, ...modelFields.map((field) => field.description), action.prompt],
-            promptTokens,
-          ),
-          meta: { v: 1, builtIn: isBuiltInActionId(action.id) },
-        }
-      : undefined
   const outputSchema = modelFields.map(({ name, type }) => ({ name, type }))
-  const providerKey = provider.kind === "local" ? provider.config.provider : provider.id
-  const model = provider.kind === "local" ? provider.config.model : undefined
-  const modelName = provider.kind === "local" ? (resolveModelId(provider.config.model) ?? "") : ""
-  const reasoning = provider.kind === "local" ? getTopLevelReasoning(provider.config) : undefined
-  const providerOptions =
-    provider.kind === "local"
-      ? getProviderOptionsWithOverride(
-          modelName,
-          provider.config.provider,
-          provider.config.providerOptions,
-          reasoning,
-        )
-      : undefined
-  const temperature = provider.kind === "local" ? provider.config.temperature : undefined
+  const providerKey = provider.config.provider
+  const model = provider.config.model
+  const modelName = resolveModelId(provider.config.model) ?? ""
+  const reasoning = getTopLevelReasoning(provider.config)
+  const providerOptions = getProviderOptionsWithOverride(
+    modelName,
+    provider.config.provider,
+    provider.config.providerOptions,
+    reasoning,
+  )
+  const temperature = provider.config.temperature
 
   return {
     analytics: {
@@ -369,9 +352,6 @@ function buildCustomActionExecutionRequest({
       providerOptions,
       reasoning,
       temperature,
-      builtInAiDiagnostics,
-      // The background runs the action at the level picked for it on the model.
-      ...(provider.kind === "system" && { builtInAiReasoningUse: action.id }),
     },
   }
 }

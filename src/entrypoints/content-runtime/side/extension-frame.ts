@@ -49,7 +49,7 @@ export function createExtensionFrame({
   const style = document.createElement("style")
   style.textContent = css
   const frame = document.createElement("iframe")
-  frame.title = "Read Frog"
+  frame.title = "Read Yuri"
   frame.allow = "clipboard-write"
   frame.src = browser.runtime.getURL(page)
   shadow.append(style, frame)

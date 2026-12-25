@@ -3,7 +3,6 @@ import type { SidePanelTool, SidePanelToolId } from "../tools"
 import { IconSettings, IconX } from "@tabler/icons-react"
 import { Icon } from "@/components/icon"
 import { Button } from "@/components/ui/base-ui/button"
-import { UserAccountMenuSidePanel } from "@/components/user-account-menu"
 import { getUiLocale, i18n } from "@/utils/i18n"
 import { openOptionsPage } from "@/utils/navigation"
 import { cn } from "@/utils/styles/utils"
@@ -116,7 +115,6 @@ export function SidePanelRail({
         >
           <IconSettings className="size-[18px]" />
         </Button>
-        <UserAccountMenuSidePanel menuSide={side === "right" ? "left" : "right"} />
       </div>
     </nav>
   )

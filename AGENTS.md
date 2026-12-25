@@ -27,4 +27,4 @@ Nothing checks a comment, so a wrong one stays wrong, and agents act on it.
 ## PR Notes
 
 - PR titles must use conventional commit format, such as `fix(subtitles): ...`; avoid extra prefixes like `[codex]`.
-- User-facing fixes and features should include a `.changeset/*.md` file for `@read-frog/extension` unless the change intentionally does not need a release. use conventional commit format for the changeset content.
+- User-facing fixes and features should include a `.changeset/*.md` file for `read-yuri` unless the change intentionally does not need a release. use conventional commit format for the changeset content.

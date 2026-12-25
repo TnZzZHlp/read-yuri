@@ -1,5 +1,5 @@
-name: 陪读蛙
-extName: "陪读蛙 - AI 双语翻译、视频字幕与背单词"
+name: Read Yuri
+extName: "Read Yuri - AI 双语翻译、视频字幕与背单词"
 extDescription: "用 AI 双语对照翻译网页，以及 YouTube、Netflix、X 的视频字幕。遇到生词一键保存，用闪卡复习。"
 uninstallSurveyUrl: https://tally.so/r/3E9XDL
 account:
@@ -63,7 +63,7 @@ sidePanel:
     nothingDueTitle: "今天没有要复习的卡片"
     signedOut:
       title: "登录后查看复习"
-      description: "保存的词和复习记录都在你的陪读蛙账号里。登录后，这里会显示今天要复习多少张卡片。"
+      description: "保存的词和复习记录都在你的Read Yuri账号里。登录后，这里会显示今天要复习多少张卡片。"
       logIn: "登录"
     noNotebase:
       title: "还没有要复习的卡片"
@@ -157,7 +157,7 @@ sidePanel:
       readingWebPage: "正在读一个网页"
       allowSite: "允许访问 $1"
       siteAllowed: "已允许。再问一次就能读这个网页。"
-      allowSiteInBrowser: "要让 Read Frog 读取 $1，请在浏览器的扩展设置里允许它访问这个网站，然后再问一次。"
+      allowSiteInBrowser: "要让 Read Yuri 读取 $1，请在浏览器的扩展设置里允许它访问这个网站，然后再问一次。"
       searchedWeb: "上网搜索了"
       searchingWeb: "正在上网搜索"
       searchedWebFor: "上网搜索了“$1”"
@@ -243,7 +243,7 @@ sidePanel:
       tooLong: "这段对话对模型来说太长了，请开始新对话。"
       cutOff: "模型的回答还没写完就被截断了。请重试，或者一次少要求一些。"
       tooManySteps: "这次回答用的步骤太多，已停下。请重试让它接着做，或者一次少要求一些。"
-      disconnected: "与陪读蛙的连接断开了，请重试。"
+      disconnected: "与Read Yuri的连接断开了，请重试。"
       imagesDropped: "模型没有收到图片。可以去掉图片重试，或换一个能看图的模型。"
   tooNarrow:
     title: "侧边栏太窄了"
@@ -285,7 +285,7 @@ popup:
     unavailable: 暂不可用
     openUsagePage: 打开用量页
   blog:
-    notification: 陪读蛙更新动态
+    notification: Read Yuri更新动态
   aiSmartContext: AI 智能上下文
   aiSmartContextDescription: 结合网页上下文提升翻译效果。需要使用 LLM 提供商。
   aiSmartContextNotice:
@@ -303,7 +303,7 @@ popup:
     thisSite: "这个网站"
   storeReview:
     title: 用得还顺手吗？
-    description: 去商店留个评价，能帮更多人发现陪读蛙。
+    description: 去商店留个评价，能帮更多人发现Read Yuri。
     action: 去评价
     dismiss: 关闭
   more:
@@ -366,23 +366,23 @@ options:
     product: 产品
   fileTranslation:
     title: "文件翻译"
-    pageDescription: "在陪读蛙网站上翻译和阅读 PDF 与 EPUB 电子书。"
+    pageDescription: "在Read Yuri网站上翻译和阅读 PDF 与 EPUB 电子书。"
     settings: "设置"
   pdf:
     title: "PDF"
     description: "整份翻译，公式、表格和图片留在原位，左右对照阅读。也能打开电脑上的 PDF，选中文字就翻译。"
-    demoImageAlt: "陪读蛙网站上左右对照的 PDF 原文和译文，选中的词打开了词典"
+    demoImageAlt: "Read Yuri网站上左右对照的 PDF 原文和译文，选中的词打开了词典"
     translate:
       title: "翻译 PDF"
     read:
       title: "阅读 PDF"
       viewerButton:
         title: "在浏览器自带的 PDF 阅读器里显示「翻译｜阅读」按钮"
-        description: "扩展无法在浏览器自带的 PDF 阅读器里工作。点「翻译」会把同一份 PDF 交给陪读蛙 PDF 翻译，点「阅读」会在陪读蛙 PDF 阅读器里打开它。"
+        description: "扩展无法在浏览器自带的 PDF 阅读器里工作。点「翻译」会把同一份 PDF 交给Read Yuri PDF 翻译，点「阅读」会在Read Yuri PDF 阅读器里打开它。"
   ebooks:
     title: "电子书"
     description: "读 EPUB 电子书，每段下面都有译文。读到哪里会自动保存。"
-    demoImageAlt: "一本电子书在 Read Frog 阅读器里打开，每段下面都有译文"
+    demoImageAlt: "一本电子书在 Read Yuri 阅读器里打开，每段下面都有译文"
     library:
       progress: "已读 $1%"
       continue: "继续阅读"
@@ -394,8 +394,8 @@ options:
       description: "阅读器里的段落翻译和划词翻译，用的是和网页相同的设置。"
   notebase:
     title: "笔记库"
-    pageDescription: "读的时候存下的生词和讲解都在笔记库里。陪读蛙会把它们做成卡片，按遗忘规律安排复习。"
-    demoImageAlt: "陪读蛙网站上的笔记库，存着从文章里保存的生词，旁边是其中一个词的复习卡片"
+    pageDescription: "读的时候存下的生词和讲解都在笔记库里。Read Yuri会把它们做成卡片，按遗忘规律安排复习。"
+    demoImageAlt: "Read Yuri网站上的笔记库，存着从文章里保存的生词，旁边是其中一个词的复习卡片"
     yours:
       title: "你的笔记库"
     review:
@@ -418,15 +418,15 @@ options:
         description: "连接 ChatGPT、Claude 后，发一篇文章给它，让它把难词存进来。"
   mcp:
     title: "连接 AI 助手"
-    pageDescription: "让 ChatGPT、Claude 等 AI 助手读写你的陪读蛙笔记库：存生词、出题、安排复习。这项功能叫 MCP，所有方案都能用。"
-    demoImageAlt: "AI 助手把一篇文章里的难词存进陪读蛙笔记库"
+    pageDescription: "让 ChatGPT、Claude 等 AI 助手读写你的Read Yuri笔记库：存生词、出题、安排复习。这项功能叫 MCP，所有方案都能用。"
+    demoImageAlt: "AI 助手把一篇文章里的难词存进Read Yuri笔记库"
     connect:
       title: "连接"
       chatgpt:
-        description: "陪读蛙已上架 ChatGPT 应用目录。添加后按提示登录陪读蛙账号。"
+        description: "Read Yuri已上架 ChatGPT 应用目录。添加后按提示登录Read Yuri账号。"
         action: "在 ChatGPT 中连接"
       claude:
-        description: "陪读蛙已上架 Claude 连接器目录。添加后按提示登录陪读蛙账号。"
+        description: "Read Yuri已上架 Claude 连接器目录。添加后按提示登录Read Yuri账号。"
         action: "在 Claude 中连接"
       other:
         title: "其他客户端"
@@ -435,7 +435,7 @@ options:
         guide: "连接教程"
     prompts:
       title: "试试这样问"
-      saveWords: "把这篇文章里的难词存进陪读蛙"
+      saveWords: "把这篇文章里的难词存进Read Yuri"
       quiz: "用我这周存的单词出 5 道选择题考我"
       dueToday: "今天有多少要复习的？大概要花多久？"
       needs: "需要授权：$1"
@@ -454,12 +454,12 @@ options:
     translationHub: 翻译中心
   helpAndCommunity:
     title: 帮助与社区
-    pageDescription: 了解怎么使用陪读蛙、向团队寻求帮助，或者加入社区和其他用户交流。
+    pageDescription: 了解怎么使用Read Yuri、向团队寻求帮助，或者加入社区和其他用户交流。
     help:
       title: 帮助
     tutorial:
       title: 使用教程
-      description: 阅读文档，了解怎么使用陪读蛙
+      description: 阅读文档，了解怎么使用Read Yuri
     email:
       title: 邮件联系
       description: 通过 support@readfrog.app 直接联系团队
@@ -515,8 +515,8 @@ options:
       loadError: 无法加载已登录的浏览器。
   apiProviders:
     title: API 提供商
-    pageDescription: 使用 Read Frog 内置模型或接入第三方 AI 服务，并为每项功能指定使用哪一个。
-    description: 使用 Read Frog 内置模型，或添加第三方提供商。已预置 20 多个常见提供商，也可以添加兼容 Chat Completions 的自定义 API 和 Open Responses 自定义 API。
+    pageDescription: 使用 Read Yuri 内置模型或接入第三方 AI 服务，并为每项功能指定使用哪一个。
+    description: 使用 Read Yuri 内置模型，或添加第三方提供商。已预置 20 多个常见提供商，也可以添加兼容 Chat Completions 的自定义 API 和 Open Responses 自定义 API。
     configTitle: 提供商配置
     addProvider: 添加提供商
     builtInProvider: 内置模型
@@ -644,8 +644,8 @@ options:
         customChatComplete: 自定义 Chat Complete
         customResponses: 自定义 Responses
       attribution:
-        builtInAi: 由 Read Frog 托管的标准模型，登录后即可免费使用，消耗每周额度。
-        builtInAiAdvance: 由 Read Frog 托管的高级模型，Ultra 会员专属。
+        builtInAi: 由 Read Yuri 托管的标准模型，登录后即可免费使用，消耗每周额度。
+        builtInAiAdvance: 由 Read Yuri 托管的高级模型，Ultra 会员专属。
       description:
         openai: OpenAI 官方 API，提供 GPT 系列模型
         azure: 通过 Azure 部署使用 OpenAI 模型
@@ -733,12 +733,12 @@ options:
     unsupported: 无法匹配这个地址。不支持端口，也不支持 http 和 https 以外的协议。
   preference:
     title: 偏好设置
-    pageDescription: 设置陪读蛙的外观与生效范围，以及配置的同步与备份方式。
+    pageDescription: 设置Read Yuri的外观与生效范围，以及配置的同步与备份方式。
     appearanceAndLanguage:
       title: 外观与语言
       theme:
         title: 主题
-        description: 为陪读蛙选择主题。
+        description: 为Read Yuri选择主题。
         system: 跟随系统
         light: 浅色
         dark: 深色
@@ -750,7 +750,7 @@ options:
       title: 翻译语言
       sourceCode:
         title: 源语言
-        description: 网页原文的语言。选择“自动检测”则由陪读蛙从页面本身判断。
+        description: 网页原文的语言。选择“自动检测”则由Read Yuri从页面本身判断。
         auto: 自动检测
       targetCode:
         title: 目标语言
@@ -860,7 +860,7 @@ options:
           accountChangedRetry: 对话框打开期间登录的 Google 账号发生了变化，未上传任何内容，请重新同步。
           busy: 另一个标签页正在同步你的术语库。
           malformed: 云端的术语库文件无法读取，本次未做任何改动。
-          versionTooNew: 那个术语库文件由更新版本的 Read Frog 写入，请先升级扩展。
+          versionTooNew: 那个术语库文件由更新版本的 Read Yuri 写入，请先升级扩展。
           duplicateFiles: 你的云端存在多个术语库文件，本次未做任何改动，请先删掉多余的那个。
           capExceeded: "合并后会超出术语库上限 $1 条，本次未做任何改动。"
           failed: 术语库同步失败
@@ -873,9 +873,67 @@ options:
             moreConflicts: "另有 $1 处差异未列出，均按合并结果处理。"
             confirm: 同步
             cancel: 取消
+      webdav:
+        title: WebDAV 同步
+        description: 将扩展配置（含模型 API Key）与术语库同步到你的 WebDAV 服务器；WebDAV 凭据仅保存在本机，不会上传。
+        configure: 配置
+        sync: 立即同步
+        syncing: 同步中...
+        syncError: WebDAV 同步失败，请重试
+        busy: 另一项 WebDAV 同步正在进行中。
+        endpointChangedError: 对话框打开期间 WebDAV 服务器或路径已变更，未上传任何内容，请重新同步。
+        autoSyncBadge: 自动同步
+        pendingConflictHint: 后台自动同步检测到冲突或待确认项，请点击“立即同步”手动处理。
+        dialog:
+          title: WebDAV 配置
+          description: 填写你的 WebDAV 服务器地址和账号凭据；凭据仅保存在本机。
+          url: 服务器地址
+          username: 用户名
+          password: 密码
+          showPassword: 显示密码
+          hidePassword: 隐藏密码
+          remotePath: 远端目录
+          allowInsecureHttp: 允许不安全的 HTTP 连接
+          allowInsecureHttpDescription: 警告：WebDAV 凭据及配置中的 API Key 将明文传输，仅建议在可信局域网开启。
+          autoSync: 定时自动同步
+          autoSyncDescription: 在后台按间隔自动同步；如遇冲突将暂不覆盖并提醒手动处理。
+          autoSyncInterval: 同步间隔
+          intervalMinutes: "每 $1 分钟"
+          intervalHours: "每 $1 小时"
+          testConnection: 测试连接
+          testing: 测试中...
+          testSuccess: WebDAV 连接测试成功
+          testFailed: WebDAV 连接测试失败
+          clear: 清除配置
+          clearSuccess: 已清除 WebDAV 配置
+          clearError: 清除 WebDAV 配置失败
+          cancel: 取消
+          save: 保存
+          saveSuccess: WebDAV 配置已保存
+          saveError: 保存 WebDAV 配置失败
+        errors:
+          invalidUrl: 请输入有效的 HTTPS WebDAV 地址和远端路径。
+          insecureHttp: 默认要求使用 HTTPS。仅在可信局域网时开启“允许不安全的 HTTP 连接”。
+          urlCredentialsForbidden: 服务器地址不能包含内嵌账号密码、查询参数或锚点。
+          invalidUsername: 用户名不能包含冒号（:）。
+          invalidRemotePath: 远端目录路径不能包含 “..”。
+          authFailed: 认证失败，请检查用户名和密码（如坚果云需使用应用密码）。
+          forbidden: 服务器拒绝访问，请检查目录权限。
+          notFound: 服务器上未找到对应的 WebDAV 路径或文件。
+          preconditionFailed: 同步过程中远端文件发生了变化，请重新同步。
+          weakValidator: 该 WebDAV 服务器未提供强 ETag 校验，后台自动同步已跳过覆盖，请手动同步。
+          malformedConfig: 远端 WebDAV 配置文件格式损坏或无效。
+          staleConflict: 冲突对话框打开期间本地或远端配置已变化，请重新同步。
+          timeout: WebDAV 请求超时，请检查服务器与网络连接。
+          payloadTooLarge: 远端 WebDAV 文件超过允许的大小上限。
+          redirectBlocked: 已拦截来自 WebDAV 服务器的不安全重定向。
+          unsupportedDav: 服务器未返回有效的 WebDAV 响应，请检查接口地址。
+          glossaryMalformed: 远端的术语库文件无法读取，本次未做任何改动。
+          network: 无法连接到 WebDAV 服务器，请检查地址和网络。
+          serverError: WebDAV 服务器返回错误，请稍后重试。
       manualSyncPage:
         title: "手动同步"
-        description: "通过 Google Drive 或配置文件，在你需要的时候同步配置和术语库"
+        description: "通过 Google Drive、WebDAV 或配置文件，在你需要的时候同步配置和术语库"
       manualSync:
         title: "文件配置同步"
         description: "把配置导出成文件，或从文件导入，术语库也一并带走"
@@ -890,7 +948,7 @@ options:
         glossaryUndone: 术语库已恢复到导入前的样子
         glossaryUndoUnavailable: 该撤销已失效 — 之后术语库已发生变化。
         glossaryMalformed: 那个文件里的术语库无法读取，本次未做任何改动。
-        glossaryVersionTooNew: 那个文件里的术语库由更新版本的 Read Frog 写入，请先升级扩展。
+        glossaryVersionTooNew: 那个文件里的术语库由更新版本的 Read Yuri 写入，请先升级扩展。
         glossaryCapExceeded: "那个文件的术语库数据比上限 $2 条多出 $1 条，本次未做任何改动。"
         exportOptions:
           title: 选择导出选项
@@ -1556,8 +1614,8 @@ options:
         title: 使用体验
         analytics:
           title: 帮助改进用户体验
-          tooltip: 开启后，Read Frog 会发送匿名的产品使用信号，用于发现 bug、验证功能是否稳定、优化性能与交互细节，并帮助我们决定接下来优先投入的方向。
-          description: 通过帮助我们定位 bug、优化界面布局等改善 Read Frog
+          tooltip: 开启后，Read Yuri 会发送匿名的产品使用信号，用于发现 bug、验证功能是否稳定、优化性能与交互细节，并帮助我们决定接下来优先投入的方向。
+          description: 通过帮助我们定位 bug、优化界面布局等改善 Read Yuri
     glossary:
       title: 术语库
       pageDescription: 给你在意的词固定一个译法，并选择每份术语库在哪些网站生效。
@@ -1644,7 +1702,7 @@ options:
       importModeMerge: 追加到列表
       importModeReplace: 替换列表
       importEmpty: 该文件中没有找到术语。
-      importMissingHeader: 该文件不是 Read Frog 的术语库导出文件。它需要这些列：
+      importMissingHeader: 该文件不是 Read Yuri 的术语库导出文件。它需要这些列：
       importOverflow: "本次导入会超出上限 $1 条术语，未做任何更改。"
       importSuccess: "已导入 $1 条新术语，更新 $2 条。"
       importSkipped: "已跳过 $1 行无效数据和 $2 条重复项。"
@@ -1682,7 +1740,7 @@ options:
       loadError: 没能读取你的阅读水平，请稍后再试
   contextMenu:
     title: 右键菜单
-    pageDescription: 控制浏览器右键菜单里的 Read Frog 选项。
+    pageDescription: 控制浏览器右键菜单里的 Read Yuri 选项。
     demoImageAlt: 右键菜单演示
   translation:
     title: "网页"
@@ -1759,7 +1817,7 @@ options:
       description: 自定义不同类型的 Prompt，可以在翻译时自行调整 Prompt 类型。Prompt 表示以用户身份发送给 LLM 的文本。
       managePrompts: 管理 Prompt
       communityPrompts: 获取或分享社区 Prompt
-      communityPromptsUrl: https://github.com/mengxi-ream/read-frog/discussions/820
+      communityPromptsUrl: https://github.com/mengxi-ream/read-yuri/discussions/820
       variableReference: 变量详解
       variableReferenceUrl: https://readfrog.app/zh/docs/page-translation/prompts/variables
       addPrompt: 添加 Prompt
@@ -1902,7 +1960,7 @@ options:
       title: "工具权限"
       description: "AI 用每个工具前要不要先问你。会修改或删除笔记的工具默认每次都问。"
       loading: "正在列出工具…"
-      unreachable: "暂时连不上陪读蛙，笔记库工具没有列出来。"
+      unreachable: "暂时连不上Read Yuri，笔记库工具没有列出来。"
       signedOut: "登录后，这里也能设置笔记库工具。"
       defaultIs: "默认：$1"
       permission:
@@ -1924,13 +1982,13 @@ options:
       stopPreview: 停止试听 $1
       previewFailed: 无法播放 $1，请重试
       readFrog:
-        title: 使用 Read Frog 语音
-        description: 开启后使用 Read Frog 的语音服务朗读，关闭后使用 Microsoft Edge 的语音服务。
+        title: 使用 Read Yuri 语音
+        description: 开启后使用 Read Yuri 的语音服务朗读，关闭后使用 Microsoft Edge 的语音服务。
       language:
         title: 语言语音
-        description: 先选择一种语言，再挑选朗读它时使用的语音。重置会换回陪读蛙为该语言选定的语音。
+        description: 先选择一种语言，再挑选朗读它时使用的语音。重置会换回Read Yuri为该语言选定的语音。
         reset: 重置
-        previewSample: 来自 Read Frog 的问候！这是我朗读时的声音。
+        previewSample: 来自 Read Yuri 的问候！这是我朗读时的声音。
       fallback:
         title: 兜底语音
         description: 你还没有单独指定语音的语言，都用这个语音朗读。
@@ -2086,7 +2144,7 @@ options:
       title: "提示"
       siteIntros:
         title: "在网站上介绍功能"
-        description: "在 ChatGPT、Claude 和论文、电子书、词典网站上，用一张卡片介绍陪读蛙在那里能做什么。每周最多一张。"
+        description: "在 ChatGPT、Claude 和论文、电子书、词典网站上，用一张卡片介绍Read Yuri在那里能做什么。每周最多一张。"
     features:
       title: "功能"
       customActions:
@@ -2106,7 +2164,7 @@ options:
         description: "在任意输入框中快速连按 3 次空格键（或按你设置的快捷键），即可翻译你输入的内容"
       floatingButton:
         title: "悬浮按钮"
-        description: "在网页上显示悬浮按钮，快速访问陪读蛙功能"
+        description: "在网页上显示悬浮按钮，快速访问Read Yuri功能"
       selectionToolbar:
         title: "选择工具栏"
         description: "在网页上选择文本时显示工具栏，快速翻译、朗读和使用 AI 指令"
@@ -2124,7 +2182,7 @@ options:
           description: "在工具栏中显示朗读按钮，用于朗读选中的文本"
       contextMenu:
         title: "右键菜单"
-        description: "浏览器右键菜单里的陪读蛙选项"
+        description: "浏览器右键菜单里的Read Yuri选项"
       translationHub:
         title: "翻译中心"
         description: "一次性调用多个翻译模型翻译文本"
@@ -2136,7 +2194,7 @@ options:
         description: "让你在意的词按你定的译法翻译"
       fileTranslation:
         title: "文件翻译"
-        description: "在陪读蛙网站上翻译 PDF、阅读电子书"
+        description: "在Read Yuri网站上翻译 PDF、阅读电子书"
       sidePanel:
         title: "侧边栏"
         description: "在网页旁边的侧边栏里对话和翻译"
@@ -2164,7 +2222,7 @@ options:
       later: "以后再说"
       go: "去送朋友"
     album:
-      title: "陪读蛙集邮册"
+      title: "Read Yuri集邮册"
       count: "$1 枚"
       stampValue: "1 个月"
       slot:
@@ -2187,7 +2245,7 @@ options:
       copied: "已复制"
     how:
       title: "朋友怎么领"
-      step1: "打开你发的链接，登录陪读蛙"
+      step1: "打开你发的链接，登录Read Yuri"
       step2: "绑一张卡，开始一个月免费 Pro 试用"
       step3: "到期前取消不扣钱，到期付款则赠送你 1000 万 token 额度"
       eligibility: "只限没订阅过 Pro 或 Ultra 的账号"
@@ -2200,7 +2258,7 @@ options:
   rateUs:
     title: 好评支持
   configMigration:
-    versionTooNew: 导入的配置版本较新，请升级 Read Frog 到最新版本
+    versionTooNew: 导入的配置版本较新，请升级 Read Yuri 到最新版本
     validationError: 配置验证失败
 side:
   sourceLang: 来源语言
@@ -2249,8 +2307,8 @@ pageDiagnosis:
   framesNotIncluded: "嵌入框架（iframe）里的文字不在此统计范围内。"
   hint: "点击原因，在页面上框出对应段落。"
   close: "关闭"
-  unavailable: "陪读蛙无法在此页面运行"
-  refreshNeeded: "刷新此页面后，陪读蛙就能在这里运行"
+  unavailable: "Read Yuri无法在此页面运行"
+  refreshNeeded: "刷新此页面后，Read Yuri就能在这里运行"
   refresh: "刷新"
   reasons:
     noProse: "没有可翻译的文字"
@@ -2275,8 +2333,8 @@ annotation:
   failed: "获取释义失败"
   remove: "移除标注"
   askChat: "在对话中提问"
-  chatWaiting: "打开陪读蛙侧边栏，就能在对话中聊你标注的词。"
-  chatWaitingShortcut: "打开陪读蛙侧边栏或按 $1，就能在对话中聊你标注的词。"
+  chatWaiting: "打开Read Yuri侧边栏，就能在对话中聊你标注的词。"
+  chatWaitingShortcut: "打开Read Yuri侧边栏或按 $1，就能在对话中聊你标注的词。"
   chatFailed: "没能打开对话，请重试。"
 speak:
   readAloudIn: 朗读语言
@@ -2290,9 +2348,9 @@ speak:
   failedToGenerateSpeech: 语音生成失败
   failedToPlaySound: 无法播放声音
   playbackBlocked: Safari 只在点击页面后的片刻内允许播放声音，请再试一次。
-  useReadFrogVoice: 改用 Read Frog 语音
-  readFrogVoiceDailyLimit: Read Frog 语音今天的朗读次数已用完。请稍后再试，或在「文本转语音」设置里关闭它。
-  readFrogVoiceUnavailable: Read Frog 语音暂时不可用。请重试，或在「文本转语音」设置里关闭它。
+  useReadFrogVoice: 改用 Read Yuri 语音
+  readFrogVoiceDailyLimit: Read Yuri 语音今天的朗读次数已用完。请稍后再试，或在「文本转语音」设置里关闭它。
+  readFrogVoiceUnavailable: Read Yuri 语音暂时不可用。请重试，或在「文本转语音」设置里关闭它。
   noTextSelected: 未选择文本
   openaiNotConfigured: OpenAI 提供商未配置或未启用
   openaiApiKeyNotConfigured: OpenAI API Key 未配置
@@ -2303,7 +2361,7 @@ pdfViewerButton:
   hide: "在此页隐藏"
   openReader: "打开 PDF 阅读器"
   openTranslation: "打开 PDF 翻译"
-  readerHint: "在陪读蛙 PDF 阅读器里，选中文字就能翻译、查词典、做长难句分析、朗读。"
+  readerHint: "在Read Yuri PDF 阅读器里，选中文字就能翻译、查词典、做长难句分析、朗读。"
   translateHint: "整份翻译，公式、表格和图片留在原位，和原文左右对照。"
   failed: "无法在这里读取这个 PDF。请先下载，再到 PDF 阅读器里打开。"
   tooLarge: "这个 PDF 超过 100 MB。请先下载，再到 PDF 阅读器里打开。"
@@ -2314,11 +2372,11 @@ siteIntro:
   neverShow: "不再提示"
   mcpChatgpt:
     title: "让 ChatGPT 帮你管生词本"
-    description: "连接陪读蛙后，ChatGPT 能读写你的笔记库：整理生词、出题、做成闪卡。"
+    description: "连接Read Yuri后，ChatGPT 能读写你的笔记库：整理生词、出题、做成闪卡。"
     action: "在 ChatGPT 中连接"
   mcpClaude:
     title: "让 Claude 帮你管生词本"
-    description: "连接陪读蛙后，Claude 能读写你的笔记库：整理生词、出题、做成闪卡。"
+    description: "连接Read Yuri后，Claude 能读写你的笔记库：整理生词、出题、做成闪卡。"
     action: "在 Claude 中连接"
   paper:
     title: "论文 PDF，可以整份翻译"
@@ -2326,7 +2384,7 @@ siteIntro:
     action: "翻译 PDF"
   ebook:
     title: "下载的电子书，可以双语读"
-    description: "在陪读蛙阅读器里打开 EPUB，逐段对照翻译，选中就能查词。"
+    description: "在Read Yuri阅读器里打开 EPUB，逐段对照翻译，选中就能查词。"
     action: "打开 EPUB 阅读器"
   dictionary:
     title: "查过的词，连同原句存下来"
@@ -2372,8 +2430,8 @@ action:
   saveToNotebaseMissingNotebaseDescription: 旧笔记库不存在或当前账号无法打开。可以创建新的笔记库并保存当前结果，或去 Custom AI Actions 连接已有笔记库。
   saveToNotebaseAccountUnavailableDescription: 当前登录账号和下方已连接账号不同。选择创建并保存会替换之前的连接配置和字段映射；也可以去 Custom AI Actions 连接已有笔记库。
   saveToNotebasePendingLogin: 登录后继续保存
-  saveToNotebasePendingLoginDescription: 登录完成后，Read Frog 会自动创建笔记库并保存当前结果。
-  saveToNotebasePendingConnectedLoginDescription: 登录完成后，Read Frog 会优先保存到已连接的笔记库；如果当前账号无法使用它，会创建新的笔记库并保存当前结果。
+  saveToNotebasePendingLoginDescription: 登录完成后，Read Yuri 会自动创建笔记库并保存当前结果。
+  saveToNotebasePendingConnectedLoginDescription: 登录完成后，Read Yuri 会优先保存到已连接的笔记库；如果当前账号无法使用它，会创建新的笔记库并保存当前结果。
   upgrade: 升级
   updatePayment: 更新支付方式
   buyAiCreditPack: "加购 AI 额度包"
@@ -2397,8 +2455,8 @@ action:
   followUpPlaceholder: 继续追问
   followUpSend: 在对话中提问
   followUpBack: 返回
-  followUpWaiting: 已发送到对话。打开陪读蛙侧边栏即可查看回答。
-  followUpWaitingShortcut: "已发送到对话。打开陪读蛙侧边栏或按 $1 即可查看回答。"
+  followUpWaiting: 已发送到对话。打开Read Yuri侧边栏即可查看回答。
+  followUpWaitingShortcut: "已发送到对话。打开Read Yuri侧边栏或按 $1 即可查看回答。"
   followUpFailed: 问题没能发送到对话，请重试。
 noteEdit:
   edit: 保存前编辑
@@ -2482,7 +2540,7 @@ subtitles:
     downloadTranslatedComplete: 翻译字幕已下载
     downloadSource: 下载原字幕
   state:
-    loading: Read Frog 字幕加载中
+    loading: Read Yuri 字幕加载中
     translating: 翻译中…
     error: 发生错误
   errors:
@@ -2627,8 +2685,8 @@ difficultWords:
   scanTooltip: 持续标出你可能不认识的词
   clearTooltip: 清除标记并停止扫描
   translationOnlyUnavailable: 「仅显示翻译」模式下页面上没有原文，无法扫描难词
-  unavailableHere: 陪读蛙在这个页面上没有启用
-  unavailableHereHint: 如果这个页面是在安装或更新陪读蛙之前打开的，请刷新后再试。
+  unavailableHere: Read Yuri在这个页面上没有启用
+  unavailableHereHint: 如果这个页面是在安装或更新Read Yuri之前打开的，请刷新后再试。
   known: 认识
   knownDescription: 标为认识：这页和其他页都不再标出这个词
   markKnown: 认识这个词
@@ -2675,11 +2733,11 @@ connectedApps:
     goConnect: "去连接"
     goEnable: "去打开"
     changeDefault: "更改默认去处"
-  maimemoNotepadBrief: "陪读蛙存的单词"
+  maimemoNotepadBrief: "Read Yuri存的单词"
   maimemoNotepadCreated: "已在墨墨里新建云词本「$1」"
   maimemoNotepadLimit: "墨墨里的云词本数量到上限了，新建不了。选一本已有的云词本。"
   anki:
-    modelName: "陪读蛙·$1"
+    modelName: "Read Yuri·$1"
     originField: "来源"
   toast:
     notSaved: "没存进去。"
@@ -2705,7 +2763,7 @@ connectedApps:
       notConnected: "还没连接 Anki"
       notConnectedDescription: "没存进去。先在设置里连接 Anki。"
       badKeyDescription: "没存进去。AnkiConnect 的 API key 不对。"
-      permissionDeniedDescription: "没存进去。Anki 没让陪读蛙连接。"
+      permissionDeniedDescription: "没存进去。Anki 没让Read Yuri连接。"
       addonOutdatedDescription: "没存进去。AnkiConnect 版本太旧，更新后再试。"
       modelMissingDescription: "没存进去。Anki 里找不到笔记模板「$1」。"
       modelFieldMissingDescription: "没存进去。笔记模板「$1」里没有字段「$2」。"
@@ -2723,7 +2781,7 @@ connectedApps:
       notConnected: "墨墨背单词未连接"
       notConnectedDescription: "没存进去。去设置里重新连接墨墨背单词。"
       rejected: "墨墨背单词存不了这个词"
-      forbidden: "墨墨背单词拒绝了 Read Frog 的请求"
+      forbidden: "墨墨背单词拒绝了 Read Yuri 的请求"
       emptyFieldDescription: "「$1」是空的。"
       rejectedMessage: "没存进去。墨墨的原话：$1"
       unknownWord: "墨墨词库里没有 $1"
@@ -2753,7 +2811,7 @@ connectedApps:
       stepOpen: "打开电脑上的 Anki"
       stepInstall: "工具 → 插件 → 获取插件，填代码 $1，装 AnkiConnect"
       stepRestart: "重启 Anki，让它开着"
-      permissionDenied: "Anki 没让陪读蛙连接。在 AnkiConnect 的设置里允许后再试。"
+      permissionDenied: "Anki 没让Read Yuri连接。在 AnkiConnect 的设置里允许后再试。"
       outdated: "AnkiConnect 版本太旧：在 Anki 的「工具 → 插件」里检查更新后再试"
       refused: "AnkiConnect 回答：$1。更新 AnkiConnect 后再试"
       badKey: "AnkiConnect 要求填 API key"
@@ -2780,9 +2838,9 @@ connectedApps:
       skipUndecidedOne: "不存这个字段"
       skipUndecidedMany: "这些都不存"
     maimemo:
-      connectHelp: "在新标签页打开墨墨的授权页：同意后回到这里就好。连接跟着你的陪读蛙账号，登录了这个账号的浏览器都能用。"
-      needsAccount: "连接墨墨背单词要先登录陪读蛙。点「连接」，会先让你登录。"
-      disconnectEverywhere: "陪读蛙在墨墨的授权会撤回，登录了这个账号的浏览器都会断开。"
+      connectHelp: "在新标签页打开墨墨的授权页：同意后回到这里就好。连接跟着你的Read Yuri账号，登录了这个账号的浏览器都能用。"
+      needsAccount: "连接墨墨背单词要先登录Read Yuri。点「连接」，会先让你登录。"
+      disconnectEverywhere: "Read Yuri在墨墨的授权会撤回，登录了这个账号的浏览器都会断开。"
       disconnectFailed: "没能断开墨墨背单词，稍后再试。"
       actionsTitle: "哪些指令可以存到墨墨背单词"
       actionsHint: "墨墨只收单词本身，其他字段不会存。"
@@ -2809,7 +2867,7 @@ connectedApps:
       createNoteType: "新建「$1」"
       offline: "连不上 Anki：打开 Anki 后才能选别的牌组和笔记模板。"
       fieldsHint: "每个字段单独一栏：卡片正面显示第一个字段，背面显示其余字段。换成自己已有的笔记模板时，这里变成逐个字段的对应。"
-      undecidedHint: "这些字段还没对应到 Anki。陪读蛙不会改 Anki 里的笔记模板：改字段会让 Anki 下次同步时整库上传。"
+      undecidedHint: "这些字段还没对应到 Anki。Read Yuri不会改 Anki 里的笔记模板：改字段会让 Anki 下次同步时整库上传。"
       mappingAction: "指令字段"
       mappingAnki: "存到 Anki 的"
       skip: "不存"

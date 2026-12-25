@@ -80,11 +80,11 @@ describe("configSchema on a config from before Built-in AI models", () => {
 
   it("keeps a provider id nothing knows, which the feature asks to choose again when it runs", () => {
     const config = fixture("complex-config-from-v020")
-    config.pageTranslation.providerId = "read-frog-pro-ai"
+    config.pageTranslation.providerId = "read-yuri-pro-ai"
 
     const parsed = configSchema.safeParse(config)
 
     expect(parsed.error).toBeUndefined()
-    expect(parsed.data?.pageTranslation.providerId).toBe("read-frog-pro-ai")
+    expect(parsed.data?.pageTranslation.providerId).toBe("read-yuri-pro-ai")
   })
 })

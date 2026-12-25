@@ -80,7 +80,11 @@ export function useGlossarySync() {
             // import, most likely, while this toast was still on screen. Said
             // out loud, because a button that does nothing at all reads as a
             // bug rather than as a refusal.
-            const restored = await restoreUndoSnapshot({ source: "sync", clearBase: true })
+            const restored = await restoreUndoSnapshot({
+              source: "sync",
+              clearBase: true,
+              undoId: result.undoId,
+            })
             if (!restored) {
               toastManager.add({ type: "error", title: t("undoUnavailable") })
               return

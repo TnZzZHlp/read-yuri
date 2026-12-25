@@ -8,8 +8,8 @@ import {
 } from "./filter"
 import { deepQueryAllSelector } from "./find"
 
-const TEXT_BOX_ATTRIBUTE = "data-read-frog-latexml-text-box"
-const ORIGINAL_ATTRIBUTE = "data-read-frog-latexml-original"
+const TEXT_BOX_ATTRIBUTE = "data-read-yuri-latexml-text-box"
+const ORIGINAL_ATTRIBUTE = "data-read-yuri-latexml-original"
 
 // Nodes the reflow itself moves. The page MutationObserver would otherwise
 // treat the card as new site content and walk it as a fresh root, which makes

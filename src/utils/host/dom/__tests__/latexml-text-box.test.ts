@@ -38,7 +38,7 @@ describe("LaTeXML text box adaptation", () => {
     content.addEventListener("click", listener)
     prepareLatexmlTextBoxes(root, DEFAULT_CONFIG)
     prepareLatexmlTextBoxes(root, DEFAULT_CONFIG)
-    expect(root.querySelectorAll("[data-read-frog-latexml-text-box]")).toHaveLength(1)
+    expect(root.querySelectorAll("[data-read-yuri-latexml-text-box]")).toHaveLength(1)
     content.dispatchEvent(new MouseEvent("click"))
     expect(listener).toHaveBeenCalledOnce()
     restoreLatexmlTextBoxes()
@@ -123,7 +123,7 @@ describe("LaTeXML text box adaptation", () => {
     root.innerHTML = `<svg class="ltx_picture" width="600" height="376"><g style="--ltx-fill-color:#800000;" fill="#800000"><path d="M0 0H600V376H0Z"></path></g><g style="--ltx-fill-color:#FFF5F5;" fill="#FFF5F5"><path d="M1 1H599V375H1Z"></path></g><g><foreignObject><span class="ltx_foreignobject_container"><span class="ltx_foreignobject_content"><span class="ltx_p">A trajectory readers must be able to translate.</span></span></span></foreignObject></g></svg>`
     document.body.append(root)
     prepareLatexmlTextBoxes(root, DEFAULT_CONFIG)
-    const card = root.querySelector<HTMLElement>("[data-read-frog-latexml-text-box]")!
+    const card = root.querySelector<HTMLElement>("[data-read-yuri-latexml-text-box]")!
     expect(card.style.getPropertyValue("--ltx-bg-color")).toBe("#FFF5F5")
     expect(card.style.getPropertyValue("--ltx-border-color")).toBe("#800000")
   })
@@ -131,7 +131,7 @@ describe("LaTeXML text box adaptation", () => {
   it("leaves theming to the page stylesheet instead of freezing colors", () => {
     const root = fixture()
     prepareLatexmlTextBoxes(root, DEFAULT_CONFIG)
-    const card = root.querySelector<HTMLElement>("[data-read-frog-latexml-text-box]")!
+    const card = root.querySelector<HTMLElement>("[data-read-yuri-latexml-text-box]")!
     expect(card.style.getPropertyValue("--ltx-bg-color")).toBe("#f3f8fa")
     expect(card.style.getPropertyValue("--ltx-border-color")).toBe("")
     expect(card.getAttribute("style")).not.toMatch(/rgb\(/)

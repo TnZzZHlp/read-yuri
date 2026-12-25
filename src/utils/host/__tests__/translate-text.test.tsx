@@ -21,7 +21,6 @@ import {
   endPageTranslationSession,
 } from "@/utils/host/translate/translation-session"
 import { getTranslatePrompt } from "@/utils/prompts/translate"
-import { HostedAiProviderUnavailableError } from "@/utils/providers/provider-ref"
 import { isTranslationCancelledError } from "@/utils/request/cancellation"
 
 // Mock dependencies
@@ -584,7 +583,7 @@ describe("translate-text", () => {
       )
     })
 
-    it("degrades to no summary when the optional summary hits a hosted denial", async () => {
+    it("degrades to no summary when the optional summary fails", async () => {
       mockGetConfigFromStorage.mockResolvedValue({
         ...DEFAULT_CONFIG,
         pageTranslation: {
@@ -596,23 +595,9 @@ describe("translate-text", () => {
           providerId: "openai-default",
         },
       })
-      mockGetOrGenerateWebPageSummary.mockRejectedValue(
-        new HostedAiProviderUnavailableError(
-          {
-            kind: "system",
-            id: "read-frog-ai:gpt-6-luna",
-            name: "GPT-6 Luna",
-            model: "gpt-6-luna",
-          },
-          "Weekly credit used up",
-        ),
-      )
+      mockGetOrGenerateWebPageSummary.mockRejectedValue(new Error("Summary generation failed"))
       mockSendMessage.mockResolvedValue("translated input")
 
-      // Input translation has no page-translation session to reuse, so it always
-      // resolves a ref inside this optional step. Aborting here would kill the
-      // request before the translation — which resolves the same ref and is the
-      // thing the user actually invoked — could surface the denial itself.
       const result = await translateTextForInput("hello", "en", "zh-Hans")
 
       expect(result).toBe("translated input")

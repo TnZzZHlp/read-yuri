@@ -68,7 +68,7 @@ const SelectionPopoverRootContext = React.createContext<SelectionPopoverRootCont
 )
 const SelectionPopoverContentContext =
   React.createContext<SelectionPopoverContentContextValue | null>(null)
-const SELECTION_POPOVER_OPEN_EVENT = "read-frog:selection-popover-open"
+const SELECTION_POPOVER_OPEN_EVENT = "read-yuri:selection-popover-open"
 
 interface PinnedPlace {
   owner: string
@@ -162,7 +162,7 @@ function isEventInToast(event: Event): boolean {
 }
 
 // A toast sits outside the popover, but what it offers can belong to the
-// popover: the read-aloud toast's "Use Read Frog voice" reads the popover's
+// popover: the read-aloud toast's "Use Read Yuri voice" reads the popover's
 // text again, and the popover's speak button is what stops it. Pressing a
 // toast's button first moves focus into it, which Chrome reports as focus
 // leaving the popover before the press itself arrives. When the toast is in

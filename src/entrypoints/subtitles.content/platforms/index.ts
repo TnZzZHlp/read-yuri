@@ -1,5 +1,4 @@
 import type { SubtitlesPlatform } from "@/types/config/subtitles"
-import type { AiSubtitlesContext } from "@/utils/subtitles/ai/request-ai-subtitles"
 
 export interface ControlsConfig {
   findVideoContainer?: () => HTMLElement | null
@@ -48,7 +47,7 @@ export interface PlatformConfig {
    */
   getVideoPageUrl?: () => string | null
 
-  createAiSubtitlesContext?: () => Promise<AiSubtitlesContext | null>
+  createAiSubtitlesContext?: () => Promise<unknown>
 
   isLiveContent?: () => Promise<boolean>
 

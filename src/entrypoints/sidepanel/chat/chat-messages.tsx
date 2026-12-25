@@ -6,7 +6,6 @@ import type { ApprovalAnswer } from "./tool-approval"
 import type { ChatErrorPayload, ChatUIMessage } from "@/utils/chat/types"
 import { IconAlertCircle, IconArrowDown, IconRefresh } from "@tabler/icons-react"
 import { Fragment } from "react"
-import { BuiltInAiRequestId } from "@/components/built-in-ai-request-id"
 import { Alert, AlertDescription } from "@/components/ui/base-ui/alert"
 import { Bubble, BubbleContent } from "@/components/ui/base-ui/bubble"
 import { Button } from "@/components/ui/base-ui/button"
@@ -193,16 +192,13 @@ function TurnFailure({
   onRetryWithoutImages?: () => void
   onNewChat?: () => void
 }) {
-  const { action, builtInAiRequestId } = failure
+  const { action } = failure
   return (
     <Alert variant="destructive" className="px-3 py-2.5 has-[>svg]:gap-x-2">
       <IconAlertCircle className="size-4" />
       {/* Lines as long as they come: balanced, two lines leave half the box empty. */}
       <AlertDescription className="col-start-2 text-pretty">
         <div className="leading-normal">{failure.message}</div>
-        {builtInAiRequestId && (
-          <BuiltInAiRequestId requestId={builtInAiRequestId} className="mt-1.5" />
-        )}
         <div className="mt-2 flex flex-wrap gap-2">
           {action && (
             <Button

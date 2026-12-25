@@ -29,7 +29,7 @@ export default function SiteIntro() {
   // The side UI mounts once per page load. A single-page app's navigation keeps the site, which
   // is what the intro goes by; its page is checked as someone settles. A PDF in the browser's
   // own viewer gets no card: the PDF button (../pdf-viewer-button) sits in the card's corner
-  // and opens this PDF in Read Frog.
+  // and opens this PDF in Read Yuri.
   const [intro] = useState(() =>
     isBrowserPdfViewer() ? undefined : matchSiteIntro(window.location.hostname),
   )

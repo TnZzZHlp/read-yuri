@@ -1,20 +1,20 @@
-export const CONTENT_WRAPPER_CLASS = "read-frog-translated-content-wrapper"
-export const INLINE_CONTENT_CLASS = "read-frog-translated-inline-content"
-export const BLOCK_CONTENT_CLASS = "read-frog-translated-block-content"
-export const FLOAT_WRAP_ATTRIBUTE = "data-read-frog-float-wrap"
+export const CONTENT_WRAPPER_CLASS = "read-yuri-translated-content-wrapper"
+export const INLINE_CONTENT_CLASS = "read-yuri-translated-inline-content"
+export const BLOCK_CONTENT_CLASS = "read-yuri-translated-block-content"
+export const FLOAT_WRAP_ATTRIBUTE = "data-read-yuri-float-wrap"
 
-export const WALKED_ATTRIBUTE = "data-read-frog-walked"
+export const WALKED_ATTRIBUTE = "data-read-yuri-walked"
 // paragraph means you need to trigger translation on this element (i.e. we have inline children in it)
-export const PARAGRAPH_ATTRIBUTE = "data-read-frog-paragraph"
-export const BLOCK_ATTRIBUTE = "data-read-frog-block-node"
-export const INLINE_ATTRIBUTE = "data-read-frog-inline-node"
+export const PARAGRAPH_ATTRIBUTE = "data-read-yuri-paragraph"
+export const BLOCK_ATTRIBUTE = "data-read-yuri-block-node"
+export const INLINE_ATTRIBUTE = "data-read-yuri-inline-node"
 
-export const TRANSLATION_MODE_ATTRIBUTE = "data-read-frog-translation-mode"
-export const VIRTUAL_PARAGRAPH_ATTRIBUTE = "data-read-frog-virtual-paragraph"
+export const TRANSLATION_MODE_ATTRIBUTE = "data-read-yuri-translation-mode"
+export const VIRTUAL_PARAGRAPH_ATTRIBUTE = "data-read-yuri-virtual-paragraph"
 // Marks an element whose own text nodes hold translated values (in-place swap,
 // translationOnly mode) — the queryable handle for restore, since no wrapper
 // remains in the DOM after a successful swap.
-export const TRANSLATION_ONLY_ATTRIBUTE = "data-read-frog-translation-only"
+export const TRANSLATION_ONLY_ATTRIBUTE = "data-read-yuri-translation-only"
 
 export const MARK_ATTRIBUTES = new Set([
   WALKED_ATTRIBUTE,
@@ -28,14 +28,14 @@ export const NOTRANSLATE_CLASS = "notranslate"
 // Marks a formula element cloned into a bilingual translation (an "inline
 // atom"). The preset stylesheet excludes these subtrees from its wrapper-wide
 // typography rules so the page's own math CSS keeps rendering them.
-export const INLINE_ATOM_CLASS = "read-frog-inline-atom"
+export const INLINE_ATOM_CLASS = "read-yuri-inline-atom"
 
-export const REACT_SHADOW_HOST_CLASS = "read-frog-react-shadow-host"
+export const REACT_SHADOW_HOST_CLASS = "read-yuri-react-shadow-host"
 
 // On the shadow hosts of the extension's overlay UIs: the selection toolbar
 // with its popovers, and the floating button. Hit tests return these hosts.
-export const OVERLAY_HOST_ATTRIBUTE = "data-read-frog-overlay-host"
+export const OVERLAY_HOST_ATTRIBUTE = "data-read-yuri-overlay-host"
 
-export const SPINNER_CLASS = "read-frog-spinner"
+export const SPINNER_CLASS = "read-yuri-spinner"
 
-export const TRANSLATION_ERROR_CONTAINER_CLASS = "read-frog-translation-error-container"
+export const TRANSLATION_ERROR_CONTAINER_CLASS = "read-yuri-translation-error-container"

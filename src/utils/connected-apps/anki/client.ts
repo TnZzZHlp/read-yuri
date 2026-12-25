@@ -204,7 +204,7 @@ function noteError(error: unknown, modelFields: readonly string[]): ConnectedApp
 }
 
 /**
- * Adds the notes. The deck, and the note type Read Frog makes, are made
+ * Adds the notes. The deck, and the note type Read Yuri makes, are made
  * here when Anki lacks them, so turning Anki on for an action never needs
  * Anki running. A note type that exists is never changed: one that lacks a
  * field the notes fill fails the save instead (AnkiConnect would drop that

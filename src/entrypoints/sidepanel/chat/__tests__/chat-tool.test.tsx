@@ -28,7 +28,6 @@ const mocks = vi.hoisted(() => ({
   questions: 0,
   page: null as { tabId: number; title: string; url: string } | null,
   pageState: { readable: true, selection: "", highlights: [] as PageHighlight[] },
-  session: null as { user: { id: string } } | null,
   /** Each write of Chat's settings, as the update it was given. */
   writeChat: vi.fn<(update: unknown) => Promise<void>>(async () => {}),
   saveChatImages: vi.fn<(chatId: string, images: unknown[]) => Promise<void>>(async () => {}),
@@ -97,10 +96,6 @@ vi.mock("../use-conversation", () => ({
 
 vi.mock("../use-active-page", () => ({
   usePageState: () => mocks.pageState,
-}))
-
-vi.mock("@/utils/auth/auth-client", () => ({
-  authClient: { useSession: () => ({ data: mocks.session }) },
 }))
 
 // The message box, as the one button it has at a time (send a message, or
@@ -260,7 +255,6 @@ beforeEach(() => {
   mocks.writeChat.mockClear()
   mocks.page = null
   mocks.pageState = { readable: true, selection: "", highlights: [] }
-  mocks.session = null
 })
 
 describe("what an empty conversation offers to ask", () => {
@@ -282,7 +276,6 @@ describe("what an empty conversation offers to ask", () => {
 
   it("asks about the video on a video page, and sends what is picked with the page", async () => {
     mocks.page = video
-    mocks.session = { user: { id: "u" } }
     mocks.sendTurn.mockImplementationOnce(async () => turnStream("a1", "A frog video."))
     render(<ChatTool target={target} shown />)
 
@@ -291,7 +284,6 @@ describe("what an empty conversation offers to ask", () => {
         suggestion("summarizeVideo"),
         suggestion("videoWords"),
         suggestion("quizVideo"),
-        suggestion("reviewNotes"),
       ]),
     )
 
@@ -303,7 +295,7 @@ describe("what an empty conversation offers to ask", () => {
     ])
   })
 
-  it("offers to save the words annotated on the page, and sends them with what is picked", async () => {
+  it("offers to explain the words annotated on the page, and sends them with what is picked", async () => {
     mocks.page = { tabId: 7, title: "Frog song", url: "https://example.com/frogs" }
     mocks.pageState = {
       readable: true,
@@ -313,23 +305,22 @@ describe("what an empty conversation offers to ask", () => {
         { id: "h2", text: "chorus", sentence: "A chorus fills the pond." },
       ],
     }
-    mocks.session = { user: { id: "u" } }
-    mocks.sendTurn.mockImplementationOnce(async () => turnStream("a1", "Saved."))
+    mocks.sendTurn.mockImplementationOnce(async () => turnStream("a1", "Explained."))
     render(<ChatTool target={target} shown />)
 
     await waitFor(() =>
       expect(offered()).toEqual([
-        suggestion("saveHighlightsOther"),
         suggestion("explainHighlightsOther"),
         suggestion("quizHighlightsOther"),
         suggestion("summarize"),
+        suggestion("keyWords"),
       ]),
     )
 
-    fireEvent.click(screen.getByRole("button", { name: suggestion("saveHighlightsOther") }))
+    fireEvent.click(screen.getByRole("button", { name: suggestion("explainHighlightsOther") }))
     await waitFor(() => expect(mocks.sendTurn).toHaveBeenCalled())
     expect(mocks.sendTurn.mock.calls[0]![0].messages.at(-1)!.parts).toEqual([
-      { type: "text", text: suggestion("saveHighlightsOther") },
+      { type: "text", text: suggestion("explainHighlightsOther") },
       { type: "data-page", data: { title: "Frog song", url: "https://example.com/frogs" } },
       {
         type: "data-highlights",
@@ -344,7 +335,7 @@ describe("what an empty conversation offers to ask", () => {
   })
 
   it("offers nothing about a page Chat cannot read, nor the user's notebooks signed out", async () => {
-    mocks.page = { tabId: 7, title: "Read Frog", url: "https://chromewebstore.google.com/detail/x" }
+    mocks.page = { tabId: 7, title: "Read Yuri", url: "https://chromewebstore.google.com/detail/x" }
     mocks.pageState = { readable: false, selection: "", highlights: [] }
     render(<ChatTool target={target} shown />)
 
@@ -704,7 +695,6 @@ describe("images", () => {
   it("sends a suggestion clicked twice once, with the images, while they are kept", async () => {
     mocks.snapshot = conversation()
     mocks.page = { tabId: 7, title: "Goliath frogs", url: "https://www.youtube.com/watch?v=x" }
-    mocks.session = { user: { id: "u" } }
     let kept = () => {}
     mocks.saveChatImages.mockImplementationOnce(
       async () => await new Promise<void>((resolve) => (kept = resolve)),

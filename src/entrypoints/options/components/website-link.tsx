@@ -5,7 +5,7 @@ import { env } from "@/env"
 import { cn } from "@/utils/styles/utils"
 
 /**
- * A button that opens a page of the Read Frog website in a new tab. `default` is the solid one,
+ * A button that opens a page of the Read Yuri website in a new tab. `default` is the solid one,
  * for the action a page leads with.
  */
 export function WebsiteLink({

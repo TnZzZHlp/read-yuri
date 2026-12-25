@@ -1,4 +1,3 @@
-import { HostedAiOutputFieldTypeSchema } from "@read-frog/api-contract"
 import { LEGACY_BUILT_IN_AI_PROVIDER_ID, storedProviderIdSchema } from "@read-frog/providers"
 import { z } from "zod"
 import { isBuiltInActionId } from "@/utils/constants/custom-action"
@@ -30,10 +29,7 @@ export const selectionToolbarPlacements = ["followDirection", "above", "below"] 
 export type SelectionToolbarPlacement = (typeof selectionToolbarPlacements)[number]
 export const selectionToolbarPlacementSchema = z.enum(selectionToolbarPlacements)
 
-// The contract's field-type enum is the source of truth: these values ride the
-// wire to hostedAi.customAction unchanged. Only the enum is shared — length
-// caps and strictness stay hosted-only so BYOK actions are not constrained.
-export const selectionToolbarCustomActionOutputTypeSchema = HostedAiOutputFieldTypeSchema
+export const selectionToolbarCustomActionOutputTypeSchema = z.enum(["string", "number"])
 
 export const selectionToolbarCustomActionOutputFieldSchema = z.object({
   id: z.string().nonempty(),

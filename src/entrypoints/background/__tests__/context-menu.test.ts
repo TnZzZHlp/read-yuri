@@ -85,7 +85,7 @@ describe("background context menu", () => {
     browser.tabs.query = vi.fn<(...args: any[]) => any>().mockResolvedValue([{ id: 1 }])
     browser.windows.getLastFocused = vi.fn<(...args: any[]) => any>().mockResolvedValue({ id: 3 })
     browser.runtime.getURL = vi.fn<(...args: any[]) => any>(
-      (path: string) => `chrome-extension://read-frog${path}`,
+      (path: string) => `chrome-extension://read-yuri${path}`,
     ) as typeof browser.runtime.getURL
     pushToInPagePanelMock.mockResolvedValue(undefined)
     browser.tabs.onActivated.addListener = vi.fn<(...args: any[]) => any>()
@@ -399,7 +399,7 @@ describe("background context menu", () => {
 
   // Chrome describes its own side panel as a tab whose id is TAB_ID_NONE: it is in no tab.
   const browserPanelTab = { id: -1, windowId: -1 }
-  const browserPanelMenu = { frameId: 0, pageUrl: "chrome-extension://read-frog/sidepanel.html" }
+  const browserPanelMenu = { frameId: 0, pageUrl: "chrome-extension://read-yuri/sidepanel.html" }
 
   // What each selection item picked in a side panel asks the panel for.
   const panelMenuItems = [
@@ -457,7 +457,7 @@ describe("background context menu", () => {
           menuItemId,
           selectionText: "日本語の文",
           frameId: 9,
-          frameUrl: "chrome-extension://read-frog/in-page-panel.html",
+          frameUrl: "chrome-extension://read-yuri/in-page-panel.html",
           pageUrl: "https://example.com/article",
         },
         { id: 5, windowId: 2 },

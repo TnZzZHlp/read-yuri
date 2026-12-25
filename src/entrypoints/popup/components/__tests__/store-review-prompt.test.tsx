@@ -6,7 +6,7 @@ import { fakeBrowser } from "wxt/testing/fake-browser"
 import { isStoreReviewPromptDismissed } from "@/utils/store-review"
 import { StoreReviewPrompt } from "../store-review-prompt"
 
-const REVIEW_URL = "https://chromewebstore.google.com/detail/read-frog/id/reviews"
+const REVIEW_URL = "https://chromewebstore.google.com/detail/read-yuri/id/reviews"
 
 const mocks = vi.hoisted(() => ({
   openInNewTab: vi.fn<(url: string) => Promise<void>>(),

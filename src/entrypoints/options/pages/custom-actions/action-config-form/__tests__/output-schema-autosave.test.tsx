@@ -17,18 +17,7 @@ import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG } from "@/utils/constants/config"
 import { CustomActionConfigForm } from ".."
 import { selectedCustomActionIdAtom } from "../../atoms"
 
-// Keep remote discovery/auth out of this test. The schema editor, parent form,
-// validation, autosave controller, entity writer and navigation are all real.
-vi.mock(
-  "@/hooks/use-maimemo-connected",
-  () => import("@/hooks/__tests__/use-maimemo-connected-stub"),
-)
-vi.mock("@/utils/auth/auth-client", () => ({
-  authClient: { useSession: () => ({ data: null, isPending: false }) },
-}))
-
 vi.mock("../provider-field", () => ({ ProviderField: () => null }))
-vi.mock("../notebase-connection-field", () => ({ NotebaseConnectionField: () => null }))
 // The layout's CodeMirror editor and shadow-DOM preview are verified in a browser; the rename
 // and delete paths below only touch the form's `layout` value.
 vi.mock("../layout-field", () => ({ LayoutField: () => null, ReadOnlyLayoutField: () => null }))
@@ -38,7 +27,7 @@ function createAction(): SelectionToolbarCustomAction {
     id: "mapped-action",
     name: "Vocabulary",
     icon: "tabler:book",
-    providerId: "read-frog-ai:gpt-6-luna",
+    providerId: "openai-compatible-default",
     systemPrompt: "Explain the selected text.",
     prompt: "{{selection}}",
     outputSchema: ["meaning", "example"].map((id) => ({
@@ -51,17 +40,6 @@ function createAction(): SelectionToolbarCustomAction {
       selection: "A word",
       targetCode: "en",
       values: { meaning: "Its meaning", example: "An example" },
-    },
-    notebaseConnection: {
-      notebaseId: "words",
-      notebaseNameSnapshot: "Words",
-      connectedAccount: { id: "reader", name: "Reader", email: "reader@example.com" },
-      mappings: ["meaning", "example"].map((id) => ({
-        id: `${id}-mapping`,
-        localFieldId: id,
-        notebaseColumnId: `${id}-column`,
-        notebaseColumnNameSnapshot: id,
-      })),
     },
   }
 }
@@ -161,7 +139,7 @@ async function getPersistedAction(): Promise<SelectionToolbarCustomAction> {
 
 describe("output schema autosave", () => {
   afterEach(() => vi.restoreAllMocks())
-  it("persists mapped-field deletion and removes its mapping before form validation", async () => {
+  it("persists field deletion and drops its sample value in one write", async () => {
     const action = createAction()
     const { router, store } = await setup(action)
     const writes = vi.spyOn(fakeBrowser.storage.local, "set")
@@ -170,10 +148,6 @@ describe("output schema autosave", () => {
       outputSchema: [action.outputSchema[1]!],
       // The deleted field's sample value goes in the same write.
       sampleData: { ...action.sampleData!, values: { example: "An example" } },
-      notebaseConnection: {
-        ...action.notebaseConnection!,
-        mappings: [action.notebaseConnection!.mappings[1]!],
-      },
     }
 
     await deleteMeaning()
@@ -194,19 +168,6 @@ describe("output schema autosave", () => {
     fireEvent.click(screen.getByRole("link", { name: "Leave editor" }))
     await waitFor(() => expect(router.state.location.pathname).toBe("/done"))
     expect(screen.queryByText("options.autosave.leaveTitle")).not.toBeInTheDocument()
-  })
-
-  it("preserves the connection and remaining mapping when deleting an unmapped field", async () => {
-    const action = createAction()
-    action.notebaseConnection!.mappings = [action.notebaseConnection!.mappings[1]!]
-    await setup(action)
-
-    await deleteMeaning()
-
-    await waitFor(async () =>
-      expect((await getPersistedAction()).outputSchema).toEqual([action.outputSchema[1]!]),
-    )
-    expect((await getPersistedAction()).notebaseConnection).toEqual(action.notebaseConnection)
   })
 
   it("moves the layout's references in the same write as a field rename", async () => {

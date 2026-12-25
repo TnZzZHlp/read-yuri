@@ -8,7 +8,6 @@ import {
   CustomActionPanel,
   useCustomActionPanel,
 } from "@/components/custom-action/custom-action-panel"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
 import { ReadAloudSourceContext } from "@/components/read-aloud-language/use-read-aloud-selection"
 import {
   Empty,
@@ -34,31 +33,20 @@ import { HubCard, HubCardHeader } from "./hub-card"
 export function useHubActionProviders() {
   const selectedIds = useAtomValue(selectedProviderIdsAtom)
   const providersConfig = useAtomValue(configFieldsAtomMap.providersConfig)
-  const { models: builtInAiModels } = useBuiltInAiModels()
   return useMemo(() => {
     const actionProviders: ResolvedProviderRef[] = []
     const translatorNames: string[] = []
     for (const id of selectedIds) {
-      const provider = resolveProviderRefForCapability(
-        "customAction",
-        providersConfig,
-        id,
-        builtInAiModels,
-      )
+      const provider = resolveProviderRefForCapability("customAction", providersConfig, id)
       if (provider) {
         actionProviders.push(provider)
         continue
       }
-      const translator = resolveProviderRefForCapability(
-        "pageTranslation",
-        providersConfig,
-        id,
-        builtInAiModels,
-      )
+      const translator = resolveProviderRefForCapability("pageTranslation", providersConfig, id)
       if (translator) translatorNames.push(translator.name)
     }
     return { actionProviders, translatorNames }
-  }, [builtInAiModels, providersConfig, selectedIds])
+  }, [providersConfig, selectedIds])
 }
 
 /**

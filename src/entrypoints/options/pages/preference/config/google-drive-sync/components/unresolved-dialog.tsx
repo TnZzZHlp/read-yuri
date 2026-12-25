@@ -1,3 +1,4 @@
+import type { Config } from "@/types/config/config"
 import {
   IconAlertCircleFilled,
   IconAlertTriangle,
@@ -42,12 +43,26 @@ interface UnresolvedDialogProps {
   open: boolean
   onResolved: () => void
   onCancelled: () => void
+  /**
+   * Optional custom submit handler (used by WebDAV sync). When omitted,
+   * confirms against Google Drive using the signed-in Google account.
+   */
+  onConfirmMerged?: (mergedConfig: Config) => Promise<void>
 }
 
-export function UnresolvedDialog({ open, onResolved, onCancelled }: UnresolvedDialogProps) {
+export function UnresolvedDialog({
+  open,
+  onResolved,
+  onCancelled,
+  onConfirmMerged,
+}: UnresolvedDialogProps) {
   return (
     <AlertDialog open={open}>
-      <DialogContent onResolved={onResolved} onCancelled={onCancelled} />
+      <DialogContent
+        onResolved={onResolved}
+        onCancelled={onCancelled}
+        onConfirmMerged={onConfirmMerged}
+      />
     </AlertDialog>
   )
 }
@@ -55,9 +70,10 @@ export function UnresolvedDialog({ open, onResolved, onCancelled }: UnresolvedDi
 interface DialogContentProps {
   onResolved: () => void
   onCancelled: () => void
+  onConfirmMerged?: (mergedConfig: Config) => Promise<void>
 }
 
-function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
+function DialogContent({ onResolved, onCancelled, onConfirmMerged }: DialogContentProps) {
   const [isConfirming, setIsConfirming] = useState(false)
   const unresolvedConfigs = useAtomValue(unresolvedConfigsAtom)
   const resolvedConfigResult = useAtomValue(resolvedConfigResultAtom)
@@ -74,13 +90,17 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
     if (!resolvedConfigResult?.config || !unresolvedConfigs) {
       return
     }
-    if (!email) {
+    if (!onConfirmMerged && !email) {
       toastManager.add({ type: "error", title: "Email is not available" })
       return
     }
     setIsConfirming(true)
     try {
-      await syncMergedConfig(resolvedConfigResult.config, email)
+      if (onConfirmMerged) {
+        await onConfirmMerged(resolvedConfigResult.config)
+      } else {
+        await syncMergedConfig(resolvedConfigResult.config, email!)
+      }
       onResolved()
     } catch (error) {
       log.error("Failed to sync merged config", { error })

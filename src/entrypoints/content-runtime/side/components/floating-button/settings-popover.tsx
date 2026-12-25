@@ -177,7 +177,7 @@ function PopupFrame({
     const sideHost = root instanceof ShadowRoot ? root.host : null
     const sideHostMark = sideHost?.getAttribute(PROTECTED_HOST_ATTRIBUTE) ?? null
     const { host, frame } = createExtensionFrame({
-      tag: "read-frog-popup",
+      tag: "read-yuri-popup",
       page: IN_PAGE_POPUP_PAGE,
       hostStyle: ["display: block", "width: 100%", "height: 100%"],
       css: FRAME_CSS,

@@ -54,7 +54,7 @@ function context() {
   return { ctx, invalidate: () => invalidated.forEach((callback) => callback()) }
 }
 
-const panelHost = () => document.querySelector("read-frog-side-panel")
+const panelHost = () => document.querySelector("read-yuri-side-panel")
 
 async function settle() {
   await vi.waitFor(() => expect(sendMessage).toHaveBeenCalled())
@@ -86,7 +86,7 @@ afterEach(() => {
   for (const port of panelFrameParts.ports) port.close()
   panelFrameParts.frames.length = 0
   panelFrameParts.ports.length = 0
-  document.querySelectorAll("read-frog-side-panel").forEach((host) => host.remove())
+  document.querySelectorAll("read-yuri-side-panel").forEach((host) => host.remove())
   document.documentElement.querySelectorAll(":scope > style").forEach((style) => style.remove())
   Reflect.deleteProperty(document, "prerendering")
 })

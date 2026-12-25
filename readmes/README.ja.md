@@ -1,14 +1,14 @@
 <div align="center"><a name="readme-top"></a>
 
-[![Read Frog banner][image-banner]][website]
+[![Read Yuri banner][image-banner]][website]
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/22377" target="_blank"><img src="https://trendshift.io/api/badge/repositories/22377" alt="mengxi-ream%2Fread-frog | Trendshift" width="250" height="55" /></a>
-  <a href="https://www.star-history.com/mengxi-ream/read-frog">
+  <a href="https://trendshift.io/repositories/22377" target="_blank"><img src="https://trendshift.io/api/badge/repositories/22377" alt="TnZzZHlp%2Fread-yuri | Trendshift" width="250" height="55" /></a>
+  <a href="https://www.star-history.com/TnZzZHlp/read-yuri">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=mengxi-ream/read-frog&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=mengxi-ream/read-frog" />
-      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=mengxi-ream/read-frog" width="260" height="55" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=TnZzZHlp/read-yuri&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=TnZzZHlp/read-yuri" />
+      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=TnZzZHlp/read-yuri" width="260" height="55" />
     </picture>
   </a>
 </p>
@@ -76,9 +76,9 @@ https://github.com/user-attachments/assets/c000c3e7-40af-4621-8a7f-72a685732c31
 
 ## 👋🏻 はじめに・コミュニティ
 
-Read Frog のビジョンは、あらゆるレベルの言語学習者に、使いやすく、賢く、個人に合わせた学習体験を届けることです。AI の時代になり、それは現実的になりましたが、市場にはこの需要を満たす製品がまだ多くありません。そこで私たちは自分たちで作ることにしました。
+Read Yuri のビジョンは、あらゆるレベルの言語学習者に、使いやすく、賢く、個人に合わせた学習体験を届けることです。AI の時代になり、それは現実的になりましたが、市場にはこの需要を満たす製品がまだ多くありません。そこで私たちは自分たちで作ることにしました。
 
-ユーザーであっても開発者であっても、Read Frog はこのビジョンに向かうための重要なツールになります。現在も活発に開発中のため、問題を見つけた場合はぜひ[Issue][issues-link]で知らせてください。
+ユーザーであっても開発者であっても、Read Yuri はこのビジョンに向かうための重要なツールになります。現在も活発に開発中のため、問題を見つけた場合はぜひ[Issue][issues-link]で知らせてください。
 
 ### ダウンロード
 
@@ -98,18 +98,18 @@ Read Frog のビジョンは、あらゆるレベルの言語学習者に、使�
 >
 > **⭐️ Star をお願いします**。GitHub のリリース通知をすぐに受け取れます。
 
-[![Star Read Frog on GitHub][image-star]][github-star-link]
+[![Star Read Yuri on GitHub][image-star]][github-star-link]
 
 <details>
 <summary>
   <kbd>Star 履歴</kbd>
 </summary>
 
-<a href="https://www.star-history.com/?type=timeline&repos=mengxi-ream%2Fread-frog">
+<a href="https://www.star-history.com/?type=timeline&repos=TnZzZHlp%2Fread-yuri">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengxi-ream/read-frog&type=timeline&theme=dark&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengxi-ream/read-frog&type=timeline&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengxi-ream/read-frog&type=timeline&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=TnZzZHlp/read-yuri&type=timeline&theme=dark&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=TnZzZHlp/read-yuri&type=timeline&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=TnZzZHlp/read-yuri&type=timeline&legend=top-left&sealed_token=vUW24BwE2sgnq-CzlWEAT6gnzZqNrXl9ai4A05Pc3CQcPGdBqbts3tq5VRWEerfrqVdonsJasb04WcKd5AKSSCjlsdj_TwyI3j9xytMG4FQNw7yXDe9IUA" />
  </picture>
 </a>
 
@@ -117,7 +117,7 @@ Read Frog のビジョンは、あらゆるレベルの言語学習者に、使�
 
 ## ✨ 機能
 
-Read Frog の機能で、毎日の Web 読書を没入型の言語学習体験に変えられます。
+Read Yuri の機能で、毎日の Web 読書を没入型の言語学習体験に変えられます。
 
 [![カスタムAIアクション][image-feat-custom-actions]][docs-custom-actions]
 
@@ -133,7 +133,7 @@ Read Frog の機能で、毎日の Web 読書を没入型の言語学習体験�
 
 語彙、定義、例文、翻訳、読書メモを Notebase に保存し、カスタマイズ可能なカードテンプレートからフラッシュカードを作成できます。読書中に見つけた内容を、流れを止めずに学習教材へ変えられます。
 
-期限が来たカードをオンラインで復習し、**もう一度**、**難しい**、**良い**、**簡単**で評価します。Read Frog の間隔反復スケジューラーが評価をもとに、忘れそうになる直前の最適なタイミングでカードを再表示します。
+期限が来たカードをオンラインで復習し、**もう一度**、**難しい**、**良い**、**簡単**で評価します。Read Yuri の間隔反復スケジューラーが評価をもとに、忘れそうになる直前の最適なタイミングでカードを再表示します。
 
 [![バイリンガル / 翻訳のみ][image-feat-bilingual]][docs-page-translation]
 
@@ -155,13 +155,13 @@ Web ページ上の任意のテキストを選択すると、便利なツール�
 
 ### 📝 [単語注釈][docs-annotation]
 
-単語やフレーズを選択して選択ツールバーのペンをクリックすると、Read Frog が下線を引き、その意味を行間、単語のすぐ下に書き込みます。ページは読みやすいままです。<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> で**注釈モード**をオンにすると、選択した単語がすべて注釈されるので、読みながら記事全体に書き込めます。注釈には選択テキスト翻訳のプロバイダーが使われます。
+単語やフレーズを選択して選択ツールバーのペンをクリックすると、Read Yuri が下線を引き、その意味を行間、単語のすぐ下に書き込みます。ページは読みやすいままです。<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> で**注釈モード**をオンにすると、選択した単語がすべて注釈されるので、読みながら記事全体に書き込めます。注釈には選択テキスト翻訳のプロバイダーが使われます。
 
 [![文脈対応翻訳][image-feat-context]][docs-context-translation]
 
 ### 🧠 [文脈対応翻訳][docs-context-translation]
 
-読んでいる内容の文脈を AI に理解させます。有効にすると、Read Frog はページタイトルと簡潔な Markdown 版の本文を抽出し、より正確で文脈に合った翻訳のために AI へ渡します。
+読んでいる内容の文脈を AI に理解させます。有効にすると、Read Yuri はページタイトルと簡潔な Markdown 版の本文を抽出し、より正確で文脈に合った翻訳のために AI へ渡します。
 
 専門用語は分野に応じて正しく訳され、文学的表現はニュアンスを保ち、曖昧な表現も周囲の文脈に基づいて解釈されます。
 
@@ -175,13 +175,13 @@ YouTube・Netflix・X・Bilibili・Prime Video・Udemy・edX の字幕を動画�
 
 ### 📄 [PDF 翻訳][web-pdf-translation]
 
-Read Frog のサイトに PDF をアップロードすると、文書全体が翻訳されます。見出し、段組み、数式、表、画像は元の位置のままです。オンラインで対訳を読み、対訳版または訳文のみの PDF をダウンロードできます。無料アカウントでは PDF を 1 つ翻訳でき、ダウンロードや追加の翻訳には Pro または Ultra が必要です。
+Read Yuri のサイトに PDF をアップロードすると、文書全体が翻訳されます。見出し、段組み、数式、表、画像は元の位置のままです。オンラインで対訳を読み、対訳版または訳文のみの PDF をダウンロードできます。無料アカウントでは PDF を 1 つ翻訳でき、ダウンロードや追加の翻訳には Pro または Ultra が必要です。
 
 [![EPUB 翻訳][image-feat-epub]][web-epub-reader]
 
 ### 📚 [EPUB 翻訳][web-epub-reader]
 
-EPUB をオンラインリーダーで開けます。インストールは不要です。Read Frog 拡張機能を入れてページ翻訳をオンにすると各段落の下に訳文が表示され、単語を選択すれば意味を調べて復習用に保存できます。読んでいた位置は保存されるので、どのデバイスでも続きから読めます。
+EPUB をオンラインリーダーで開けます。インストールは不要です。Read Yuri 拡張機能を入れてページ翻訳をオンにすると各段落の下に訳文が表示され、単語を選択すれば意味を調べて復習用に保存できます。読んでいた位置は保存されるので、どのデバイスでも続きから読めます。
 
 [![テキスト読み上げ (TTS)][image-feat-tts]][docs-tts]
 
@@ -209,31 +209,31 @@ Vercel AI SDK を通じて OpenAI、DeepSeek、Anthropic Claude、Google Gemini�
 
 あらゆる種類の貢献を歓迎します。
 
-1. Read Frog を友人や家族に紹介する。
+1. Read Yuri を友人や家族に紹介する。
 2. [Issue][issues-link] やフィードバックを報告する。
 3. コードを貢献する。
 
 ### コードで貢献
 
-プロジェクト構成：[DeepWiki](https://deepwiki.com/mengxi-ream/read-frog)
+プロジェクト構成：[DeepWiki](https://deepwiki.com/TnZzZHlp/read-yuri)
 
 AI にプロジェクトを理解させる：[Dosu](https://app.dosu.dev/29569286-71ba-47dd-b038-c7ab1b9d0df7/documents)
 
 詳しくは[貢献ガイド](https://www.readfrog.app/ja/docs/contributing?utm_source=github&utm_medium=readme&utm_campaign=read-frog&utm_content=ja)を確認してください。
 
-ReadFrog は GPLv3 と商用ライセンスのデュアルライセンスです。
+ReadYuri は GPLv3 と商用ライセンスのデュアルライセンスです。
 
 コントリビューターのライセンス条件は [CONTRIBUTING.md](../CONTRIBUTING.md) を参照してください。
 
-<a href="https://github.com/mengxi-ream/read-frog/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=mengxi-ream/read-frog" alt="Read Frog contributors" />
+<a href="https://github.com/TnZzZHlp/read-yuri/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=TnZzZHlp/read-yuri" alt="Read Yuri contributors" />
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
 
 ## 📜 商用ライセンス付与
 
-<img src="../assets/tabbit.avif" alt="Tabbit" height="20" /> **Meituan Tabbit Browser Team**: クローズドソースの商用利用に対する無料ライセンス。対象は v1.21.3 以前（commit [`724863f`](https://github.com/mengxi-ream/read-frog/commit/724863fdbc2d777766cada6c111235534ee03ca0)）です。付与日は 2026 年 3 月 3 日午前 9:00（バンクーバー時間、UTC-8）です。
+<img src="../assets/tabbit.avif" alt="Tabbit" height="20" /> **Meituan Tabbit Browser Team**: クローズドソースの商用利用に対する無料ライセンス。対象は v1.21.3 以前（commit [`724863f`](https://github.com/TnZzZHlp/read-yuri/commit/724863fdbc2d777766cada6c111235534ee03ca0)）です。付与日は 2026 年 3 月 3 日午前 9:00（バンクーバー時間、UTC-8）です。
 
 ## ❤️ スポンサー
 
@@ -242,7 +242,7 @@ Made with [contrib.rocks](https://contrib.rocks).
 [![Sponsors][sponsor-image]][sponsor-link]
 
 <a href="https://ifapi.org/?aff=readfrog&utm_source=readfrog&utm_medium=readme">
-  <img src="../assets/promotion/ifapi.png" alt="IF API: GPT, Claude, Gemini and more from one key. Read Frog users get +10% credit with code READFROG">
+  <img src="../assets/promotion/ifapi.png" alt="IF API: GPT, Claude, Gemini and more from one key. Read Yuri users get +10% credit with code READFROG">
 </a>
 
 <div align="right">
@@ -257,8 +257,8 @@ Made with [contrib.rocks](https://contrib.rocks).
 [chrome-store-link]: https://chromewebstore.google.com/detail/read-frog-open-source-ai/modkelfkcfjpgbfmnbnllalkiogfofhb
 [chrome-users-shield]: https://img.shields.io/chrome-web-store/users/modkelfkcfjpgbfmnbnllalkiogfofhb?style=flat-square&label=Chrome%20Users&color=yellow&labelColor=black
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/modkelfkcfjpgbfmnbnllalkiogfofhb?style=flat-square&label=Chrome%20Version&labelColor=black&color=yellow
-[contributors-link]: https://github.com/mengxi-ream/read-frog/graphs/contributors
-[contributors-shield]: https://img.shields.io/github/contributors/mengxi-ream/read-frog?style=flat-square&labelColor=black
+[contributors-link]: https://github.com/TnZzZHlp/read-yuri/graphs/contributors
+[contributors-shield]: https://img.shields.io/github/contributors/TnZzZHlp/read-yuri?style=flat-square&labelColor=black
 [crxsoso-link]: https://www.crxsoso.com/webstore/detail/modkelfkcfjpgbfmnbnllalkiogfofhb
 [chinese-shield]: https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-gray?style=flat-square
 [discord-link]: https://discord.gg/ej45e3PezJ
@@ -271,23 +271,23 @@ Made with [contrib.rocks](https://contrib.rocks).
 [firefox-users-shield]: https://img.shields.io/amo/users/read-frog-open-ai-translator?style=flat-square&label=Firefox%20Users&color=orange&labelColor=black
 [edge-users-shield]: https://img.shields.io/badge/dynamic/json?style=flat-square&logo=microsoft-edge&label=Edge%20Users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbcbomlgikfbdnoaohcjfledcoklcjbo&labelColor=black
 [edge-version-shield]: https://img.shields.io/badge/dynamic/json?style=flat-square&logo=microsoft-edge&label=Edge%20Version&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fcbcbomlgikfbdnoaohcjfledcoklcjbo&labelColor=black&prefix=v
-[extension-release-shield]: https://img.shields.io/github/package-json/v/mengxi-ream/read-frog?filename=package.json&style=flat-square&label=Latest%20Version&color=brightgreen&labelColor=black
-[github-release-link]: https://github.com/mengxi-ream/read-frog/releases
-[github-star-link]: https://github.com/mengxi-ream/read-frog/stargazers
+[extension-release-shield]: https://img.shields.io/github/package-json/v/TnZzZHlp/read-yuri?filename=package.json&style=flat-square&label=Latest%20Version&color=brightgreen&labelColor=black
+[github-release-link]: https://github.com/TnZzZHlp/read-yuri/releases
+[github-star-link]: https://github.com/TnZzZHlp/read-yuri/stargazers
 [image-banner]: ../assets/banner.webp
 [image-star]: ../assets/star.png
-[issues-link]: https://github.com/mengxi-ream/read-frog/issues
-[issues-shield]: https://img.shields.io/github/issues/mengxi-ream/read-frog?style=flat-square&labelColor=black
+[issues-link]: https://github.com/TnZzZHlp/read-yuri/issues
+[issues-shield]: https://img.shields.io/github/issues/TnZzZHlp/read-yuri?style=flat-square&labelColor=black
 [japanese-shield]: https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-gray?style=flat-square
 [korean-shield]: https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-gray?style=flat-square
-[last-commit-shield]: https://img.shields.io/github/last-commit/mengxi-ream/read-frog?style=flat-square&label=commit&labelColor=black
+[last-commit-shield]: https://img.shields.io/github/last-commit/TnZzZHlp/read-yuri?style=flat-square&label=commit&labelColor=black
 [russian-shield]: https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-gray?style=flat-square
 [sponsor-image]: https://cdn.jsdelivr.net/gh/mengxi-ream/static/sponsorkit/sponsors.svg
 [sponsor-link]: https://github.com/sponsors/mengxi-ream
 [sponsor-shield]: https://img.shields.io/github/sponsors/mengxi-ream?style=flat-square&label=Sponsor&color=EA4AAA&labelColor=black
 [spanish-shield]: https://img.shields.io/badge/Espa%C3%B1ol-gray?style=flat-square
-[star-history-link]: https://www.star-history.com/#mengxi-ream/read-frog&Timeline
-[star-history-shield]: https://img.shields.io/github/stars/mengxi-ream/read-frog?style=flat-square&label=stars&color=yellow&labelColor=black
+[star-history-link]: https://www.star-history.com/#TnZzZHlp/read-yuri&Timeline
+[star-history-shield]: https://img.shields.io/github/stars/TnZzZHlp/read-yuri?style=flat-square&label=stars&color=yellow&labelColor=black
 [traditional-chinese-shield]: https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-gray?style=flat-square
 [turkish-shield]: https://img.shields.io/badge/T%C3%BCrk%C3%A7e-gray?style=flat-square
 [vietnamese-shield]: https://img.shields.io/badge/Ti%E1%BA%BFng%20Vi%E1%BB%87t-gray?style=flat-square

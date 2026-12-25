@@ -3,6 +3,7 @@ import { PageLayout } from "@/entrypoints/options/components/page-layout"
 import { i18n } from "@/utils/i18n"
 import { GoogleDriveSyncConfigItem } from "../google-drive-sync"
 import { ManualConfigSyncConfigItems } from "../manual-config-sync"
+import { WebDavSyncConfigItem } from "../webdav-sync"
 
 export function ManualSyncPage() {
   return (
@@ -17,6 +18,7 @@ export function ManualSyncPage() {
         }
       >
         <GoogleDriveSyncConfigItem />
+        <WebDavSyncConfigItem />
         <ManualConfigSyncConfigItems />
       </ConfigDetailSection>
     </PageLayout>

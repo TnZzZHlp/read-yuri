@@ -32,7 +32,7 @@ import { diagnoseCurrentPage } from "../diagnose-page"
 import { useLatestBlogPost } from "./use-latest-blog-post"
 
 const DISCORD_INVITE_URL = "https://discord.gg/ej45e3PezJ"
-const GITHUB_REPO_URL = "https://github.com/mengxi-ream/read-frog"
+const GITHUB_REPO_URL = "https://github.com/TnZzZHlp/read-yuri"
 const WECHAT_QR_URL = `${GITHUB_REPO_URL}/blob/main/assets/wechat-account.jpg`
 
 function openExternal(url: string) {

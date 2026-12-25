@@ -25,7 +25,7 @@ interface UncaughtErrorListeners {
 // On the realm, not in module scope: the extension's content scripts in a frame
 // are separate bundles, each with its own copy of this module, yet they share
 // one isolated world, where every listener would see, and store, every error.
-const LISTENERS_KEY = "__READ_FROG_UNCAUGHT_ERROR_LISTENERS__"
+const LISTENERS_KEY = "__READ_YURI_UNCAUGHT_ERROR_LISTENERS__"
 type Realm = typeof globalThis & { [LISTENERS_KEY]?: UncaughtErrorListeners }
 
 /**

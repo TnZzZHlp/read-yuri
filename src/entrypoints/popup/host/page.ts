@@ -21,9 +21,6 @@ export function createPagePopupHost({
     // Read by the background as the popup opened: Firefox gives the frame no `storage.session`.
     readPageTranslationEnabled: async () => info.pageTranslationEnabled,
     reloadTab: async () => post({ type: "reload" }),
-    getDifficultWordsState: () => sendMessage("getOwnTabDifficultWordsState"),
-    setDifficultWordsEnabled: (_tabId, enabled) =>
-      sendMessage("setOwnTabDifficultWordsEnabled", { enabled }),
     togglePageTranslationDiagnostics: () => sendMessage("toggleOwnTabPageTranslationDiagnostics"),
     // The gear that opened it runs in the page.
     canScriptTab: async () => true,

@@ -1,5 +1,5 @@
-name: Read Frog
-extName: "Read Frog - ИИ-перевод и карточки"
+name: Read Yuri
+extName: "Read Yuri - ИИ-перевод и карточки"
 extDescription: "Двуязычный ИИ-перевод веб-страниц и субтитров YouTube, Netflix и X. Сохраняйте новые слова и повторяйте их на карточках."
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
 account:
@@ -63,7 +63,7 @@ sidePanel:
     nothingDueTitle: "Сегодня повторять нечего"
     signedOut:
       title: "Войдите, чтобы видеть повторения"
-      description: "Сохранённые слова и история повторений хранятся в вашем аккаунте Read Frog. После входа здесь будет видно, сколько карточек нужно повторить сегодня."
+      description: "Сохранённые слова и история повторений хранятся в вашем аккаунте Read Yuri. После входа здесь будет видно, сколько карточек нужно повторить сегодня."
       logIn: "Войти"
     noNotebase:
       title: "Пока нечего повторять"
@@ -157,7 +157,7 @@ sidePanel:
       readingWebPage: "Читаю веб-страницу"
       allowSite: "Разрешить доступ к $1"
       siteAllowed: "Доступ разрешён. Спросите ещё раз, чтобы прочитать страницу."
-      allowSiteInBrowser: "Чтобы Read Frog мог прочитать $1, разрешите ему доступ к этому сайту в настройках расширений браузера и спросите ещё раз."
+      allowSiteInBrowser: "Чтобы Read Yuri мог прочитать $1, разрешите ему доступ к этому сайту в настройках расширений браузера и спросите ещё раз."
       searchedWeb: "Поиск в интернете выполнен"
       searchingWeb: "Ищу в интернете"
       searchedWebFor: "Поиск в интернете: «$1»"
@@ -243,7 +243,7 @@ sidePanel:
       tooLong: "Этот диалог слишком длинный для модели. Начните новый чат."
       cutOff: "Ответ модели оборвался, не дойдя до конца. Попробуйте ещё раз или просите меньше за один раз."
       tooManySteps: "Ответ потребовал слишком много шагов и был остановлен. Повторите попытку, чтобы он продолжился, или спрашивайте меньше за один раз."
-      disconnected: "Соединение с Read Frog потеряно. Попробуйте ещё раз."
+      disconnected: "Соединение с Read Yuri потеряно. Попробуйте ещё раз."
       imagesDropped: "Модель не получила изображения. Повторите без них или выберите модель, которая умеет читать изображения."
   tooNarrow:
     title: "Панель слишком узкая"
@@ -285,7 +285,7 @@ popup:
     unavailable: Недоступно
     openUsagePage: Открыть страницу использования
   blog:
-    notification: Что нового в Read Frog
+    notification: Что нового в Read Yuri
   aiSmartContext: Умный контекст ИИ
   aiSmartContextDescription: Использует контекст веб-страницы для улучшения качества перевода. Требуется LLM-провайдер.
   aiSmartContextNotice:
@@ -302,7 +302,7 @@ popup:
     tooltip: "Переключатели для этого сайта и перевода страниц"
     thisSite: "Этот сайт"
   storeReview:
-    title: Нравится Read Frog?
+    title: Нравится Read Yuri?
     description: Отзыв в магазине поможет другим читателям найти расширение.
     action: Оставить отзыв
     dismiss: Закрыть
@@ -366,23 +366,23 @@ options:
     product: Продукт
   fileTranslation:
     title: "Перевод файлов"
-    pageDescription: "Переводите и читайте PDF и электронные книги EPUB на сайте Read Frog."
+    pageDescription: "Переводите и читайте PDF и электронные книги EPUB на сайте Read Yuri."
     settings: "Настройки"
   pdf:
     title: "PDF"
     description: "PDF переводится целиком, формулы, таблицы и изображения остаются на месте; читайте рядом с оригиналом. Или откройте PDF с компьютера и переводите выделенный текст."
-    demoImageAlt: "PDF и его перевод рядом на сайте Read Frog, выделенное слово открыто в Словаре"
+    demoImageAlt: "PDF и его перевод рядом на сайте Read Yuri, выделенное слово открыто в Словаре"
     translate:
       title: "Перевести PDF"
     read:
       title: "Читать PDF"
       viewerButton:
         title: "Показывать «Перевести | Читать» во встроенном PDF-просмотрщике браузера"
-        description: "Расширение не работает во встроенном PDF-просмотрщике браузера. «Перевести» отправляет тот же PDF в перевод PDF Read Frog, а «Читать» открывает его в PDF-читалке Read Frog."
+        description: "Расширение не работает во встроенном PDF-просмотрщике браузера. «Перевести» отправляет тот же PDF в перевод PDF Read Yuri, а «Читать» открывает его в PDF-читалке Read Yuri."
   ebooks:
     title: "Электронные книги"
     description: "Читайте книги EPUB с переводом под каждым абзацем. Место, где вы остановились, сохраняется."
-    demoImageAlt: "Электронная книга, открытая в читалке Read Frog, с переводом под каждым абзацем"
+    demoImageAlt: "Электронная книга, открытая в читалке Read Yuri, с переводом под каждым абзацем"
     library:
       progress: "Прочитано $1%"
       continue: "Продолжить чтение"
@@ -394,8 +394,8 @@ options:
       description: "Перевод абзацев и выделенного текста в читалке использует те же настройки, что и для веб-страниц."
   notebase:
     title: "Notebase"
-    pageDescription: "Слова и объяснения, которые вы сохраняете во время чтения, попадают в Notebase. Read Frog превращает их в карточки и назначает повторения, чтобы вы их не забыли."
-    demoImageAlt: "Notebase на сайте Read Frog со словами, сохранёнными из статьи, и рядом карточка для повторения одного из них"
+    pageDescription: "Слова и объяснения, которые вы сохраняете во время чтения, попадают в Notebase. Read Yuri превращает их в карточки и назначает повторения, чтобы вы их не забыли."
+    demoImageAlt: "Notebase на сайте Read Yuri со словами, сохранёнными из статьи, и рядом карточка для повторения одного из них"
     yours:
       title: "Ваши Notebase"
     review:
@@ -418,15 +418,15 @@ options:
         description: "Подключите ChatGPT или Claude, отправьте ему статью и попросите сохранить трудные слова."
   mcp:
     title: "Подключить ИИ-ассистентов"
-    pageDescription: "ChatGPT, Claude и другие ИИ-ассистенты смогут читать ваши Notebase в Read Frog и добавлять в них записи: сохранять слова, проверять вас и планировать повторения. Работает через MCP на любом тарифе."
-    demoImageAlt: "ИИ-ассистент сохраняет трудные слова из статьи в Notebase Read Frog"
+    pageDescription: "ChatGPT, Claude и другие ИИ-ассистенты смогут читать ваши Notebase в Read Yuri и добавлять в них записи: сохранять слова, проверять вас и планировать повторения. Работает через MCP на любом тарифе."
+    demoImageAlt: "ИИ-ассистент сохраняет трудные слова из статьи в Notebase Read Yuri"
     connect:
       title: "Подключение"
       chatgpt:
-        description: "Read Frog есть в каталоге приложений ChatGPT. Добавьте его там и по запросу войдите в аккаунт Read Frog."
+        description: "Read Yuri есть в каталоге приложений ChatGPT. Добавьте его там и по запросу войдите в аккаунт Read Yuri."
         action: "Подключить в ChatGPT"
       claude:
-        description: "Read Frog есть в каталоге коннекторов Claude. Добавьте его там и по запросу войдите в аккаунт Read Frog."
+        description: "Read Yuri есть в каталоге коннекторов Claude. Добавьте его там и по запросу войдите в аккаунт Read Yuri."
         action: "Подключить в Claude"
       other:
         title: "Другие клиенты"
@@ -435,7 +435,7 @@ options:
         guide: "Инструкция"
     prompts:
       title: "Что можно попросить"
-      saveWords: "Сохрани трудные слова из этой статьи в Read Frog"
+      saveWords: "Сохрани трудные слова из этой статьи в Read Yuri"
       quiz: "Устрой мне тест из 5 вопросов по словам, которые я сохранил на этой неделе"
       dueToday: "Сколько карточек мне сегодня повторять и сколько это займёт времени?"
       needs: "Нужен доступ: $1"
@@ -454,12 +454,12 @@ options:
     translationHub: Центр переводов
   helpAndCommunity:
     title: Помощь и сообщество
-    pageDescription: Узнайте, как пользоваться Read Frog, обратитесь за помощью к команде или присоединяйтесь к сообществу.
+    pageDescription: Узнайте, как пользоваться Read Yuri, обратитесь за помощью к команде или присоединяйтесь к сообществу.
     help:
       title: Помощь
     tutorial:
       title: Руководство
-      description: Прочитайте документацию и узнайте, как пользоваться Read Frog
+      description: Прочитайте документацию и узнайте, как пользоваться Read Yuri
     email:
       title: Написать нам
       description: Свяжитесь с командой напрямую по адресу support@readfrog.app
@@ -515,8 +515,8 @@ options:
       loadError: Не удалось загрузить список браузеров.
   apiProviders:
     title: API-провайдеры
-    pageDescription: Используйте встроенные модели Read Frog или подключите сторонние ИИ-сервисы и выберите провайдера для каждой функции.
-    description: Используйте встроенные модели Read Frog или добавляйте сторонних провайдеров. Более 20 провайдеров предустановлено; также можно добавить пользовательские API, совместимые с Chat Completions, и API Open Responses.
+    pageDescription: Используйте встроенные модели Read Yuri или подключите сторонние ИИ-сервисы и выберите провайдера для каждой функции.
+    description: Используйте встроенные модели Read Yuri или добавляйте сторонних провайдеров. Более 20 провайдеров предустановлено; также можно добавить пользовательские API, совместимые с Chat Completions, и API Open Responses.
     configTitle: Настройка провайдеров
     addProvider: Добавить провайдера
     builtInProvider: Встроенные модели
@@ -643,8 +643,8 @@ options:
         customChatComplete: Пользовательский Chat Complete
         customResponses: Пользовательский Responses
       attribution:
-        builtInAi: Стандартная модель, размещённая Read Frog. Доступна бесплатно после входа в рамках недельной квоты.
-        builtInAiAdvance: Продвинутая модель, размещённая Read Frog, — только для подписчиков Ultra.
+        builtInAi: Стандартная модель, размещённая Read Yuri. Доступна бесплатно после входа в рамках недельной квоты.
+        builtInAiAdvance: Продвинутая модель, размещённая Read Yuri, — только для подписчиков Ultra.
       description:
         openai: Официальный API OpenAI для моделей GPT
         azure: Модели OpenAI в Azure через ваши развертывания
@@ -729,15 +729,15 @@ options:
   patterns:
     duplicate: Этот шаблон уже в списке
     gluedWildcard: «*» должна заменять часть адреса целиком, например *.example.com или example.*
-    unsupported: Read Frog не может сопоставить этот адрес. Порты и схемы, кроме http и https, не поддерживаются.
+    unsupported: Read Yuri не может сопоставить этот адрес. Порты и схемы, кроме http и https, не поддерживаются.
   preference:
     title: Предпочтения
-    pageDescription: Задайте внешний вид Read Frog, места его работы, а также синхронизацию и резервное копирование конфигурации.
+    pageDescription: Задайте внешний вид Read Yuri, места его работы, а также синхронизацию и резервное копирование конфигурации.
     appearanceAndLanguage:
       title: Оформление и язык
       theme:
         title: Тема
-        description: Выберите тему для Read Frog.
+        description: Выберите тему для Read Yuri.
         system: Системная
         light: Светлая
         dark: Тёмная
@@ -859,7 +859,7 @@ options:
           accountChangedRetry: Пока диалог был открыт, сменился вошедший аккаунт Google. Ничего не загружено — синхронизируйте ещё раз.
           busy: Другая вкладка сейчас синхронизирует ваши глоссарии.
           malformed: Файл глоссариев в Drive не удалось прочитать, поэтому ничего не изменено.
-          versionTooNew: Этот файл глоссариев записан более новой версией Read Frog. Сначала обновите расширение.
+          versionTooNew: Этот файл глоссариев записан более новой версией Read Yuri. Сначала обновите расширение.
           duplicateFiles: В вашем Drive больше одного файла глоссариев. Ничего не изменено — удалите лишний.
           capExceeded: "Слияние превысило бы лимит глоссария на $1. Ничего не изменено."
           failed: Не удалось синхронизировать глоссарии
@@ -872,9 +872,67 @@ options:
             moreConflicts: "Ещё $1 различий не показаны. Для каждого сохраняется выбор слияния."
             confirm: Синхронизировать
             cancel: Отмена
+      webdav:
+        title: Синхронизация WebDAV
+        description: Синхронизируйте настройки (включая API-ключи провайдеров) и глоссарий с сервером WebDAV. Учетные данные WebDAV хранятся только на этом устройстве.
+        configure: Настроить
+        sync: Синхронизировать
+        syncing: Синхронизация...
+        syncError: Ошибка синхронизации WebDAV, попробуйте снова
+        busy: Другая синхронизация WebDAV уже выполняется.
+        endpointChangedError: Сервер или путь WebDAV изменился, пока диалог был открыт. Данные не отправлены — повторите синхронизацию.
+        autoSyncBadge: Автосинхронизация
+        pendingConflictHint: Фоновая синхронизация обнаружила конфликты или элементы, требующие проверки. Нажмите «Синхронизировать» для разрешения.
+        dialog:
+          title: Настройки WebDAV
+          description: Введите URL сервера WebDAV и учетные данные. Они хранятся только локально.
+          url: URL сервера
+          username: Имя пользователя
+          password: Пароль
+          showPassword: Показать пароль
+          hidePassword: Скрыть пароль
+          remotePath: Удаленный каталог
+          allowInsecureHttp: Разрешить небезопасный HTTP
+          allowInsecureHttpDescription: "Предупреждение: учетные данные WebDAV и API-ключи будут передаваться без шифрования. Включайте только в доверенной локальной сети."
+          autoSync: Периодическая автосинхронизация
+          autoSyncDescription: Автоматически синхронизировать в фоне при отсутствии конфликтов.
+          autoSyncInterval: Интервал синхронизации
+          intervalMinutes: "Каждые $1 мин"
+          intervalHours: "Каждые $1 ч"
+          testConnection: Проверить подключение
+          testing: Проверка...
+          testSuccess: Подключение к серверу WebDAV успешно
+          testFailed: Ошибка подключения WebDAV
+          clear: Очистить
+          clearSuccess: Настройки WebDAV очищены
+          clearError: Не удалось очистить настройки WebDAV
+          cancel: Отмена
+          save: Сохранить
+          saveSuccess: Настройки WebDAV сохранены
+          saveError: Не удалось сохранить настройки WebDAV
+        errors:
+          invalidUrl: Введите корректный HTTPS URL WebDAV и удаленный путь.
+          insecureHttp: По умолчанию требуется HTTPS. Включайте «Разрешить небезопасный HTTP» только в доверенной локальной сети.
+          urlCredentialsForbidden: URL сервера не должен содержать учетные данные, параметры запроса или фрагменты.
+          invalidUsername: Имя пользователя не может содержать двоеточие (:).
+          invalidRemotePath: Удаленный путь не может содержать сегменты «..».
+          authFailed: Ошибка аутентификации. Проверьте имя пользователя и пароль.
+          forbidden: Доступ запрещен сервером WebDAV. Проверьте права доступа к папке.
+          notFound: Путь или файл WebDAV не найден на сервере.
+          preconditionFailed: Удаленный файл изменился во время синхронизации. Повторите синхронизацию.
+          weakValidator: Сервер WebDAV не предоставляет строгие ETag для безопасной автоматической перезаписи. Выполните ручную синхронизацию.
+          malformedConfig: Удаленный файл конфигурации WebDAV поврежден или некорректен.
+          staleConflict: Локальная или удаленная конфигурация изменилась, пока диалог был открыт. Повторите синхронизацию.
+          timeout: Время ожидания запроса WebDAV истекло. Проверьте сервер и сеть.
+          payloadTooLarge: Удаленный файл WebDAV превышает максимально допустимый размер.
+          redirectBlocked: Заблокировано небезопасное перенаправление с сервера WebDAV.
+          unsupportedDav: Сервер не вернул корректный ответ WebDAV. Проверьте URL.
+          glossaryMalformed: Не удалось прочитать удаленный файл глоссария. Изменения не внесены.
+          network: Не удалось подключиться к серверу WebDAV. Проверьте URL и сеть.
+          serverError: Сервер WebDAV вернул ошибку. Попробуйте позже.
       manualSyncPage:
         title: "Ручная синхронизация"
-        description: "Синхронизация настроек и глоссариев через Google Drive или файл — когда вы захотите"
+        description: "Синхронизация настроек и глоссариев через Google Drive, WebDAV или файл — когда вы захотите"
       manualSync:
         title: "Синхронизация через файл конфигурации"
         description: "Экспорт настроек в файл или импорт из файла — вместе с глоссариями"
@@ -889,7 +947,7 @@ options:
         glossaryUndone: Глоссарии восстановлены в состояние до импорта
         glossaryUndoUnavailable: Отмена больше недоступна — глоссарии успели измениться.
         glossaryMalformed: Глоссарии из этого файла не удалось прочитать. Ничего не изменено.
-        glossaryVersionTooNew: Глоссарии в этом файле записаны более новой версией Read Frog. Сначала обновите расширение.
+        glossaryVersionTooNew: Глоссарии в этом файле записаны более новой версией Read Yuri. Сначала обновите расширение.
         glossaryCapExceeded: "В этом файле на $1 строк глоссария больше лимита в $2. Ничего не изменено."
         exportOptions:
           title: Выберите параметры экспорта
@@ -1546,8 +1604,8 @@ options:
         title: Пользовательский опыт
         analytics:
           title: Помочь улучшить пользовательский опыт
-          tooltip: Когда параметр включен, Read Frog отправляет анонимные сигналы об использовании продукта, чтобы мы могли находить ошибки, проверять надежность функций, улучшать производительность и UX-детали, а также понимать, что развивать дальше в первую очередь.
-          description: Улучшайте Read Frog, помогая находить ошибки, дорабатывать интерфейс и не только
+          tooltip: Когда параметр включен, Read Yuri отправляет анонимные сигналы об использовании продукта, чтобы мы могли находить ошибки, проверять надежность функций, улучшать производительность и UX-детали, а также понимать, что развивать дальше в первую очередь.
+          description: Улучшайте Read Yuri, помогая находить ошибки, дорабатывать интерфейс и не только
     glossary:
       title: Глоссарий
       pageDescription: Задайте важным для вас словам постоянный перевод и выберите, где применяется каждый список.
@@ -1634,7 +1692,7 @@ options:
       importModeMerge: Добавить к списку
       importModeReplace: Заменить список
       importEmpty: В этом файле не найдено терминов.
-      importMissingHeader: "Это не файл экспорта глоссария Read Frog. В нём должны быть эти столбцы:"
+      importMissingHeader: "Это не файл экспорта глоссария Read Yuri. В нём должны быть эти столбцы:"
       importOverflow: "Этот импорт превысит лимит на $1 терминов. Ничего не изменено."
       importSuccess: "Импортировано новых терминов: $1, обновлено: $2."
       importSkipped: "Пропущено неверных строк: $1, дубликатов: $2."
@@ -1672,7 +1730,7 @@ options:
       loadError: Не удалось загрузить уровни чтения. Попробуйте позже.
   contextMenu:
     title: Контекстное меню
-    pageDescription: Управляйте пунктами Read Frog в контекстном меню браузера.
+    pageDescription: Управляйте пунктами Read Yuri в контекстном меню браузера.
     demoImageAlt: Демо контекстного меню
   translation:
     title: "Веб-страницы"
@@ -1749,7 +1807,7 @@ options:
       description: Настройка различных типов промптов позволяет вам самостоятельно изменять тип промпта во время перевода. Промпт — это текст, который пользователь отправляет LLM.
       managePrompts: Управление промптами
       communityPrompts: Получайте или делитесь промптами с сообществом
-      communityPromptsUrl: https://github.com/mengxi-ream/read-frog/discussions/821
+      communityPromptsUrl: https://github.com/mengxi-ream/read-yuri/discussions/821
       variableReference: Справочник переменных
       variableReferenceUrl: https://readfrog.app/ru/docs/page-translation/prompts/variables
       addPrompt: Добавить промпт
@@ -1892,7 +1950,7 @@ options:
       title: "Разрешения инструментов"
       description: "Спрашивает ли ИИ вас, прежде чем использовать каждый инструмент. Инструменты, которые изменяют или удаляют заметки, по умолчанию спрашивают каждый раз."
       loading: "Загрузка инструментов…"
-      unreachable: "Сейчас нет связи с Read Frog, поэтому инструменты Notebase не показаны."
+      unreachable: "Сейчас нет связи с Read Yuri, поэтому инструменты Notebase не показаны."
       signedOut: "Войдите, чтобы настроить здесь и инструменты Notebase."
       defaultIs: "По умолчанию: $1"
       permission:
@@ -1914,13 +1972,13 @@ options:
       stopPreview: Остановить $1
       previewFailed: Не удалось воспроизвести $1. Повторить
       readFrog:
-        title: Использовать голос Read Frog
-        description: Если настройка включена, текст озвучивает служба Read Frog, а если выключена — служба Microsoft Edge.
+        title: Использовать голос Read Yuri
+        description: Если настройка включена, текст озвучивает служба Read Yuri, а если выключена — служба Microsoft Edge.
       language:
         title: Голос для языка
-        description: Выберите язык, а затем голос, которым он будет читаться. Сброс вернёт голос, который Read Frog подбирает для этого языка.
+        description: Выберите язык, а затем голос, которым он будет читаться. Сброс вернёт голос, который Read Yuri подбирает для этого языка.
         reset: Сброс
-        previewSample: Привет от Read Frog! Так я буду звучать при чтении вслух.
+        previewSample: Привет от Read Yuri! Так я буду звучать при чтении вслух.
       fallback:
         title: Резервный голос
         description: Голос для языков, которым вы не назначили собственный.
@@ -2076,7 +2134,7 @@ options:
       title: "Подсказки"
       siteIntros:
         title: "Подсказки о функциях на сайтах"
-        description: "В ChatGPT, Claude и на сайтах статей, электронных книг и словарей карточка расскажет, что там умеет Read Frog. Не чаще раза в неделю."
+        description: "В ChatGPT, Claude и на сайтах статей, электронных книг и словарей карточка расскажет, что там умеет Read Yuri. Не чаще раза в неделю."
     features:
       title: "Функции"
       customActions:
@@ -2096,7 +2154,7 @@ options:
         description: "Быстро нажмите пробел три раза или заданную горячую клавишу в любом поле ввода, чтобы перевести набранный текст"
       floatingButton:
         title: "Плавающая кнопка"
-        description: "Отображать плавающую кнопку на веб-страницах для быстрого доступа к функциям Read Frog"
+        description: "Отображать плавающую кнопку на веб-страницах для быстрого доступа к функциям Read Yuri"
       selectionToolbar:
         title: "Панель выделения"
         description: "Показывать панель при выделении текста на веб-страницах для быстрого перевода, озвучивания и AI-действий"
@@ -2114,7 +2172,7 @@ options:
           description: "Показывать кнопку озвучивания, которая читает выделенный текст вслух"
       contextMenu:
         title: "Контекстное меню"
-        description: "Пункты Read Frog в контекстном меню браузера"
+        description: "Пункты Read Yuri в контекстном меню браузера"
       translationHub:
         title: "Центр переводов"
         description: "Переводите текст несколькими моделями одновременно"
@@ -2126,7 +2184,7 @@ options:
         description: "Переводит важные для вас слова так, как вы задали"
       fileTranslation:
         title: "Перевод файлов"
-        description: "Переводите PDF и читайте электронные книги на сайте Read Frog"
+        description: "Переводите PDF и читайте электронные книги на сайте Read Yuri"
       sidePanel:
         title: "Боковая панель"
         description: "Чат и перевод в панели рядом со страницей"
@@ -2154,7 +2212,7 @@ options:
       later: "Не сейчас"
       go: "Подарить"
     album:
-      title: "Альбом марок Read Frog"
+      title: "Альбом марок Read Yuri"
       count: "Марок: $1"
       stampValue: "1 месяц"
       slot:
@@ -2177,7 +2235,7 @@ options:
       copied: "Скопировано"
     how:
       title: "Как друг получает подарок"
-      step1: "Открыть вашу ссылку и войти в Read Frog"
+      step1: "Открыть вашу ссылку и войти в Read Yuri"
       step2: "Привязать карту и начать бесплатный месяц Pro"
       step3: "Отмена до конца — без оплаты; после оплаты вы получите 10 млн токенов"
       eligibility: "Только для аккаунтов, у которых не было Pro или Ultra"
@@ -2190,7 +2248,7 @@ options:
   rateUs:
     title: Оцените нас
   configMigration:
-    versionTooNew: Версия импортированной конфигурации новее, пожалуйста, обновите Read Frog до последней версии
+    versionTooNew: Версия импортированной конфигурации новее, пожалуйста, обновите Read Yuri до последней версии
     validationError: Ошибка валидации конфигурации
 side:
   sourceLang: Исходный язык
@@ -2239,8 +2297,8 @@ pageDiagnosis:
   framesNotIncluded: "Текст во встроенных фреймах здесь не учитывается."
   hint: "Нажмите на причину, чтобы выделить её абзацы на странице."
   close: "Закрыть"
-  unavailable: "Read Frog не может работать на этой странице"
-  refreshNeeded: "Обновите эту страницу, чтобы Read Frog заработал на ней"
+  unavailable: "Read Yuri не может работать на этой странице"
+  refreshNeeded: "Обновите эту страницу, чтобы Read Yuri заработал на ней"
   refresh: "Обновить"
   reasons:
     noProse: "Нет слов для перевода"
@@ -2265,8 +2323,8 @@ annotation:
   failed: "Не удалось получить значение"
   remove: "Удалить аннотацию"
   askChat: "Спросить в чате"
-  chatWaiting: "Чтобы обсудить аннотированные слова, откройте боковую панель Read Frog."
-  chatWaitingShortcut: "Чтобы обсудить аннотированные слова, откройте боковую панель Read Frog или нажмите $1."
+  chatWaiting: "Чтобы обсудить аннотированные слова, откройте боковую панель Read Yuri."
+  chatWaitingShortcut: "Чтобы обсудить аннотированные слова, откройте боковую панель Read Yuri или нажмите $1."
   chatFailed: "Не удалось открыть чат. Попробуйте ещё раз."
 speak:
   readAloudIn: Язык озвучки
@@ -2280,9 +2338,9 @@ speak:
   failedToGenerateSpeech: Не удалось сгенерировать речь
   failedToPlaySound: Не удалось воспроизвести звук
   playbackBlocked: Safari воспроизводит звук только сразу после щелчка на странице. Попробуйте ещё раз.
-  useReadFrogVoice: Перейти на голос Read Frog
-  readFrogVoiceDailyLimit: Дневной лимит голоса Read Frog исчерпан. Попробуйте позже или отключите его в настройках «Синтез речи».
-  readFrogVoiceUnavailable: Голос Read Frog сейчас недоступен. Попробуйте ещё раз или отключите его в настройках «Синтез речи».
+  useReadFrogVoice: Перейти на голос Read Yuri
+  readFrogVoiceDailyLimit: Дневной лимит голоса Read Yuri исчерпан. Попробуйте позже или отключите его в настройках «Синтез речи».
+  readFrogVoiceUnavailable: Голос Read Yuri сейчас недоступен. Попробуйте ещё раз или отключите его в настройках «Синтез речи».
   noTextSelected: Текст не выделен
   openaiNotConfigured: Провайдер OpenAI не настроен или не включён
   openaiApiKeyNotConfigured: API-ключ OpenAI не настроен
@@ -2293,7 +2351,7 @@ pdfViewerButton:
   hide: "Скрыть на этой странице"
   openReader: "Открыть PDF-читалку"
   openTranslation: "Открыть перевод PDF"
-  readerHint: "В PDF-читалке Read Frog выделите текст, чтобы перевести его, найти в «Словаре», запустить «Разбор предложения» или озвучить."
+  readerHint: "В PDF-читалке Read Yuri выделите текст, чтобы перевести его, найти в «Словаре», запустить «Разбор предложения» или озвучить."
   translateHint: "Переведите весь PDF. Формулы, таблицы и рисунки остаются на своих местах, рядом с оригиналом."
   failed: "Здесь этот PDF прочитать не удалось. Скачайте его и откройте в PDF-читалке."
   tooLarge: "Этот PDF больше 100 МБ. Скачайте его и откройте в PDF-читалке."
@@ -2316,7 +2374,7 @@ siteIntro:
     action: "Перевести PDF"
   ebook:
     title: "Читайте эту книгу на двух языках"
-    description: "Откройте EPUB в Read Frog: каждый абзац рядом с переводом."
+    description: "Откройте EPUB в Read Yuri: каждый абзац рядом с переводом."
     action: "Открыть читалку"
   dictionary:
     title: "Сохраняйте слова, которые ищете"
@@ -2357,13 +2415,13 @@ action:
   saveToNotebaseConnectExisting: Подключить существующую Notebase
   saveToNotebaseGoConfigure: Настроить
   saveToNotebaseLoginConnectedTitle: Войти и сохранить?
-  saveToNotebaseLoginConnectedDescription: Этот Custom Action подключён к аккаунту ниже. После входа Read Frog сохранит в существующую Notebase, если это возможно, или создаст новую Notebase для текущего аккаунта.
+  saveToNotebaseLoginConnectedDescription: Этот Custom Action подключён к аккаунту ниже. После входа Read Yuri сохранит в существующую Notebase, если это возможно, или создаст новую Notebase для текущего аккаунта.
   saveToNotebaseConnectionUnavailableTitle: Подключение Notebase недоступно
   saveToNotebaseMissingNotebaseDescription: Старая Notebase больше не существует или недоступна этому аккаунту. Создайте новую Notebase и сохраните результат либо подключите существующую Notebase в Custom AI Actions.
   saveToNotebaseAccountUnavailableDescription: Текущий аккаунт не совпадает с подключённым аккаунтом ниже. Создание и сохранение заменит прежнее подключение и сопоставления полей. Также можно подключить существующую Notebase в Custom AI Actions.
   saveToNotebasePendingLogin: Войдите, чтобы завершить сохранение
-  saveToNotebasePendingLoginDescription: После входа Read Frog автоматически создаст Notebase и сохранит этот результат.
-  saveToNotebasePendingConnectedLoginDescription: После входа Read Frog сохранит в подключённую Notebase, если это возможно. Если аккаунт не может её использовать, будет создана новая Notebase.
+  saveToNotebasePendingLoginDescription: После входа Read Yuri автоматически создаст Notebase и сохранит этот результат.
+  saveToNotebasePendingConnectedLoginDescription: После входа Read Yuri сохранит в подключённую Notebase, если это возможно. Если аккаунт не может её использовать, будет создана новая Notebase.
   upgrade: Повысить тариф
   updatePayment: Обновить оплату
   buyAiCreditPack: "Купить пакет лимита ИИ"
@@ -2387,8 +2445,8 @@ action:
   followUpPlaceholder: Задайте уточняющий вопрос
   followUpSend: Спросить в чате
   followUpBack: Назад
-  followUpWaiting: Отправлено в чат. Чтобы увидеть ответ, откройте боковую панель Read Frog.
-  followUpWaitingShortcut: "Отправлено в чат. Чтобы увидеть ответ, откройте боковую панель Read Frog или нажмите $1."
+  followUpWaiting: Отправлено в чат. Чтобы увидеть ответ, откройте боковую панель Read Yuri.
+  followUpWaitingShortcut: "Отправлено в чат. Чтобы увидеть ответ, откройте боковую панель Read Yuri или нажмите $1."
   followUpFailed: Не удалось отправить вопрос в чат. Попробуйте ещё раз.
 noteEdit:
   edit: Изменить перед сохранением
@@ -2472,7 +2530,7 @@ subtitles:
     downloadTranslatedComplete: Переведённые субтитры скачаны
     downloadSource: Скачать исходные субтитры
   state:
-    loading: Read Frog загрузка субтитров
+    loading: Read Yuri загрузка субтитров
     translating: Перевод…
     error: Произошла ошибка
   errors:
@@ -2617,8 +2675,8 @@ difficultWords:
   scanTooltip: Продолжает выделять слова, которые вы можете не знать
   clearTooltip: Убирает выделение и останавливается
   translationOnlyUnavailable: Недоступно в режиме «Только перевод», при котором на странице не остаётся исходного текста
-  unavailableHere: Read Frog не включён на этой странице
-  unavailableHereHint: Если страница была открыта до установки или обновления Read Frog, обновите её и попробуйте снова.
+  unavailableHere: Read Yuri не включён на этой странице
+  unavailableHereHint: Если страница была открыта до установки или обновления Read Yuri, обновите её и попробуйте снова.
   known: Знаю
   knownDescription: Отметить как знакомое. Оно больше не будет выделяться ни на этой странице, ни на других.
   markKnown: Я знаю это слово
@@ -2665,11 +2723,11 @@ connectedApps:
     goConnect: "Подключить"
     goEnable: "Включить"
     changeDefault: "Изменить место по умолчанию"
-  maimemoNotepadBrief: "Слова, сохранённые из Read Frog"
+  maimemoNotepadBrief: "Слова, сохранённые из Read Yuri"
   maimemoNotepadCreated: "В Maimemo создан список «$1»"
   maimemoNotepadLimit: "Maimemo не даёт создать больше списков в вашем аккаунте. Выберите один из существующих."
   anki:
-    modelName: "Read Frog · $1"
+    modelName: "Read Yuri · $1"
     originField: "Источник"
   toast:
     notSaved: "Не сохранено."
@@ -2695,7 +2753,7 @@ connectedApps:
       notConnected: "Anki не подключена"
       notConnectedDescription: "Не сохранено. Сначала подключите Anki в настройках."
       badKeyDescription: "Не сохранено. Неверный API-ключ AnkiConnect."
-      permissionDeniedDescription: "Не сохранено. Anki не разрешила Read Frog подключиться."
+      permissionDeniedDescription: "Не сохранено. Anki не разрешила Read Yuri подключиться."
       addonOutdatedDescription: "Не сохранено. AnkiConnect устарел. Обновите его и повторите."
       modelMissingDescription: "Не сохранено. В Anki нет типа записи «$1»."
       modelFieldMissingDescription: "Не сохранено. В типе записи «$1» нет поля «$2»."
@@ -2713,7 +2771,7 @@ connectedApps:
       notConnected: "Maimemo не подключён"
       notConnectedDescription: "Не сохранено. Подключите Maimemo в настройках заново."
       rejected: "Maimemo не принял это слово"
-      forbidden: "Maimemo отклонил запрос Read Frog"
+      forbidden: "Maimemo отклонил запрос Read Yuri"
       emptyFieldDescription: "Поле «$1» пустое."
       rejectedMessage: "Не сохранено. Ответ Maimemo: $1"
       unknownWord: "В словаре Maimemo нет «$1»"
@@ -2743,7 +2801,7 @@ connectedApps:
       stepOpen: "Откройте Anki на этом компьютере"
       stepInstall: "Инструменты → Дополнения → Получить дополнения, введите код $1, чтобы установить AnkiConnect"
       stepRestart: "Перезапустите Anki и оставьте её открытой"
-      permissionDenied: "Anki не разрешила Read Frog подключиться. Разрешите это в настройках AnkiConnect и повторите."
+      permissionDenied: "Anki не разрешила Read Yuri подключиться. Разрешите это в настройках AnkiConnect и повторите."
       outdated: "AnkiConnect устарел. В Anki проверьте обновления в «Инструменты → Дополнения» и повторите"
       refused: "Ответ AnkiConnect: $1. Обновите AnkiConnect и повторите"
       badKey: "AnkiConnect требует API-ключ"
@@ -2770,9 +2828,9 @@ connectedApps:
       skipUndecidedOne: "Не сохранять это поле"
       skipUndecidedMany: "Не сохранять эти поля"
     maimemo:
-      connectHelp: "Откроет страницу Maimemo в новой вкладке: разрешите там доступ Read Frog и вернитесь сюда. Подключение хранится в вашем аккаунте Read Frog и работает в любом браузере, где вы вошли."
-      needsAccount: "Для подключения Maimemo нужен вход в Read Frog. Нажмите «Подключить» — сначала откроется вход."
-      disconnectEverywhere: "Доступ Read Frog к Maimemo будет отозван во всех браузерах, где выполнен вход в этот аккаунт."
+      connectHelp: "Откроет страницу Maimemo в новой вкладке: разрешите там доступ Read Yuri и вернитесь сюда. Подключение хранится в вашем аккаунте Read Yuri и работает в любом браузере, где вы вошли."
+      needsAccount: "Для подключения Maimemo нужен вход в Read Yuri. Нажмите «Подключить» — сначала откроется вход."
+      disconnectEverywhere: "Доступ Read Yuri к Maimemo будет отозван во всех браузерах, где выполнен вход в этот аккаунт."
       disconnectFailed: "Не удалось отключить Maimemo. Повторите чуть позже."
       actionsTitle: "Действия, которые могут сохранять в Maimemo"
       actionsHint: "Maimemo хранит только само слово; другие поля не сохраняются."
@@ -2799,7 +2857,7 @@ connectedApps:
       createNoteType: "Новый: «$1»"
       offline: "Не удаётся подключиться к Anki. Откройте её, чтобы выбрать другую колоду или тип записи."
       fieldsHint: "Каждое поле получает своё поле в Anki: на лицевой стороне первое, на обороте остальные. Выберите свой тип записи, чтобы сопоставить поля по одному."
-      undecidedHint: "Этих полей ещё нет в типе записи. Read Frog никогда не меняет типы записей в Anki: изменение полей заставит Anki загрузить всю коллекцию при следующей синхронизации."
+      undecidedHint: "Этих полей ещё нет в типе записи. Read Yuri никогда не меняет типы записей в Anki: изменение полей заставит Anki загрузить всю коллекцию при следующей синхронизации."
       mappingAction: "Поле действия"
       mappingAnki: "Сохраняется в Anki как"
       skip: "Не сохранять"

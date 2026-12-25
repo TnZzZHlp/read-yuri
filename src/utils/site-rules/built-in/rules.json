@@ -72,7 +72,7 @@
     "id": "pdf",
     "matches": "https://app.infread.com/pdf/*",
     "includeSelectors": ["#viewerContainer p"],
-    "injectedCss": ".read-frog-translated-content-wrapper {display: contents!important;position:absolute;}\n.read-frog-translated-content-wrapper br {display: none;!important;}\n.read-frog-translated-content-wrapper span {position: relative;!important;}\n.read-frog-translated-content-wrapper[dir='rtl'] {text-align: right;display: inline-block!important;position:unset;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper {display: contents!important;position:absolute;}\n.read-yuri-translated-content-wrapper br {display: none;!important;}\n.read-yuri-translated-content-wrapper span {position: relative;!important;}\n.read-yuri-translated-content-wrapper[dir='rtl'] {text-align: right;display: inline-block!important;position:unset;}",
     "excludeSelectors.remove": ["[contenteditable=\"true\"]"]
   },
   {
@@ -114,7 +114,7 @@
       ".vector-header"
     ],
     "forceInlineStyleSelectors": [".chemf", ".mwe-math-element", "[role=math]", ".nowrap"],
-    "injectedCss": ".read-frog-translated-content-wrapper {content-visibility:auto;}\n.no-article-text-sister-projects li { height:unset; }",
+    "injectedCss": ".read-yuri-translated-content-wrapper {content-visibility:auto;}\n.no-article-text-sister-projects li { height:unset; }",
     "excludeSelectors.add": [".lazy-image-placeholder"],
     "preserveTextSelectors": [".chemf", ".mwe-math-element", "[role=math]", ".nowrap"],
     "injectedCss.add": [".mwe-popups-extract {max-height:unset!important;height:unset!important;}"]
@@ -234,9 +234,9 @@
       "[data-testid='tweetText']:not(div:has([data-testid='article-cover-image']) + [data-testid='testCondensedMedia'] + div *),[style*='-webkit-line-clamp']:not(div:has([data-testid='article-cover-image']) + [data-testid='testCondensedMedia'] + div *) {-webkit-line-clamp: unset!important;}",
       ".r-h9hxbl{width:unset;}",
       "[aria-label=Grok] [data-testid=ScrollSnap-SwipeableList] [role=presentation] > div > div { max-height: unset !important; }",
-      "main [dir=auto].whitespace-pre-wrap[class*='line-clamp-']:has(.read-frog-translated-content-wrapper) {-webkit-line-clamp: unset!important;}",
-      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div[dir=ltr]:has(.read-frog-translated-content-wrapper) {white-space: normal!important;}",
-      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div:has(> div[dir=ltr] .read-frog-translated-content-wrapper) {height: auto!important;}"
+      "main [dir=auto].whitespace-pre-wrap[class*='line-clamp-']:has(.read-yuri-translated-content-wrapper) {-webkit-line-clamp: unset!important;}",
+      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div[dir=ltr]:has(.read-yuri-translated-content-wrapper) {white-space: normal!important;}",
+      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div:has(> div[dir=ltr] .read-yuri-translated-content-wrapper) {height: auto!important;}"
     ]
   },
   {
@@ -385,7 +385,7 @@
       ".hn-comment-text",
       ".hn-story-title"
     ],
-    "injectedCss": ".read-frog-translated-content-wrapper {content-visibility:auto;}"
+    "injectedCss": ".read-yuri-translated-content-wrapper {content-visibility:auto;}"
   },
   {
     "id": "quora",
@@ -678,7 +678,7 @@
       "li>div[class*='Box-sc'],div[class*='Box-sc']>button[class*='prc-Token-TokenBase'],li[class*='card-label-module']>button[class*='prc-Token-TokenBase'] {height:unset!important;}",
       "#memex-project-view-root [class*=table-row__StyledTableRow-sc],#memex-project-view-root [class*=base-cell-module__Box] {height:unset!important;}",
       "[class*='GridCard-module__description'] {-webkit-line-clamp: unset;}",
-      ".repos-list-description:has(.read-frog-translated-content-wrapper) [class*='prc-Truncate-Truncate'] {white-space: normal!important;overflow: visible!important;}"
+      ".repos-list-description:has(.read-yuri-translated-content-wrapper) [class*='prc-Truncate-Truncate'] {white-space: normal!important;overflow: visible!important;}"
     ]
   },
   {
@@ -765,7 +765,7 @@
       ".ytAttributedStringHost",
       ".title"
     ],
-    "injectedCss": ".read-frog-translated-content-wrapper img { width: 16px; height: 16px }\n.shortsLockupViewModelHostMetadataTitle,h4.compact-media-item-headline {max-height:unset !important;line-clamp:unset !important;overflow:unset !important;-webkit-line-clamp:unset !important;}\n.comment-text {max-height:unset;}\n.details,.subhead,.video-card-title,.media-item-headline {max-height:unset!important;-webkit-line-clamp:unset!important;}\ntruncated-text-content {max-height: unset !important;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper img { width: 16px; height: 16px }\n.shortsLockupViewModelHostMetadataTitle,h4.compact-media-item-headline {max-height:unset !important;line-clamp:unset !important;overflow:unset !important;-webkit-line-clamp:unset !important;}\n.comment-text {max-height:unset;}\n.details,.subhead,.video-card-title,.media-item-headline {max-height:unset!important;-webkit-line-clamp:unset!important;}\ntruncated-text-content {max-height: unset !important;}",
     "excludeSelectors.add": [
       ".ytm-badge-and-byline-item-byline",
       ".ytp-caption-window-container",
@@ -818,7 +818,7 @@
     "injectedCss.add": [
       "yt-formatted-string.ytd-watch-metadata {-webkit-line-clamp: unset !important;max-height: unset !important;}"
     ],
-    "injectedCss": ".read-frog-translated-content-wrapper img { width: 16px; height: 16px }\n.metadata-snippet-container {max-height: unset !important;}\n.read-frog-translated-content-wrapper {text-align: left;}\n.read-frog-translated-content-wrapper[dir=rtl] {text-align: right;}\n#commentCanvas .cmt {display:flex;flex-direction: column;}\n#commentCanvas .cmt font br {display: none;}\n#video-title,h1.ytd-watch-metadata,.ytd-video-renderer,.yt-lockup-metadata-view-model-wiz__title {-webkit-line-clamp: unset !important;max-height: unset !important;}\nyt-formatted-string#video-title,.ShortsLockupViewModelHostOutsideMetadataTitle {-webkit-line-clamp: unset !important;max-height: unset !important;}\nytd-expander.ytd-comment-renderer {--ytd-expander-max-lines: 1000;}\n.page-header-view-model-wiz__page-header-title--page-header-title-large {-webkit-line-clamp: unset !important;max-height: unset !important;}\n#title,#video-title,.yt-lockup-metadata-view-model__title,.ytLockupMetadataViewModelTitle,.shortsLockupViewModelHostOutsideMetadataTitle,h1.ytd-watch-metadata,.ytwFeedAdMetadataViewModelHostTextsStyleStandardHeadline {-webkit-line-clamp: unset !important;max-height: unset !important;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper img { width: 16px; height: 16px }\n.metadata-snippet-container {max-height: unset !important;}\n.read-yuri-translated-content-wrapper {text-align: left;}\n.read-yuri-translated-content-wrapper[dir=rtl] {text-align: right;}\n#commentCanvas .cmt {display:flex;flex-direction: column;}\n#commentCanvas .cmt font br {display: none;}\n#video-title,h1.ytd-watch-metadata,.ytd-video-renderer,.yt-lockup-metadata-view-model-wiz__title {-webkit-line-clamp: unset !important;max-height: unset !important;}\nyt-formatted-string#video-title,.ShortsLockupViewModelHostOutsideMetadataTitle {-webkit-line-clamp: unset !important;max-height: unset !important;}\nytd-expander.ytd-comment-renderer {--ytd-expander-max-lines: 1000;}\n.page-header-view-model-wiz__page-header-title--page-header-title-large {-webkit-line-clamp: unset !important;max-height: unset !important;}\n#title,#video-title,.yt-lockup-metadata-view-model__title,.ytLockupMetadataViewModelTitle,.shortsLockupViewModelHostOutsideMetadataTitle,h1.ytd-watch-metadata,.ytwFeedAdMetadataViewModelHostTextsStyleStandardHeadline {-webkit-line-clamp: unset !important;max-height: unset !important;}",
     "excludeSelectors.add": [
       ".ytp-caption-window-container",
       "text",
@@ -1250,7 +1250,7 @@
       "div[style='-webkit-line-clamp:*'] {-webkit-line-clamp: unset!important;max-height: unset!important;}",
       ".Pw4Ldf.RsCEN {height:unset!important;}",
       ".related-question-pair {overflow:auto!important;}",
-      "[role=dialog][data-skip-highlighting] :has(.read-frog-translated-content-wrapper) {-webkit-line-clamp: unset!important;max-height: unset!important;}"
+      "[role=dialog][data-skip-highlighting] :has(.read-yuri-translated-content-wrapper) {-webkit-line-clamp: unset!important;max-height: unset!important;}"
     ]
   },
   {
@@ -1342,7 +1342,7 @@
     "id": "gutenberg",
     "description": "The front page shows three lines of each book title, which hides a translation inside it. Lift the limit for a translation or an error, but not for the loading spinner: translation-only mode takes the spinner out again when the text arrives, so the rows would grow and shrink back",
     "matches": "www.gutenberg.org",
-    "injectedCss": ".library .h5:has(.read-frog-translated-inline-content, .read-frog-translated-block-content, .read-frog-translation-error-container) { -webkit-line-clamp: unset !important; }"
+    "injectedCss": ".library .h5:has(.read-yuri-translated-inline-content, .read-yuri-translated-block-content, .read-yuri-translation-error-container) { -webkit-line-clamp: unset !important; }"
   },
   {
     "id": "startme",
@@ -1625,7 +1625,7 @@
     "id": "sciencedirect",
     "matches": "www.sciencedirect.com",
     "excludeMatches": ["www.sciencedirect.com/*/pdf/download/*"],
-    "injectedCss": ".read-frog-translated-content-wrapper {content-visibility:auto;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper {content-visibility:auto;}",
     "excludeSelectors.add": [".bibliography", ".author-group"],
     "forceBlockNodeSelectors.add": ["span.display", "span.captions", "span[id^=cap]"],
     "forceBlockStyleSelectors.add": ["span.display", "span.captions", "span[id^=cap]"],
@@ -1952,7 +1952,7 @@
       "#article-info-section",
       ".pdf-content"
     ],
-    "injectedCss": ".read-frog-translated-content-wrapper {content-visibility:auto;}"
+    "injectedCss": ".read-yuri-translated-content-wrapper {content-visibility:auto;}"
   },
   {
     "id": "webofscience",
@@ -2373,7 +2373,7 @@
     "id": "wsj",
     "matches": ["www.wsj.com", "cn.wsj.com"],
     "excludeSelectors": ["header", "footer", "nav", "[aria-label='Markets summary']"],
-    "injectedCss": ".read-frog-translated-content-wrapper br {display:none;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper br {display:none;}",
     "forceBlockNodeSelectors.add": [".series-nav__link-thumbnail"],
     "forceBlockStyleSelectors.add": [".series-nav__link-thumbnail"]
   },
@@ -2468,7 +2468,7 @@
       "[role=listitem] div {-webkit-line-clamp:unset;}",
       "[class*='km-listitem--medium'] {height:unset !important;}",
       ".MuiListItem-root a > div :nth-child(2) {height:unset !important;}",
-      ".learnGuide .read-frog-translated-content-wrapper, .learnGuide .read-frog-translated-content-wrapper span:not(:where(.read-frog-inline-atom, .read-frog-inline-atom *)) {position:static !important; inset:auto !important; width:auto !important; height:auto !important; z-index:auto !important;}"
+      ".learnGuide .read-yuri-translated-content-wrapper, .learnGuide .read-yuri-translated-content-wrapper span:not(:where(.read-yuri-inline-atom, .read-yuri-inline-atom *)) {position:static !important; inset:auto !important; width:auto !important; height:auto !important; z-index:auto !important;}"
     ]
   },
   {
@@ -2536,7 +2536,7 @@
       ".title-copy",
       ".search-result-position"
     ],
-    "injectedCss": "#Scholarscope_HighlightOrigin > p font,#Scholarscope_HighlightContent > p font {display: inline!important;}\n#Scholarscope_HighlightOrigin > p font br,#Scholarscope_HighlightContent > p font br {display: none!important;}\n.title-translate {display:block;}\n.read-frog-translated-content-wrapper {content-visibility:auto;}",
+    "injectedCss": "#Scholarscope_HighlightOrigin > p font,#Scholarscope_HighlightContent > p font {display: inline!important;}\n#Scholarscope_HighlightOrigin > p font br,#Scholarscope_HighlightContent > p font br {display: none!important;}\n.title-translate {display:block;}\n.read-yuri-translated-content-wrapper {content-visibility:auto;}",
     "forceBlockNodeSelectors.add": [".mixed-citation", ".docsum-wrap", "a.docsum-title"],
     "forceBlockStyleSelectors.add": [".mixed-citation", ".docsum-wrap", "a.docsum-title"]
   },
@@ -2820,7 +2820,7 @@
   {
     "id": "barrons",
     "matches": "www.barrons.com",
-    "injectedCss": "font.read-frog-translated-content-wrapper > br {display:none;}",
+    "injectedCss": "font.read-yuri-translated-content-wrapper > br {display:none;}",
     "forceInlineStyleSelectors.add": ["article p span"]
   },
   {
@@ -2926,7 +2926,7 @@
   {
     "id": "orchestraltools",
     "matches": "www.orchestraltools.com",
-    "injectedCss": ".read-frog-translated-content-wrapper *, .read-frog-translated-content-wrapper {font-size: inherit !important;}"
+    "injectedCss": ".read-yuri-translated-content-wrapper *, .read-yuri-translated-content-wrapper {font-size: inherit !important;}"
   },
   {
     "id": "bank",
@@ -3349,7 +3349,7 @@
     "reflowLatexmlTextBoxes": true,
     "forceInlineNodeSelectors.add": [":is(td, th) > .ltx_inline-block:not([style*='width'])"],
     "injectedCss.add": [
-      ".ltx_title .read-frog-translated-inline-content, .ltx_title .read-frog-translated-block-content { line-height: 1.5; }"
+      ".ltx_title .read-yuri-translated-inline-content, .ltx_title .read-yuri-translated-block-content { line-height: 1.5; }"
     ],
     "excludeSelectors.add": [
       ".desktop_header",
@@ -3546,7 +3546,7 @@
   {
     "id": "character.ai",
     "matches": "character.ai",
-    "injectedCss": ".read-frog-translated-content-wrapper br {display:none;}\n.swiper,.rah-static,[class*=max-h],.line-clamp-1 { overflow:scroll;-webkit-line-clamp:unset; }",
+    "injectedCss": ".read-yuri-translated-content-wrapper br {display:none;}\n.swiper,.rah-static,[class*=max-h],.line-clamp-1 { overflow:scroll;-webkit-line-clamp:unset; }",
     "forceInlineStyleSelectors.add": [
       ".auto-content",
       ".auto-content *",
@@ -3699,7 +3699,7 @@
     "id": "balthild",
     "matches": "balthild.github.io",
     "description": "暂时单独给他处理公式",
-    "injectedCss": ".read-frog-translated-content-wrapper [aria-hidden=true] {display:none;}"
+    "injectedCss": ".read-yuri-translated-content-wrapper [aria-hidden=true] {display:none;}"
   },
   {
     "id": "csust",
@@ -3958,7 +3958,7 @@
   {
     "id": "descript",
     "matches": "www.descript.com",
-    "injectedCss": ".read-frog-translated-content-wrapper, .read-frog-translated-content-wrapper *{color:unset!important;}",
+    "injectedCss": ".read-yuri-translated-content-wrapper, .read-yuri-translated-content-wrapper *{color:unset!important;}",
     "excludeSelectors.add": ["h1.home-hero"]
   },
   {
@@ -4292,13 +4292,13 @@
   {
     "id": "vercel",
     "matches": "vercel.com",
-    "injectedCss": "[data-docs-heading] .read-frog-translated-content-wrapper,[data-docs-heading] .read-frog-translated-content-wrapper * {visibility:visible!important;opacity:1!important;display:inline!important;margin-left:0!important;}",
+    "injectedCss": "[data-docs-heading] .read-yuri-translated-content-wrapper,[data-docs-heading] .read-yuri-translated-content-wrapper * {visibility:visible!important;opacity:1!important;display:inline!important;margin-left:0!important;}",
     "excludeSelectors.add": ["[class^=fade-in-words]"]
   },
   {
     "id": "ai-sdk",
     "matches": "ai-sdk.dev",
-    "injectedCss": "[data-docs-heading] .read-frog-translated-content-wrapper,[data-docs-heading] .read-frog-translated-content-wrapper * {visibility:visible!important;opacity:1!important;display:inline!important;margin-left:0!important;}"
+    "injectedCss": "[data-docs-heading] .read-yuri-translated-content-wrapper,[data-docs-heading] .read-yuri-translated-content-wrapper * {visibility:visible!important;opacity:1!important;display:inline!important;margin-left:0!important;}"
   },
   {
     "id": "moltbook",
@@ -4476,7 +4476,7 @@
   },
   {
     "id": "readfrog-youtube",
-    "description": "Skip YouTube chrome, metadata, and Read Frog subtitle UI",
+    "description": "Skip YouTube chrome, metadata, and Read Yuri subtitle UI",
     "matches": "www.youtube.com",
     "excludeSelectors": [
       "#masthead-container *",
@@ -4495,9 +4495,9 @@
       "#info",
       "#badges *",
       ".ytp-caption-window-container",
-      ".read-frog-subtitles-view",
-      ".read-frog-subtitles-state-message",
-      ".read-frog-subtitles-translate-button"
+      ".read-yuri-subtitles-view",
+      ".read-yuri-subtitles-state-message",
+      ".read-yuri-subtitles-translate-button"
     ],
     "forceBlockNodeSelectors": ["yt-attributed-string > span"],
     "forceBlockStyleSelectors": ["yt-attributed-string > span"]

@@ -43,10 +43,18 @@ async function translate() {
       text: PARAGRAPH,
       langConfig: DEFAULT_CONFIG.language,
       providerRef: {
-        kind: "system",
-        providerId: "read-frog",
-        modelTier: "standard",
-        modelRevision: "1",
+        kind: "local",
+        config: {
+          id: "openai-default",
+          name: "OpenAI",
+          enabled: true,
+          provider: "openai-compatible",
+          model: {
+            model: "gpt-4o-mini",
+            isCustomModel: true,
+            customModel: "gpt-4o-mini",
+          },
+        },
       },
       scheduleAt: 0,
       hash: "hash",
@@ -91,8 +99,8 @@ describe("page translation verdict logs", () => {
     expect(logs).toEqual([
       logRecord("debug", "The model found no translation needed", {
         text: expect.objectContaining({ preview: PARAGRAPH }),
-        provider: "read-frog",
-        modelTier: "standard",
+        provider: "openai-compatible",
+        model: "gpt-4o-mini",
       }),
     ])
   })

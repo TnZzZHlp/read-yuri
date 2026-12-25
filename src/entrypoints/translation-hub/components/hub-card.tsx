@@ -1,9 +1,6 @@
 import type { ReactNode } from "react"
 import type { ResolvedProviderRef } from "@/utils/providers/provider-registry"
-import { findHostedAiModel } from "@read-frog/providers"
 import { IconChevronDown, IconLoader2 } from "@tabler/icons-react"
-import { ModelIcon } from "@/components/llm-providers/model-icon"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { PROVIDER_ITEMS } from "@/utils/constants/providers"
@@ -80,17 +77,6 @@ export function HubCardHeader({
 
 function HubProviderName({ provider }: { provider: ResolvedProviderRef }) {
   const { theme } = useTheme()
-  const { models: builtInAiModels } = useBuiltInAiModels()
-  if (provider.kind === "system") {
-    return (
-      <ModelIcon
-        vendor={findHostedAiModel(builtInAiModels, provider.model)?.vendor}
-        name={provider.name}
-        theme={theme}
-        textClassName="truncate text-[13px] font-medium"
-      />
-    )
-  }
   return (
     <ProviderIcon
       logo={PROVIDER_ITEMS[provider.config.provider].logo(theme)}

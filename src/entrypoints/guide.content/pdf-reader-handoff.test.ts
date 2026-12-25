@@ -57,8 +57,8 @@ describe("parsePdfReaderHandoffRequest", () => {
 
   it("ignores other messages and malformed requests", () => {
     for (const data of [
-      { source: "read-frog-page", type: "getPinState" },
-      requestData({ source: "read-frog-ext" }),
+      { source: "read-yuri-page", type: "getPinState" },
+      requestData({ source: "read-yuri-ext" }),
       requestData({ data: { requestId: "request-1" } }),
       requestData({ data: { requestId: "", handoffId: "handoff-1" } }),
       requestData({ protocolVersion: 0 }),

@@ -22,5 +22,5 @@ export type InPagePopupMessage =
   | { type: "close" }
   /** The popup's content is this tall now: the frame takes the height. */
   | { type: "size"; height: number }
-  /** The page loads again, as after the site is turned off or on for Read Frog. */
+  /** The page loads again, as after the site is turned off or on for Read Yuri. */
   | { type: "reload" }

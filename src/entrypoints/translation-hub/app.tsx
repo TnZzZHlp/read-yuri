@@ -1,7 +1,5 @@
 import { useAtomValue } from "jotai"
-import { SaveToNotebaseDialogHost } from "@/components/custom-action/save-to-notebase-dialog-host"
 import { PageLayout } from "@/components/page-layout"
-import { ReviewDueLink } from "@/components/ui/selection-popover/review-due-tab"
 import { i18n } from "@/utils/i18n"
 import { shownHubResultViewAtom } from "./atoms"
 import { HubResults } from "./components/hub-results"
@@ -18,12 +16,7 @@ export default function App() {
   const resultView = useAtomValue(shownHubResultViewAtom)
   return (
     <div className="min-h-screen">
-      <PageLayout
-        title={i18n.t("translationHub.title")}
-        actions={
-          <ReviewDueLink source="extension_translation_hub" className="rounded-md text-sm" />
-        }
-      >
+      <PageLayout title={i18n.t("translationHub.title")}>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Row 1: Controls */}
           <div className="order-1">
@@ -53,8 +46,6 @@ export default function App() {
           </div>
         </div>
       </PageLayout>
-      {/* Save on the cards opens its dialogs here. */}
-      <SaveToNotebaseDialogHost />
     </div>
   )
 }

@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises"
-import { HostedAiStreamStructuredObjectInputSchema } from "@read-frog/api-contract"
 import { compileLayout } from "@read-frog/layout-engine/core"
 import { lintLayout } from "@read-frog/layout-engine/editor"
 import { DEFAULT_LAYOUT } from "@read-frog/layout-engine/presets"
@@ -72,9 +71,7 @@ describe("dictionary template memory tips prompt", () => {
 })
 
 describe("blank custom action template prompt", () => {
-  // New actions default to the Built-in AI, whose contract requires a prompt:
-  // an empty one fails the request before it is sent.
-  it("gives a new Blank action a request the Built-in AI accepts", () => {
+  it("gives a new Blank action a non-empty prompt after token replacement", () => {
     const action = createFromTemplate("blank")
     const tokens = {
       selection: "serendipity",
@@ -85,17 +82,15 @@ describe("blank custom action template prompt", () => {
       webContent: "",
     }
 
-    const input = HostedAiStreamStructuredObjectInputSchema.safeParse({
-      instructions: buildSelectionToolbarCustomActionSystemPrompt(
-        action.systemPrompt,
-        tokens,
-        action.outputSchema,
-      ),
-      prompt: replaceSelectionToolbarCustomActionPromptTokens(action.prompt, tokens),
-      outputSchema: action.outputSchema.map(({ name, type }) => ({ name, type })),
-    })
+    const instructions = buildSelectionToolbarCustomActionSystemPrompt(
+      action.systemPrompt,
+      tokens,
+      action.outputSchema,
+    )
+    const prompt = replaceSelectionToolbarCustomActionPromptTokens(action.prompt, tokens)
 
-    expect(input.success).toBe(true)
+    expect(instructions.length).toBeGreaterThan(0)
+    expect(prompt.length).toBeGreaterThan(0)
   })
 
   it.each(SUPPORTED_UI_LOCALES)(

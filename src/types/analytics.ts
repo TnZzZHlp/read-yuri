@@ -1,5 +1,5 @@
-import type { VocabLang } from "@read-frog/api-contract"
 import type { LanguageTag, NoteSaveSurface } from "@read-frog/definitions"
+type VocabLang = string
 import type { AllProviderTypes } from "@read-frog/providers"
 import type { SaveDestination } from "@/types/config/connected-apps"
 import type { TranslationMode } from "@/types/config/translate"
@@ -88,7 +88,7 @@ export const NOTE_SAVE_PATHS = ["direct", "create_notebase", "after_login"] as c
 export type NoteSavePath = (typeof NOTE_SAVE_PATHS)[number]
 
 export const ANALYTICS_PROVIDER = {
-  BUILT_IN_AI: "read-frog-built-in-ai",
+  BUILT_IN_AI: "read-yuri-built-in-ai",
   EDGE_TTS: "edge-tts",
   UNKNOWN: "unknown",
 } as const

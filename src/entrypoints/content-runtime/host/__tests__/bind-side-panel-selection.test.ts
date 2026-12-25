@@ -69,7 +69,7 @@ async function followThePage() {
   return bind()
 }
 
-function renderReadFrogUi(text: string) {
+function renderReadYuriUi(text: string) {
   const host = document.createElement("div")
   host.className = REACT_SHADOW_HOST_CLASS
   document.body.append(host)
@@ -209,7 +209,7 @@ describe("bindSidePanelSelectionForwarding", () => {
 
     selectWithMouse("Same text")
     await settle()
-    // Cmd+C, then a release with no press on the page (a click on Read Frog's toolbar).
+    // Cmd+C, then a release with no press on the page (a click on Read Yuri's toolbar).
     release("keyup")
     await settle()
     release()
@@ -275,7 +275,7 @@ describe("bindSidePanelSelectionForwarding", () => {
     expect(sendMessageMock).not.toHaveBeenCalled()
   })
 
-  // https://github.com/mengxi-ream/read-frog/issues/2385
+  // https://github.com/TnZzZHlp/read-yuri/issues/2385
   it("reads a selection in a shadow root that the browser's own text leaves blank", async () => {
     await followThePage()
     const host = document.createElement("div")
@@ -297,9 +297,9 @@ describe("bindSidePanelSelectionForwarding", () => {
     })
   })
 
-  it("leaves out text selected in Read Frog's own UI, such as the popover's translation", async () => {
+  it("leaves out text selected in Read Yuri's own UI, such as the popover's translation", async () => {
     await followThePage()
-    const text = renderReadFrogUi("已经翻译好的文字").firstChild!
+    const text = renderReadYuriUi("已经翻译好的文字").firstChild!
     const { selection } = createShadowSelection(
       { startContainer: text, startOffset: 0, endContainer: text, endOffset: 8 },
       "已经翻译好的文字",
@@ -312,11 +312,11 @@ describe("bindSidePanelSelectionForwarding", () => {
     expect(sendMessageMock).not.toHaveBeenCalled()
   })
 
-  it("leaves out a press and release in Read Frog's own UI", async () => {
+  it("leaves out a press and release in Read Yuri's own UI", async () => {
     await followThePage()
 
     select("Page text")
-    const translation = renderReadFrogUi("已经翻译好的文字")
+    const translation = renderReadYuriUi("已经翻译好的文字")
     press(translation)
     release()
     await settle()

@@ -4,10 +4,10 @@ import { getSelectionToolbarActions } from "@/utils/custom-actions"
 import { isShown } from "@/utils/features"
 import { i18n } from "@/utils/i18n"
 
-export const MENU_ID_TRANSLATE = "read-frog-translate"
-export const MENU_ID_SELECTION_TRANSLATE = "read-frog-selection-translate"
-export const MENU_ID_SELECTION_READ_ALOUD = "read-frog-selection-read-aloud"
-export const MENU_ID_SELECTION_CUSTOM_ACTION_PREFIX = "read-frog-selection-custom-action:"
+export const MENU_ID_TRANSLATE = "read-yuri-translate"
+export const MENU_ID_SELECTION_TRANSLATE = "read-yuri-selection-translate"
+export const MENU_ID_SELECTION_READ_ALOUD = "read-yuri-selection-read-aloud"
+export const MENU_ID_SELECTION_CUSTOM_ACTION_PREFIX = "read-yuri-selection-custom-action:"
 
 export interface SelectionContextMenuItem {
   id: string
@@ -53,7 +53,7 @@ export const PAGE_CONTEXT_MENU_ITEM_FEATURES = [
 ] as const satisfies FeatureTag
 
 /**
- * The items Read Frog adds to the right-click menu of a text selection, in
+ * The items Read Yuri adds to the right-click menu of a text selection, in
  * order: translate, read aloud, then every enabled action. The background
  * creates the menu from this list and the settings page previews it, so the
  * two can't drift apart. The actions go while simple mode has custom AI

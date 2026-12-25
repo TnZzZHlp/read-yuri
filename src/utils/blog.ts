@@ -1,5 +1,4 @@
 import type { LatestBlogPost } from "@read-frog/definitions"
-import type { AccountAudience } from "@/components/user-account-menu/shared"
 import type { UiLanguage } from "@/types/config/config"
 import {
   bilibiliVideoUrlSchema,
@@ -122,7 +121,7 @@ export function getBlogLocaleFromUILanguage(uiLanguage: UiLanguage): BlogLocale 
 }
 
 /**
- * Fetches the latest blog post from the Read Frog blog API.
+ * Fetches the latest blog post from the Read Yuri blog API.
  * Uses background fetch with optional 1-day cache.
  *
  * @param apiUrl - The URL of the blog API endpoint (default: production URL)
@@ -156,7 +155,6 @@ export async function getLatestBlogDate(
   apiUrl: string = "https://readfrog.app/api/blog/latest",
   locale: string = "en",
   extensionVersion?: string,
-  audience?: AccountAudience,
   useCache: boolean = true,
 ): Promise<LatestBlogPost | null> {
   try {
@@ -164,9 +162,6 @@ export async function getLatestBlogDate(
     url.searchParams.set("locale", locale)
     if (extensionVersion) {
       url.searchParams.set("extensionVersion", extensionVersion)
-    }
-    if (audience) {
-      url.searchParams.set("audience", audience)
     }
 
     const response = await sendMessage("backgroundFetch", {

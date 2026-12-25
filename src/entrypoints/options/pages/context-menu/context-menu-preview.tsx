@@ -1,7 +1,7 @@
 import { IconChevronRight } from "@tabler/icons-react"
 import { useAtomValue } from "jotai"
 import { browser } from "#imports"
-import readFrogLogo from "@/assets/icons/read-frog.png"
+import readYuriLogo from "@/assets/icons/read-yuri.png"
 import { configAtom } from "@/utils/atoms/config"
 import { getSelectionContextMenuItems } from "@/utils/context-menu"
 import { i18n } from "@/utils/i18n"
@@ -25,7 +25,7 @@ const MENU_CLASS_NAME = cn(
 const ITEM_CLASS_NAME = "relative flex h-[22px] items-center rounded-[5px] pr-3 pl-7"
 const HIGHLIGHTED_ITEM_CLASS_NAME = "bg-black/7 dark:bg-white/10"
 
-// The stage (`PreviewStage`, 330px) holds five rows of Read Frog's submenu, the default list:
+// The stage (`PreviewStage`, 330px) holds five rows of Read Yuri's submenu, the default list:
 // translate, read aloud and the three built-in actions. Each row past those, 22px like every item,
 // makes it that much taller, so a long list of actions is never cut off at the bottom.
 const STAGE_HEIGHT = 330
@@ -47,14 +47,14 @@ function BrowserMenuItem({ className }: { className: string }) {
 
 /**
  * Right-clicking a selection on a web page. With more than one item to add, the browser gathers an
- * extension's items into a submenu under its name, so that's where Read Frog's are: the same list
+ * extension's items into a submenu under its name, so that's where Read Yuri's are: the same list
  * the background puts there, actions included.
  */
 export function ContextMenuPreview() {
   const config = useAtomValue(configAtom)
   const items = getSelectionContextMenuItems(config)
   // The browser names the submenu after the extension in the browser's language, which needn't be
-  // the one Read Frog's settings are in. WXT types `getMessage` for the predefined messages only.
+  // the one Read Yuri's settings are in. WXT types `getMessage` for the predefined messages only.
   const extensionName = (browser.i18n.getMessage as (messageName: string) => string)("extName")
   const { passage } = getPreviewReading()
   // The page from the word's line on, as if scrolled: the menus open below the selection, and from
@@ -85,7 +85,7 @@ export function ContextMenuPreview() {
                       <MenuSeparator />
                       <span className={cn(ITEM_CLASS_NAME, HIGHLIGHTED_ITEM_CLASS_NAME)}>
                         <img
-                          src={readFrogLogo}
+                          src={readYuriLogo}
                           alt=""
                           className="absolute top-[3px] left-[7px] size-4"
                         />

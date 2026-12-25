@@ -1,5 +1,7 @@
 import type { PromptableProviderRef } from "@/utils/providers/provider-ref"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { Sha256Hex } from "@/utils/hash"
+import { getProviderCacheIdentity } from "@/utils/providers/provider-ref"
 
 const mocks = vi.hoisted(() => ({
   onMessage: vi.fn<(...args: any[]) => any>(),
@@ -21,12 +23,15 @@ vi.mock("../background-stream", () => {
 })
 
 const providerRef: PromptableProviderRef = {
-  kind: "system",
-  providerId: "read-frog-ai:gpt-6-luna",
-  model: "gpt-6-luna",
-  modelTier: "normal",
-  modelRevision: "normal-r1",
-  reasoning: null,
+  kind: "local",
+  config: {
+    id: "openai-default",
+    name: "OpenAI",
+    provider: "openai",
+    enabled: true,
+    apiKey: "sk-test",
+    model: { model: "gpt-5.4-mini", isCustomModel: false, customModel: null },
+  },
 }
 const request = { transcript: "Video transcript", targetLanguage: "English", providerRef }
 
@@ -61,10 +66,12 @@ describe("video summary cache handlers", () => {
   })
 
   it("reads entries written under the existing video summary cache key", async () => {
-    // Frozen key for the fixture above. Built-in AI entries are keyed by model
-    // and reasoning level since v127, so the tier-keyed ones before it were
-    // left behind once; this guards the key from moving again by accident.
-    const existingKey = "c6b1e988580359a534bd38fa4c786a83a3cb748810096fc1dc94bb953e2929af"
+    const existingKey = Sha256Hex(
+      Sha256Hex(request.transcript),
+      request.targetLanguage,
+      "1",
+      getProviderCacheIdentity(providerRef),
+    )
     mocks.get.mockImplementation(async (key) =>
       key === existingKey ? { summary: "Existing summary" } : undefined,
     )

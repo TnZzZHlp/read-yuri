@@ -5,39 +5,6 @@ import {
   sanitizeAnkiFieldNames,
   textToAnkiHtml,
 } from "../anki/note-type"
-import { appendWordsToNotepadContent, formatNotepadChapterDate } from "../maimemo/notepad"
-
-describe("notepad content", () => {
-  it("names the chapter by the local date", () => {
-    expect(formatNotepadChapterDate(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05")
-  })
-
-  it("adds a day's chapter at the end when there is none", () => {
-    expect(appendWordsToNotepadContent("# 2026-12-13\napple\n\n", ["pear"], "2026-12-14")).toBe(
-      "# 2026-12-13\napple\n# 2026-12-14\npear",
-    )
-  })
-
-  it("adds to the end of the day's chapter where it already is", () => {
-    expect(
-      appendWordsToNotepadContent(
-        "# 2026-12-14\napple\n\n# Other\nkiwi",
-        ["pear", "plum"],
-        "2026-12-14",
-      ),
-    ).toBe("# 2026-12-14\napple\npear\nplum\n\n# Other\nkiwi")
-  })
-
-  it("adds bare words to a notepad in text mode, where a # line is no chapter", () => {
-    expect(appendWordsToNotepadContent("apple banana", ["pear"], "2026-12-14")).toBe(
-      "apple banana\npear",
-    )
-  })
-
-  it("starts an empty notepad in chapter mode", () => {
-    expect(appendWordsToNotepadContent("", ["pear"], "2026-12-14")).toBe("# 2026-12-14\npear")
-  })
-})
 
 describe("anki note type", () => {
   it("makes field names Anki takes, apart even ignoring case", () => {

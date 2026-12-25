@@ -28,7 +28,6 @@ import { useRef, useState } from "react"
 import { Button } from "@/components/ui/base-ui/button"
 import { toastManager } from "@/components/ui/base-ui/toast"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
-import { authClient } from "@/utils/auth/auth-client"
 import { saveChatImages } from "@/utils/chat/image-store"
 import { clipHighlights } from "@/utils/chat/page-context"
 import { chatPageKind, pickChatSuggestions } from "@/utils/chat/suggestions"
@@ -47,7 +46,6 @@ import { ChatComposer } from "./chat-composer"
 import { ChatHistory } from "./chat-history"
 import { ImageDropOverlay } from "./chat-images"
 import { ChatMessages } from "./chat-messages"
-import { ChatReviewSummary } from "./review-summary"
 import { ChatTurnError, portChatTransport } from "./transport"
 import { usePageState } from "./use-active-page"
 import {
@@ -150,7 +148,7 @@ function ChatSession({
   chatId,
   snapshot,
   page,
-  shown,
+  shown: _shown,
   onNewChat,
 }: {
   chatId: string
@@ -167,9 +165,6 @@ function ChatSession({
     selection: pageSelection,
     highlights: pageHighlights,
   } = usePageState(page, host.readPageState)
-  const { data: session } = authClient.useSession()
-  // A selection goes with one message: once sent or taken off, it stays off
-  // until the user selects something else.
   const [usedSelection, setUsedSelection] = useState("")
   const selection = pageSelection === usedSelection ? "" : pageSelection
   // So do the page's highlights, until one is annotated or removed. One the
@@ -411,10 +406,9 @@ function ChatSession({
             page: attachedPage && readable ? chatPageKind(attachedPage.url) : null,
             selection,
             highlights: highlights.length,
-            signedIn: Boolean(session?.user),
+            signedIn: false,
           })}
           onPick={(text) => void send(text)}
-          summary={<ChatReviewSummary shown={shown} />}
         />
       ) : (
         <ChatMessages

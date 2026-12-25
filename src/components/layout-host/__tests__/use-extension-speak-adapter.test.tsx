@@ -120,7 +120,7 @@ describe("useExtensionSpeakAdapter", () => {
 
   // A run the toast starts would play while its trigger shows idle: the layout
   // tracks only the runs it starts, so the trigger reads again after the switch.
-  it("asks the toast's Read Frog voice switch not to read the text again", async () => {
+  it("asks the toast's Read Yuri voice switch not to read the text again", async () => {
     expect((await play("hello"))?.readAgainOnSwitch).toBe(false)
   })
 

@@ -239,7 +239,7 @@ export interface ChatToolSummary {
 
 export interface ChatToolCatalog {
   tools: ChatToolSummary[]
-  /** Whether the notebook tools could not be listed: Read Frog's API did not answer. */
+  /** Whether the notebook tools could not be listed: Read Yuri's API did not answer. */
   notebooksUnreachable: boolean
 }
 

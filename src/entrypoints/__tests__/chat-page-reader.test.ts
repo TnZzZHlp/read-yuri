@@ -211,10 +211,10 @@ describe("the chat page reader", () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.stubGlobal("IntersectionObserver", MockIntersectionObserver)
-    delete window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
+    delete window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
     mountArticle()
     // As the content runtime's host part leaves it (bootstrapHostContent).
-    window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = restoreSource
+    window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = restoreSource
 
     mockSendMessage.mockResolvedValue(undefined)
     mockTranslateTextForPage.mockImplementation(async (source: string) => toChinese(source))
@@ -318,7 +318,7 @@ describe("the chat page reader", () => {
     const manager = await translatePage("bilingual")
     try {
       // A page translated by a version from before this one has the wrappers and no restore.
-      delete window.__READ_FROG_RESTORE_SOURCE_IN_COPY__
+      delete window.__READ_YURI_RESTORE_SOURCE_IN_COPY__
 
       expect(await readPage()).toEqual(untranslated)
     } finally {
@@ -336,7 +336,7 @@ describe("the chat page reader", () => {
       [
         "with no restore to call",
         async () => {
-          delete window.__READ_FROG_RESTORE_SOURCE_IN_COPY__
+          delete window.__READ_YURI_RESTORE_SOURCE_IN_COPY__
         },
       ],
       [
@@ -344,7 +344,7 @@ describe("the chat page reader", () => {
         async () => {
           vi.resetModules()
           const started = await import("@/utils/host/translate/dom/translation-cleanup")
-          window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = started.restoreSourceInCopy
+          window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = started.restoreSourceInCopy
         },
       ],
     ])("reads the translation of a paragraph whose own text is gone, %s", async (_name, lose) => {

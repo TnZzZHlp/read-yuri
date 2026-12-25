@@ -268,7 +268,7 @@ export function StyleView() {
           onChange={(v) => updateStyle({ container: { backgroundOpacity: v } })}
         />
         <SwitchSettingRow
-          id="read-frog-subtitles-keep-still"
+          id="read-yuri-subtitles-keep-still"
           label={i18n.t("options.videoSubtitles.style.keepStillWhenControlsAppear")}
           checked={keepStillWhenControlsAppear}
           onCheckedChange={(checked) => updateStyle({ keepStillWhenControlsAppear: checked })}

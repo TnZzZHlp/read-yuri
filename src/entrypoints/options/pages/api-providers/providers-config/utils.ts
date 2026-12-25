@@ -1,6 +1,6 @@
 import type { APIProviderConfig, APIProviderTypes } from "@read-frog/providers"
 import type { Config } from "@/types/config/config"
-import { DEFAULT_PROVIDER_CONFIG } from "@read-frog/providers"
+import { DEFAULT_PROVIDER_CONFIG, isLLMProviderConfig } from "@read-frog/providers"
 import { getDefaultProviderDescription, getProviderItemName } from "@/utils/constants/providers"
 import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { getUniqueName } from "@/utils/name"
@@ -15,12 +15,24 @@ export async function addProvider(
   const providerName = getUniqueName(getProviderItemName(providerType), existingNames)
 
   const description = getDefaultProviderDescription(providerType)
+  const baseConfig = structuredClone(DEFAULT_PROVIDER_CONFIG[providerType])
   const newProvider: APIProviderConfig = {
-    ...structuredClone(DEFAULT_PROVIDER_CONFIG[providerType]),
+    ...baseConfig,
     ...(description ? { description } : {}),
+    ...(isLLMProviderConfig(baseConfig)
+      ? {
+          model: {
+            ...baseConfig.model,
+            isCustomModel: true,
+            customModel: null,
+          },
+        }
+      : {}),
+    ...(providerType === "openai-compatible" ? { baseURL: "" } : {}),
+    ...(providerType === "open-responses" ? { url: "" } : {}),
     id: getRandomUUID(),
     name: providerName,
-  }
+  } as APIProviderConfig
 
   const updatedProviders = [...providersConfig, newProvider]
   await setProvidersConfig(updatedProviders)

@@ -15,7 +15,7 @@ import { i18n } from "@/utils/i18n"
 import { resolveCardTextLanguage } from "@/utils/read-aloud/language"
 
 // Text-to-speech for the `[data-speak]` triggers of one rendered layout,
-// through the extension's read-aloud (Edge TTS, or the Read Frog voice). One
+// through the extension's read-aloud (Edge TTS, or the Read Yuri voice). One
 // useTextToSpeech instance serves every trigger of the layout, so starting a
 // trigger stops the previous one. A trigger whose language the layout names
 // (`data-speak-lang`, or a `lang` around it) reads in that language's voice;
@@ -159,7 +159,7 @@ export function useExtensionSpeakAdapter({
           language: () => resolve(text, lang),
           quiet: isAutoplay,
           // The layout shows a trigger's state only for runs it starts here:
-          // after the switch to the Read Frog voice, the trigger reads again.
+          // after the switch to the Read Yuri voice, the trigger reads again.
           readAgainOnSwitch: false,
         }).finally(() => {
           signal.removeEventListener("abort", forget)

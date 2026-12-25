@@ -3,7 +3,7 @@ import { IconCheck, IconLock, IconLockOpen, IconX } from "@tabler/icons-react"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect, useEffectEvent, useRef, useState } from "react"
 import { browser } from "#imports"
-import readFrogLogo from "@/assets/icons/read-frog.png?url&no-inline"
+import readYuriLogo from "@/assets/icons/read-yuri.png?url&no-inline"
 import { addSitePattern, HideMenuItems } from "@/components/hide-menu-items"
 import {
   DropdownMenu,
@@ -35,7 +35,7 @@ import { SettingsButton } from "./settings-popover"
 import { ToolkitButton } from "./toolkit"
 import { useFloatingButtonTools } from "./use-floating-button-tools"
 
-const readFrogLogoUrl = new URL(readFrogLogo, browser.runtime.getURL("/")).href
+const readYuriLogoUrl = new URL(readYuriLogo, browser.runtime.getURL("/")).href
 const LONG_PRESS_DELAY_MS = 350
 const DRAG_START_DISTANCE_PX = 6
 const MIN_FLOATING_CONTAINER_TOP_PX = 30
@@ -548,7 +548,7 @@ export default function FloatingButton() {
             onPointerCancel={handlePointerCancel}
           >
             <img
-              src={readFrogLogoUrl}
+              src={readYuriLogoUrl}
               alt={APP_NAME}
               className={cn(
                 "h-8 w-8 rounded-full",

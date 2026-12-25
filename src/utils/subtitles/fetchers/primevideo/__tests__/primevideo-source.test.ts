@@ -71,7 +71,7 @@ describe("primeVideoTrackSource", () => {
   it("keys the track by the title the page script marked on the open player's video", () => {
     expect(primeVideoTrackSource.currentKey()).toBeNull()
 
-    document.body.innerHTML = `<div id="dv-web-player"><video data-read-frog-title-id="amzn1.dv.gti.1"></video></div>`
+    document.body.innerHTML = `<div id="dv-web-player"><video data-read-yuri-title-id="amzn1.dv.gti.1"></video></div>`
     const rects = vi.spyOn(HTMLVideoElement.prototype, "getClientRects")
     rects.mockReturnValue([new DOMRect(0, 0, 1707, 847)] as unknown as DOMRectList)
     expect(primeVideoTrackSource.currentKey()).toBe("amzn1.dv.gti.1")

@@ -2,7 +2,7 @@ import type { SidePanelToolOpenVia } from "@/types/analytics"
 import type { Config } from "@/types/config/config"
 import { isFeatureOn } from "@/utils/features"
 
-export type SidePanelToolId = "chat" | "translate" | "review"
+export type SidePanelToolId = "chat" | "translate"
 
 /**
  * A tool the panel was asked to show, and what asked: a shortcut, or for Chat a follow-up or
@@ -16,14 +16,13 @@ export interface SidePanelToolRequest {
 export interface SidePanelTool {
   id: SidePanelToolId
   icon: string
-  label: "sidePanel.tools.chat" | "sidePanel.tools.translate" | "sidePanel.tools.review"
+  label: "sidePanel.tools.chat" | "sidePanel.tools.translate"
 }
 
 /** The rail, top to bottom. */
 export const SIDE_PANEL_TOOLS = [
   { id: "chat", icon: "tabler:message-circle", label: "sidePanel.tools.chat" },
   { id: "translate", icon: "tabler:language-hiragana", label: "sidePanel.tools.translate" },
-  { id: "review", icon: "tabler:cards", label: "sidePanel.tools.review" },
 ] as const satisfies readonly SidePanelTool[]
 
 /** The tool the panel opens on. */

@@ -1,7 +1,6 @@
 import type {
   AnalyticsFeature,
   BuiltInAiPromptActionEventProperties,
-  BuiltInAiPromptEvent,
   BuiltInAiPromptShownEventProperties,
   DifficultWordsLevelEvent,
   FeatureUsageContext,
@@ -10,11 +9,6 @@ import type {
   SurfaceByFeature,
 } from "@/types/analytics"
 import { classifyFailureReason } from "@/utils/analytics-failure-reason"
-import {
-  ANALYTICS_BUILT_IN_AI_PROMPT_ACTION_EVENT,
-  ANALYTICS_BUILT_IN_AI_PROMPT_SHOWN_EVENT,
-  ANALYTICS_FEATURE_USED_EVENT,
-} from "@/utils/constants/analytics"
 import { createLogger } from "@/utils/logging/logger"
 import { sendMessage } from "@/utils/message"
 
@@ -60,7 +54,7 @@ export async function trackFeatureUsed(input: FeatureUsedEventInput): Promise<vo
   try {
     await sendMessage("trackFeatureUsedEvent", buildFeatureUsedEventProperties(input))
   } catch (error) {
-    log.warn(`Failed to track ${ANALYTICS_FEATURE_USED_EVENT}`, { error })
+    log.warn("Failed to track feature_used", { error })
   }
 }
 
@@ -85,53 +79,20 @@ export async function trackFeatureAttempt<T>(
   }
 }
 
-async function trackBuiltInAiPromptEvent(event: BuiltInAiPromptEvent): Promise<void> {
-  try {
-    await sendMessage("trackBuiltInAiPromptEvent", event)
-  } catch (error) {
-    log.warn(`Failed to track ${event.event}`, { error })
-  }
-}
-
-/** Once per prompt: how many people hit the wall, by feature, and how it was put to them. */
 export function trackBuiltInAiPromptShown(
-  properties: BuiltInAiPromptShownEventProperties,
+  _properties: BuiltInAiPromptShownEventProperties,
 ): Promise<void> {
-  return trackBuiltInAiPromptEvent({ event: ANALYTICS_BUILT_IN_AI_PROMPT_SHOWN_EVENT, properties })
+  return Promise.resolve()
 }
 
-/**
- * What they did about it: upgrade, buy a credit pack, log in, switch to machine translation,
- * or close it.
- */
 export function trackBuiltInAiPromptAction(
-  properties: BuiltInAiPromptActionEventProperties,
+  _properties: BuiltInAiPromptActionEventProperties,
 ): Promise<void> {
-  return trackBuiltInAiPromptEvent({ event: ANALYTICS_BUILT_IN_AI_PROMPT_ACTION_EVENT, properties })
+  return Promise.resolve()
 }
 
-/**
- * A side panel review event, sent to the background, which owns the capture. The background drops
- * a second `chat_review_summary_shown` on the same day.
- */
-export async function trackSidePanelEvent(event: SidePanelAnalyticsEvent): Promise<void> {
-  try {
-    await sendMessage("trackSidePanelEvent", event)
-  } catch (error) {
-    log.warn(`Failed to track ${event.event}`, { error })
-  }
-}
+export async function trackSidePanelEvent(_event: SidePanelAnalyticsEvent): Promise<void> {}
 
-/**
- * A difficult-words level picker event, sent to the background, which owns the capture and
- * drops a repeat of the same event for the same language on the same day.
- */
 export async function trackDifficultWordsLevelEvent(
-  event: DifficultWordsLevelEvent,
-): Promise<void> {
-  try {
-    await sendMessage("trackDifficultWordsLevelEvent", event)
-  } catch (error) {
-    log.warn(`Failed to track ${event.event}`, { error })
-  }
-}
+  _event: DifficultWordsLevelEvent,
+): Promise<void> {}

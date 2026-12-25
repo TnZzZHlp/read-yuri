@@ -1,6 +1,6 @@
 import type { NoteOriginInput } from "@read-frog/definitions"
 import type { NoteSuggestionFeature, NoteSuggestionSessionResult } from "./use-note-suggestion"
-import type { SaveToNotebaseOutcome } from "@/components/custom-action/use-save-to-notebase"
+import type { SaveToNotebaseOutcome } from "@/components/custom-action/use-save-note"
 import type { SurfaceByFeature } from "@/types/analytics"
 import type { SaveDestination } from "@/types/config/connected-apps"
 import type { NoteSuggestionNoteRecord } from "@/utils/note-suggestion/types"
@@ -20,15 +20,18 @@ import {
 import { Label } from "@/components/ui/base-ui/label"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { toastManager } from "@/components/ui/base-ui/toast"
-import { useConnectedAppStates } from "@/hooks/use-maimemo-connected"
 import { configAtom, writeConfigAtom } from "@/utils/atoms/config"
-import { getEffectiveSaveDestination } from "@/utils/connected-apps/action-settings"
 import { findSelectionToolbarAction } from "@/utils/custom-actions"
 import { isFeatureSwitchOn, setFeatureOn } from "@/utils/features"
 import { i18n } from "@/utils/i18n"
 import { trackNoteSuggestionEvent } from "@/utils/note-suggestion/analytics"
-import { getOutputSchemaFingerprint } from "@/utils/notebase/pending-save"
 import { cn } from "@/utils/styles/utils"
+
+function getOutputSchemaFingerprint(
+  outputSchema: { id: string; name: string; type: string }[],
+): string {
+  return JSON.stringify(outputSchema.map(({ id, name, type }) => ({ id, name, type })))
+}
 
 function formatNoteValue(value: string | number | null): string | null {
   if (value === null) {
@@ -104,19 +107,7 @@ export function NoteSuggestionCard({
   const { selectionToolbar } = config
   const { save, isSaving, savingTo } = useSaveNote()
   const [saveState, setSaveState] = useState<"idle" | "saved" | "stale">("idle")
-  // Where Save sends the notes: the action's default destination, as its own
-  // save button. Kept from the save once it is done.
-  const liveDestinationAction = findSelectionToolbarAction(selectionToolbar, actionSnapshot.id)
-  // Maimemo's connection is the account's, asked only when it is the default;
-  // until the answer, the default is taken at its word.
-  const defaultsToMaimemo = liveDestinationAction?.saveDestination === "maimemo"
-  const connected = useConnectedAppStates({
-    enabled: defaultsToMaimemo,
-    maimemoWhileUnknown: defaultsToMaimemo,
-  })
-  const defaultDestination: SaveDestination = liveDestinationAction
-    ? getEffectiveSaveDestination(connected, liveDestinationAction)
-    : "notebase"
+  const defaultDestination: SaveDestination = "anki"
   const [savedDestination, setSavedDestination] = useState<SaveDestination | null>(null)
   const destination = savedDestination ?? defaultDestination
   // Save re-enables after a failed save or a dismissed dialog; a retry is not

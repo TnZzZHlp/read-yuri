@@ -1,6 +1,4 @@
-import type { Config } from "@/types/config/config"
 import { describe, expect, it } from "vitest"
-import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { isSiteIntroPage, matchSiteIntro } from "../registry"
 
 const copyFor = (hostname: string) => matchSiteIntro(hostname)?.copy
@@ -87,7 +85,7 @@ describe("matchSiteIntro", () => {
     "www.goodreads.com",
     // A translation site: no card on those.
     "fanyi.youdao.com",
-    // Other AI chats: Read Frog is in no directory of theirs.
+    // Other AI chats: Read Yuri is in no directory of theirs.
     "gemini.google.com",
     "chat.deepseek.com",
     "www.google.com",
@@ -138,33 +136,6 @@ describe("matchSiteIntro", () => {
     expect(ebook.pathname).toBe("/epub-reader")
     expect(ebook.searchParams.get("from")).toBe("site_intro_ebook")
   })
-
-  it("skips the dictionary card for someone who already saves to a notebase", () => {
-    const intro = matchSiteIntro("dictionary.cambridge.org")!
-    const connection = {
-      notebaseId: "nb-1",
-      notebaseNameSnapshot: "Words",
-      connectedAccount: { id: "u-1", name: "Reader", email: "reader@example.com" },
-      mappings: [],
-    }
-    const { selectionToolbar } = DEFAULT_CONFIG
-    const withBuiltIn: Config = {
-      ...DEFAULT_CONFIG,
-      selectionToolbar: {
-        ...selectionToolbar,
-        builtInActions: {
-          ...selectionToolbar.builtInActions,
-          dictionary: {
-            ...selectionToolbar.builtInActions.dictionary,
-            notebaseConnection: connection,
-          },
-        },
-      },
-    }
-
-    expect(intro.isKnown?.(DEFAULT_CONFIG)).toBe(false)
-    expect(intro.isKnown?.(withBuiltIn)).toBe(true)
-  })
 })
 
 describe("isSiteIntroPage", () => {
@@ -196,7 +167,7 @@ describe("isSiteIntroPage", () => {
     },
   )
 
-  it.each(["/login", "/", "/directory/read-frog", "/settings/profile", "/code", "/share/6a1f0c2e"])(
+  it.each(["/login", "/", "/directory/read-yuri", "/settings/profile", "/code", "/share/6a1f0c2e"])(
     "leaves Claude's %s alone",
     (pathname) => {
       expect(isSiteIntroPage(claude, pathname)).toBe(false)

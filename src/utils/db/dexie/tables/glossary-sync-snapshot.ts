@@ -43,6 +43,18 @@ export default class GlossarySyncSnapshot extends Entity {
   source?: "sync" | "import"
 
   /**
+   * Unique identifier of the sync operation that wrote this `undo` row, so an
+   * older toast from one sync backend (e.g. WebDAV) cannot restore a newer
+   * snapshot from another backend (e.g. Google Drive).
+   */
+  undoId?: string
+
+  /**
+   * Which sync base row (`base` vs `webdav-base`) belongs to this `undo` row.
+   */
+  baseId?: string
+
+  /**
    * On an `undo` row, a `fingerprint()` of the rows the operation LEFT behind.
    *
    * Undo replaces both tables wholesale, so it is only safe while they still
@@ -61,4 +73,5 @@ export default class GlossarySyncSnapshot extends Entity {
 }
 
 export const GLOSSARY_SYNC_BASE_ID = "base"
+export const GLOSSARY_WEBDAV_SYNC_BASE_ID = "webdav-base"
 export const GLOSSARY_SYNC_UNDO_ID = "undo"

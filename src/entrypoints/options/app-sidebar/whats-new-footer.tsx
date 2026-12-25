@@ -13,7 +13,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/base-ui/popover"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/base-ui/sidebar"
-import { useResolvedAccountPlan } from "@/components/user-account-menu/shared"
 import { env } from "@/env"
 import { useLatestBlogPostQuery } from "@/hooks/use-latest-blog-post-query"
 import {
@@ -23,15 +22,10 @@ import {
   saveLastViewedBlogDate,
 } from "@/utils/blog"
 import { i18n } from "@/utils/i18n"
-import { useGiftDialogHoldsWhatsNew } from "../pages/gift/use-gift-status"
 
 export function WhatsNewFooter() {
   const queryClient = useQueryClient()
-  // The post the card is open on, not a boolean: when the plan changes, a different post
-  // starts closed and has to pass the checks below to open by itself.
   const [openPostKey, setOpenPostKey] = useState<string | null>(null)
-  const plan = useResolvedAccountPlan()
-  const giftDialogHolds = useGiftDialogHoldsWhatsNew()
 
   const { data: lastViewedDate, isFetched: isLastViewedDateFetched } = useQuery({
     queryKey: ["last-viewed-blog-date"],
@@ -75,19 +69,11 @@ export function WhatsNewFooter() {
     setOpenPostKey(postKey)
   })
   const lastViewedDateTimestamp = lastViewedDate?.getTime() ?? null
-  // Pro and Ultra already pay, so a sale must not pop open on them; the post
-  // stays one click away behind What's New. Hold off until the plan is known,
-  // or a paid account would see the sale flash open while billing loads.
-  const holdsPromotionBack =
-    latestBlogPost?.type === "promotion" &&
-    (plan === undefined || plan === "pro" || plan === "ultra")
-  // The gift dialog opens once ever; when it does, What's New waits for the next visit
-  // rather than stacking on it, and it holds off until the gift status says.
+  const holdsPromotionBack = latestBlogPost?.type === "promotion"
   const shouldAutoOpenPopover =
     isLastViewedDateFetched &&
     isLatestBlogPostFetched &&
     !holdsPromotionBack &&
-    !giftDialogHolds &&
     hasNewBlogPost(lastViewedDate ?? null, latestBlogPostDate)
 
   useEffect(() => {

@@ -315,8 +315,8 @@ describe("includeSelectors whitelist", () => {
       <article data-testid="tweet">
         <div data-testid="User-Name" id="user-name">
           <div class="css-175oi2r">
-            <span id="display-name" style="-webkit-line-clamp: 1">Read Frog</span>
-            <span id="handle">@read_frog</span>
+            <span id="display-name" style="-webkit-line-clamp: 1">Read Yuri</span>
+            <span id="handle">@read_yuri</span>
           </div>
         </div>
         <div data-testid="tweetText" id="tweet-text">

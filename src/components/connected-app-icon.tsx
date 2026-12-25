@@ -1,17 +1,17 @@
 import type { SaveDestination } from "@/types/config/connected-apps"
 import ankiIcon from "@/assets/connected-apps/anki.png?url&no-inline"
 import maimemoIcon from "@/assets/connected-apps/maimemo.png?url&no-inline"
-import readFrogIcon from "@/assets/icons/read-frog.png?url&no-inline"
+import readYuriIcon from "@/assets/icons/read-yuri.png?url&no-inline"
 import { normalizeLogoUrl } from "@/components/provider-icon"
 import { cn } from "@/utils/styles/utils"
 
 const DESTINATION_ICONS = {
-  notebase: readFrogIcon,
+  notebase: readYuriIcon,
   anki: ankiIcon,
   maimemo: maimemoIcon,
 } as const
 
-/** A destination's icon: Read Frog's for the Notebase, and each app's own. */
+/** A destination's icon: Read Yuri's for the Notebase, and each app's own. */
 export function SaveDestinationIcon({
   destination,
   className,

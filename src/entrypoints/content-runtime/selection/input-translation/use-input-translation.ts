@@ -3,8 +3,7 @@ import type { HotkeyChord } from "@tanstack/hotkeys"
 import type { InputTranslationHotkey } from "@/utils/constants/input-translation"
 import { matchesKeyboardEvent } from "@tanstack/hotkeys"
 import { useAtomValue } from "jotai"
-import { createElement, useCallback, useEffect, useRef } from "react"
-import { BuiltInAiErrorToastDescription } from "@/components/built-in-ai-request-id"
+import { useCallback, useEffect, useRef } from "react"
 import { toastManager } from "@/components/ui/base-ui/toast"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureUsed } from "@/utils/analytics"
@@ -12,15 +11,11 @@ import { classifyFailureReason } from "@/utils/analytics-failure-reason"
 import { classifyResolvedProvider, UNKNOWN_FEATURE_PROVIDER } from "@/utils/analytics-provider"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { INPUT_REPLACE_REQUEST_TYPE } from "@/utils/constants/input-injector"
-import { promptForBuiltInAiRefusal } from "@/utils/content-runtime/built-in-ai-prompt"
 import { getDeepActiveElement } from "@/utils/dom/active-element"
 import { toastProviderNeedsReselect } from "@/utils/host/translate/translate-text"
 import { translateTextForInput } from "@/utils/host/translate/translate-variants"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
-import { getBuiltInAiRequestId } from "@/utils/hosted-ai/request-id"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
-import { HostedAiProviderUnavailableError } from "@/utils/providers/provider-ref"
 import {
   isUsableProviderRef,
   resolveProviderRefForCapability,
@@ -32,10 +27,8 @@ const log = createLogger("selection/input-translation")
 
 const SPACE_KEY = " "
 const TRIGGER_COUNT = 3
-const LAST_CYCLE_SWAPPED_KEY = "read-frog-input-translation-last-cycle-swapped"
-const SPINNER_ID = "read-frog-input-translation-spinner"
-/** Hammering the hotkey must stack one toast, not one per attempt. */
-const HOSTED_UNAVAILABLE_TOAST_ID = "input-translation-hosted-unavailable"
+const LAST_CYCLE_SWAPPED_KEY = "read-yuri-input-translation-last-cycle-swapped"
+const SPINNER_ID = "read-yuri-input-translation-spinner"
 const FAILED_TOAST_ID = "input-translation-failed"
 
 function getLastCycleSwapped(): boolean {
@@ -156,28 +149,13 @@ function setTextWithUndo(
  * does a Built-in AI call that failed, with its request id for the user to report it by.
  */
 async function reportInputTranslationFailure(error: unknown): Promise<void> {
-  const prompted = await promptForBuiltInAiRefusal(error, {
-    feature: "inputTranslation",
-    analyticsFeature: ANALYTICS_FEATURE.INPUT_TRANSLATION,
-    trigger: "user",
-  })
-  if (prompted) {
-    return
-  }
   const message = error instanceof Error ? error.message : String(error)
-  if (error instanceof HostedAiProviderUnavailableError || getBuiltInAiRefusalKind(error)) {
-    toastManager.add({ type: "error", title: message, id: HOSTED_UNAVAILABLE_TOAST_ID })
-    return
-  }
-  const requestId = getBuiltInAiRequestId(error)
-  if (requestId) {
-    toastManager.add({
-      type: "error",
-      title: i18n.t("translation.inputTranslationFailed"),
-      description: createElement(BuiltInAiErrorToastDescription, { message, requestId }),
-      id: FAILED_TOAST_ID,
-    })
-  }
+  toastManager.add({
+    type: "error",
+    title: i18n.t("translation.inputTranslationFailed"),
+    description: message,
+    id: FAILED_TOAST_ID,
+  })
 }
 
 /**
@@ -352,7 +330,7 @@ export function useInputTranslation() {
         if (!matchesKeyboardEvent(event, customShortcut)) return
         const field = getFocusedField()
         if (!field) return
-        // Kept from the page, as Read Frog's other shortcuts are, and from the field: on a
+        // Kept from the page, as Read Yuri's other shortcuts are, and from the field: on a
         // Mac, Option with a letter types a character. A held key's repeats are kept too,
         // but translate nothing.
         event.preventDefault()

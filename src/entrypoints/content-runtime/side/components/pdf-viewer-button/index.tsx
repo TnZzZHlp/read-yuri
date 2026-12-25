@@ -6,7 +6,7 @@ import { IconLoader2, IconX } from "@tabler/icons-react"
 import { useAtomValue } from "jotai"
 import { useRef, useState } from "react"
 import { browser } from "#imports"
-import readFrogLogo from "@/assets/icons/read-frog.png?url&no-inline"
+import readYuriLogo from "@/assets/icons/read-yuri.png?url&no-inline"
 import { anchoredToastManager } from "@/components/ui/base-ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/base-ui/tooltip"
 import { env } from "@/env"
@@ -29,7 +29,7 @@ import {
   PDF_VIEWER_BUTTON_TRANSLATE_CLASS_NAME,
 } from "./look"
 
-const readFrogLogoUrl = new URL(readFrogLogo, browser.runtime.getURL("/")).href
+const readYuriLogoUrl = new URL(readYuriLogo, browser.runtime.getURL("/")).href
 const FAILURE_TOAST_ID = "pdf-viewer-button-failure"
 const FAILURE_TOAST_TIMEOUT_MS = 10_000
 /**
@@ -210,7 +210,7 @@ export default function PdfViewerButton() {
           "translate",
           PDF_VIEWER_BUTTON_TRANSLATE_CLASS_NAME,
           <>
-            <img src={readFrogLogoUrl} alt="" className="size-5 rounded-full" />
+            <img src={readYuriLogoUrl} alt="" className="size-5 rounded-full" />
             {i18n.t("pdfViewerButton.translate")}
           </>,
           i18n.t("pdfViewerButton.translateHint"),

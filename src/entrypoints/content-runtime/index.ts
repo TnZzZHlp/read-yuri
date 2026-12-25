@@ -26,9 +26,9 @@ const LOAD_PART: Record<ContentRuntimePart, () => Promise<RunPart>> = {
 }
 
 function isPartRunning(part: ContentRuntimePart) {
-  if (part === "host") return window.__READ_FROG_HOST_INJECTED__ === true
-  if (part === "selection") return window.__READ_FROG_SELECTION_INJECTED__ === true
-  if (part === "subtitles") return window.__READ_FROG_SUBTITLES_INJECTED__ === true
+  if (part === "host") return window.__READ_YURI_HOST_INJECTED__ === true
+  if (part === "selection") return window.__READ_YURI_SELECTION_INJECTED__ === true
+  if (part === "subtitles") return window.__READ_YURI_SUBTITLES_INJECTED__ === true
   return false
 }
 

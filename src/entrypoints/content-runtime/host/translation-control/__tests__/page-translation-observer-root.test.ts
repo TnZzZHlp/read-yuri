@@ -31,7 +31,7 @@ vi.mock("@/utils/host/dom/filter", () => ({
   isWalkBlockedElement: vi.fn<(...args: any[]) => any>().mockReturnValue(false),
   isHTMLElement: (node: unknown) => node instanceof HTMLElement,
   isTranslatedWrapperNode: (node: unknown) =>
-    node instanceof HTMLElement && node.classList.contains("read-frog-translated-content-wrapper"),
+    node instanceof HTMLElement && node.classList.contains("read-yuri-translated-content-wrapper"),
 }))
 
 vi.mock("@/utils/host/dom/find", () => ({

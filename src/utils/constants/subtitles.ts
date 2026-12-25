@@ -49,20 +49,20 @@ export const SEEK_SETTLE_MS = 200
 export const PLAY_RETRY_SETTLE_MS = 500
 
 // DOM IDs
-export const READ_FROG_SUBTITLES_UI_HOST_ID = "read-frog-subtitles-ui-host"
-export const TRANSLATE_BUTTON_CONTAINER_ID = "read-frog-subtitles-translate-button-container"
-export const SUBTITLES_SIDEBAR_HOST_ID = "read-frog-subtitles-sidebar-host"
-export const HIDE_NATIVE_CAPTIONS_STYLE_ID = "read-frog-hide-native-captions"
+export const READ_YURI_SUBTITLES_UI_HOST_ID = "read-yuri-subtitles-ui-host"
+export const TRANSLATE_BUTTON_CONTAINER_ID = "read-yuri-subtitles-translate-button-container"
+export const SUBTITLES_SIDEBAR_HOST_ID = "read-yuri-subtitles-sidebar-host"
+export const HIDE_NATIVE_CAPTIONS_STYLE_ID = "read-yuri-hide-native-captions"
 
 export const DEFAULT_SUBTITLES_UI_Z_INDEX = 60
 
 // Class names
-export const SUBTITLES_VIEW_CLASS = "read-frog-subtitles-view"
+export const SUBTITLES_VIEW_CLASS = "read-yuri-subtitles-view"
 // The box the two subtitle lines sit in. Everything else about it is Tailwind utilities, but
 // custom CSS needs a name it can hold on to, so this one is part of the public contract.
-export const SUBTITLES_BOX_CLASS = "read-frog-subtitles-box"
-export const STATE_MESSAGE_CLASS = "read-frog-subtitles-state-message"
-export const TRANSLATE_BUTTON_CLASS = "read-frog-subtitles-translate-button"
+export const SUBTITLES_BOX_CLASS = "read-yuri-subtitles-box"
+export const STATE_MESSAGE_CLASS = "read-yuri-subtitles-state-message"
+export const TRANSLATE_BUTTON_CLASS = "read-yuri-subtitles-translate-button"
 
 // YouTube specific
 export const YOUTUBE_WATCH_URL_PATTERN = "youtube.com/watch"
@@ -72,17 +72,17 @@ export const YOUTUBE_LIVE_PATH_PATTERN = /\/live\/[^/?]+/
 export const YOUTUBE_NAVIGATE_START_EVENT = "yt-navigate-start"
 export const YOUTUBE_NAVIGATE_FINISH_EVENT = "yt-navigate-finish"
 export const YOUTUBE_NATIVE_SUBTITLES_CLASS = ".ytp-caption-window-container"
-export const PLAYER_DATA_REQUEST_TYPE = "READ_FROG_GET_PLAYER_DATA"
-export const PLAYER_DATA_RESPONSE_TYPE = "READ_FROG_PLAYER_DATA"
+export const PLAYER_DATA_REQUEST_TYPE = "READ_YURI_GET_PLAYER_DATA"
+export const PLAYER_DATA_RESPONSE_TYPE = "READ_YURI_PLAYER_DATA"
 // The player is on the requested video but has not received its player response yet.
 export const PLAYER_RESPONSE_PENDING_ERROR = "PLAYER_RESPONSE_PENDING"
-export const WAIT_TIMEDTEXT_REQUEST_TYPE = "READ_FROG_WAIT_TIMEDTEXT"
-export const WAIT_TIMEDTEXT_RESPONSE_TYPE = "READ_FROG_TIMEDTEXT_READY"
+export const WAIT_TIMEDTEXT_REQUEST_TYPE = "READ_YURI_WAIT_TIMEDTEXT"
+export const WAIT_TIMEDTEXT_RESPONSE_TYPE = "READ_YURI_TIMEDTEXT_READY"
 export const TIMEDTEXT_WAIT_TIMEOUT_MS = 5000
-export const ENSURE_SUBTITLES_REQUEST_TYPE = "READ_FROG_ENSURE_SUBTITLES"
-export const ENSURE_SUBTITLES_RESPONSE_TYPE = "READ_FROG_ENSURE_SUBTITLES_DONE"
-export const TURN_OFF_SUBTITLES_REQUEST_TYPE = "READ_FROG_TURN_OFF_SUBTITLES"
-export const TURN_OFF_SUBTITLES_RESPONSE_TYPE = "READ_FROG_TURN_OFF_SUBTITLES_DONE"
+export const ENSURE_SUBTITLES_REQUEST_TYPE = "READ_YURI_ENSURE_SUBTITLES"
+export const ENSURE_SUBTITLES_RESPONSE_TYPE = "READ_YURI_ENSURE_SUBTITLES_DONE"
+export const TURN_OFF_SUBTITLES_REQUEST_TYPE = "READ_YURI_TURN_OFF_SUBTITLES"
+export const TURN_OFF_SUBTITLES_RESPONSE_TYPE = "READ_YURI_TURN_OFF_SUBTITLES_DONE"
 export const POST_MESSAGE_TIMEOUT_MS = 6000
 
 // TextTrack mechanism
@@ -91,8 +91,8 @@ export const TEXT_TRACK_CUE_POLL_INTERVAL_MS = 100
 export const TEXT_TRACK_NATIVE_REHIDE_DELAY_MS = 500
 
 // x.com specific
-export const XCOM_PLAYER_CONTAINER_ATTRIBUTE = "data-read-frog-xcom-player-container"
-export const XCOM_CONTROLS_CONTAINER_ATTRIBUTE = "data-read-frog-xcom-controls"
+export const XCOM_PLAYER_CONTAINER_ATTRIBUTE = "data-read-yuri-xcom-player-container"
+export const XCOM_CONTROLS_CONTAINER_ATTRIBUTE = "data-read-yuri-xcom-controls"
 export const XCOM_PLAYER_CONTAINER_SELECTOR = `[${XCOM_PLAYER_CONTAINER_ATTRIBUTE}="true"]`
 export const XCOM_CONTROLS_CONTAINER_SELECTOR = `[${XCOM_CONTROLS_CONTAINER_ATTRIBUTE}="true"]`
 export const XCOM_STATUS_POLL_INTERVAL_MS = 2000
@@ -111,8 +111,8 @@ export const NETFLIX_CONTROLS_SELECTOR = "[data-uia='controls-standard']"
 export const NETFLIX_CONTROLS_GROUP_SELECTOR =
   "div:has(> div > [data-uia='control-audio-subtitle'])"
 export const NETFLIX_NATIVE_SUBTITLES_SELECTOR = ".player-timedtext"
-export const NETFLIX_SUBTITLES_REQUEST_TYPE = "READ_FROG_NETFLIX_SUBTITLES"
-export const NETFLIX_SUBTITLES_RESPONSE_TYPE = "READ_FROG_NETFLIX_SUBTITLES_DONE"
+export const NETFLIX_SUBTITLES_REQUEST_TYPE = "READ_YURI_NETFLIX_SUBTITLES"
+export const NETFLIX_SUBTITLES_RESPONSE_TYPE = "READ_YURI_NETFLIX_SUBTITLES_DONE"
 // The page script answers "state" and "restore" within this, inside POST_MESSAGE_TIMEOUT_MS.
 export const NETFLIX_PAGE_WAIT_TIMEOUT_MS = 5000
 // The page script answers "load" within this one deadline, which covers waiting for the player
@@ -153,16 +153,16 @@ export const PRIME_VIDEO_NATIVE_SUBTITLES_SELECTOR = ".atvwebplayersdk-captions-
 export const PRIME_VIDEO_PLAYBACK_RESOURCES_URL_PATTERN =
   /^https:\/\/[^/]+\/playback\/prs\/GetVodPlaybackResources\?/
 // The page script marks the player's video with the title it plays, which no url names.
-export const PRIME_VIDEO_TITLE_ID_ATTRIBUTE = "data-read-frog-title-id"
-export const PRIME_VIDEO_SUBTITLES_REQUEST_TYPE = "READ_FROG_PRIME_VIDEO_SUBTITLES"
-export const PRIME_VIDEO_SUBTITLES_RESPONSE_TYPE = "READ_FROG_PRIME_VIDEO_SUBTITLES_DONE"
+export const PRIME_VIDEO_TITLE_ID_ATTRIBUTE = "data-read-yuri-title-id"
+export const PRIME_VIDEO_SUBTITLES_REQUEST_TYPE = "READ_YURI_PRIME_VIDEO_SUBTITLES"
+export const PRIME_VIDEO_SUBTITLES_RESPONSE_TYPE = "READ_YURI_PRIME_VIDEO_SUBTITLES_DONE"
 // A title's listed length and its video's may differ by this much and still be the same title.
 export const PRIME_VIDEO_DURATION_TOLERANCE_MS = 1000
 
 // edX specific
 export const EDX_VIDEO_SELECTOR = ".video[data-metadata]"
 export const EDX_HTML5_VIDEO_SELECTOR = ".video-player video"
-export const EDX_ACTIVE_VIDEO_ATTRIBUTE = "data-read-frog-edx-video"
+export const EDX_ACTIVE_VIDEO_ATTRIBUTE = "data-read-yuri-edx-video"
 export const EDX_ACTIVE_VIDEO_SELECTOR = `[${EDX_ACTIVE_VIDEO_ATTRIBUTE}]`
 export const EDX_PLAYER_SELECTOR = `${EDX_ACTIVE_VIDEO_SELECTOR} .video-wrapper`
 export const EDX_CONTROLS_SELECTOR = ".video-controls"
@@ -173,7 +173,7 @@ export const EDX_LAST_LINE_DURATION_MS = 3000
 
 // Coursera specific
 export const COURSERA_PLAYER_SELECTOR = "[data-testid='playerContainer']"
-export const COURSERA_ACTIVE_PLAYER_ATTRIBUTE = "data-read-frog-coursera-player"
+export const COURSERA_ACTIVE_PLAYER_ATTRIBUTE = "data-read-yuri-coursera-player"
 export const COURSERA_ACTIVE_PLAYER_SELECTOR = `[${COURSERA_ACTIVE_PLAYER_ATTRIBUTE}]`
 export const COURSERA_ACTIVE_VIDEO_SELECTOR = `${COURSERA_ACTIVE_PLAYER_SELECTOR} video`
 // How long subtitles stay with a player that has lost its <video>: Coursera takes one out only to
@@ -209,10 +209,10 @@ export const BILIBILI_NATIVE_SUBTITLES_SELECTOR = `.bpx-player-subtitle-wrap${OU
 // The player's own signed request; an unsigned one answers with another video's subtitles.
 export const BILIBILI_PLAYER_INFO_URL_PATTERN =
   /^(?:https:)?\/\/api\.bilibili\.com\/x\/player\/wbi\/v2\?/
-export const BILIBILI_SUBTITLES_REQUEST_TYPE = "READ_FROG_BILIBILI_SUBTITLES"
-export const BILIBILI_SUBTITLES_RESPONSE_TYPE = "READ_FROG_BILIBILI_SUBTITLES_DONE"
-export const BILIBILI_PLAYING_PART_REQUEST_TYPE = "READ_FROG_BILIBILI_PLAYING_PART"
-export const BILIBILI_PLAYING_PART_RESPONSE_TYPE = "READ_FROG_BILIBILI_PLAYING_PART_DONE"
+export const BILIBILI_SUBTITLES_REQUEST_TYPE = "READ_YURI_BILIBILI_SUBTITLES"
+export const BILIBILI_SUBTITLES_RESPONSE_TYPE = "READ_YURI_BILIBILI_SUBTITLES_DONE"
+export const BILIBILI_PLAYING_PART_REQUEST_TYPE = "READ_YURI_BILIBILI_PLAYING_PART"
+export const BILIBILI_PLAYING_PART_RESPONSE_TYPE = "READ_YURI_BILIBILI_PLAYING_PART_DONE"
 // The page script waits this long for the player to reach the part and report its subtitle list.
 export const BILIBILI_PAGE_WAIT_TIMEOUT_MS = 5000
 // A page script injected after the player asked repeats the player's request once, within this.

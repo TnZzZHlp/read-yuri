@@ -1,14 +1,11 @@
 import type { SubtitlesFragment } from "./types"
 import type { BackgroundStreamTextSerializablePayload } from "@/types/background-stream"
-import type { BuiltInAiConfig } from "@/types/config/built-in-ai"
 import type { Config } from "@/types/config/config"
 import type { ProviderRefForCapability } from "@/utils/providers/provider-registry"
 import { LANGUAGE_ENGLISH_NAMES } from "@read-frog/definitions"
 import { getLocalConfig } from "@/utils/config/storage"
 import { VIDEO_SUMMARY_TRANSCRIPT_CHAR_BUDGET } from "@/utils/constants/subtitles"
 import { streamBackgroundText } from "@/utils/content-script/background-stream-client"
-import { getRandomUUID } from "@/utils/crypto-polyfill"
-import { getHostedAiReasoningChoice } from "@/utils/hosted-ai/reasoning"
 import { sendMessage } from "@/utils/message"
 import { getVideoSummaryPrompt } from "@/utils/prompts/summary"
 import { resolveSubtitlesProvider, resolveSubtitlesProviderRef } from "./processor/translator"
@@ -59,18 +56,8 @@ export function videoSummaryQueryKey(
   videoId: string | null,
   targetCode: string,
   resolved: VideoSummaryProviderRef,
-  builtInAi: BuiltInAiConfig,
 ) {
-  const providerIdentity = !resolved
-    ? null
-    : resolved.kind === "local"
-      ? resolved.config
-      : {
-          providerId: resolved.id,
-          reasoning:
-            getHostedAiReasoningChoice(builtInAi, resolved.model, "videoSubtitles") ?? null,
-        }
-
+  const providerIdentity = resolved ? resolved.config : null
   return [...VIDEO_SUMMARY_QUERY_SCOPE, videoId, targetCode, providerIdentity] as const
 }
 
@@ -168,29 +155,17 @@ export async function requestVideoSummary(
     return cached
   }
 
-  const { systemPrompt, prompt, diagnostics } = getVideoSummaryPrompt(
+  const { systemPrompt, prompt } = getVideoSummaryPrompt(
     targetLanguage,
     sampleTranscript(transcript, VIDEO_SUMMARY_TRANSCRIPT_CHAR_BUDGET),
   )
-  const payload: BackgroundStreamTextSerializablePayload =
-    providerRef.kind === "system"
-      ? {
-          providerKind: "system",
-          providerId: providerRef.providerId,
-          builtInAiReasoning: providerRef.reasoning,
-          builtInAiDiagnostics: { ...diagnostics, meta: { v: 1, task: "summary" } },
-          requestId: getRandomUUID(),
-          hostedFeature: "videoSubtitles" as const,
-          instructions: systemPrompt,
-          prompt,
-        }
-      : {
-          providerKind: "local",
-          providerId: providerRef.config.id,
-          providerConfig: providerRef.config,
-          instructions: systemPrompt,
-          prompt,
-        }
+  const payload: BackgroundStreamTextSerializablePayload = {
+    providerKind: "local",
+    providerId: providerRef.config.id,
+    providerConfig: providerRef.config,
+    instructions: systemPrompt,
+    prompt,
+  }
 
   const snapshot = await streamBackgroundText(payload, {
     signal,

@@ -72,7 +72,7 @@ afterEach(() => {
 })
 
 describe("useTextToSpeech error toast", () => {
-  it("drops an earlier error's Read Frog voice button when the next error has none", async () => {
+  it("drops an earlier error's Read Yuri voice button when the next error has none", async () => {
     const toasts = renderToasts()
     sendMessageMock.mockImplementation(async (type, data) => {
       if (type !== "ttsSynthesize") return { ok: true }

@@ -8,7 +8,7 @@ import { STARTED_FOR_SELECTION_WINDOW_KEY } from "@/utils/content-runtime/parts"
 import { getDeepActiveElement } from "@/utils/dom/active-element"
 import { sendMessage } from "@/utils/message"
 import { hasSidePanel } from "@/utils/side-panel"
-import { isInReadFrogUi, readSelectionSnapshot, toLiveRange } from "../selection/utils"
+import { isInReadYuriUi, readSelectionSnapshot, toLiveRange } from "../selection/utils"
 
 /**
  * The editor a node is in, such as a mail draft or a chat box, whose text is the user's own
@@ -100,7 +100,7 @@ function isFormField(node: Node | null | undefined) {
  * - a form field. Chrome reports a selection in one as a range around the field. So this also
  *   finds one in a closed shadow root, where the field's focus is out of sight.
  * - an editor, where the range holds text (see holdsEditorText).
- * - Read Frog's own UI, such as a translation in the selection popover.
+ * - Read Yuri's own UI, such as a translation in the selection popover.
  */
 function isLeftOut(range: SelectionRangeSnapshot) {
   const { startContainer, startOffset, endContainer, endOffset } = range
@@ -109,8 +109,8 @@ function isLeftOut(range: SelectionRangeSnapshot) {
       endOffset === startOffset + 1 &&
       isFormField(startContainer.childNodes[startOffset])) ||
     holdsEditorText(range) ||
-    isInReadFrogUi(startContainer) ||
-    isInReadFrogUi(endContainer)
+    isInReadYuriUi(startContainer) ||
+    isInReadYuriUi(endContainer)
   )
 }
 
@@ -148,7 +148,7 @@ export const SIDE_PANEL_SELECTION_MAX_LENGTH = 5000
  * off, nothing listens.
  *
  * Not sent: a selection in a form field, or one holding an editor's text, which is the user's
- * own writing or a value such as a password's dots; one in Read Frog's own UI, such as a
+ * own writing or a value such as a password's dots; one in Read Yuri's own UI, such as a
  * translation in the selection popover; and one over SIDE_PANEL_SELECTION_MAX_LENGTH.
  *
  * It runs where the content runtime's host part runs. In an iframe, that is from when one of
@@ -160,7 +160,7 @@ export const SIDE_PANEL_SELECTION_MAX_LENGTH = 5000
  * - the first paragraph translated in the top frame (hover translation), in every frame of the
  *   tab then.
  * - a site rule with injectIntoIframes.
- * - a section of Read Frog's ebook reader (ebook-section.content.ts).
+ * - a section of Read Yuri's ebook reader (ebook-section.content.ts).
  * In any other iframe, such as one from another site on a page never translated, nothing is
  * sent.
  */
@@ -172,7 +172,7 @@ export async function bindSidePanelSelectionForwarding(doc: Document = document)
   // Cmd+C) doesn't send it again. Any change to the selection clears it, so the same text
   // selected anew is sent again.
   let lastSentText = ""
-  let pressedInReadFrogUi = false
+  let pressedInReadYuriUi = false
   let timer: ReturnType<typeof setTimeout> | undefined
 
   const cancelSend = () => {
@@ -214,14 +214,14 @@ export async function bindSidePanelSelectionForwarding(doc: Document = document)
     if (event.button !== 0) return
     cancelSend()
     const [target] = event.composedPath()
-    pressedInReadFrogUi = target instanceof Node && isInReadFrogUi(target)
+    pressedInReadYuriUi = target instanceof Node && isInReadYuriUi(target)
   }
 
   const handleMouseUp = (event: MouseEvent) => {
     if (event.button !== 0) return
-    // A press in Read Frog's UI clicks it or selects its text, neither of them page text.
-    if (pressedInReadFrogUi) {
-      pressedInReadFrogUi = false
+    // A press in Read Yuri's UI clicks it or selects its text, neither of them page text.
+    if (pressedInReadYuriUi) {
+      pressedInReadYuriUi = false
       cancelSend()
       return
     }
@@ -240,7 +240,7 @@ export async function bindSidePanelSelectionForwarding(doc: Document = document)
     doc.removeEventListener("keyup", sendOnceSettled)
     cancelSend()
     lastSentText = ""
-    pressedInReadFrogUi = false
+    pressedInReadYuriUi = false
     if (!on) return
     doc.addEventListener("selectionchange", handleSelectionChange)
     doc.addEventListener("mousedown", handleMouseDown)

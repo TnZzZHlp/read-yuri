@@ -1,7 +1,7 @@
 import type { DeferredSelectionOpenDetail } from "./constants/selection"
 import { DEFERRED_SELECTION_OPEN_EVENT, SELECTION_TOOLBAR_READY_EVENT } from "./constants/selection"
 
-export { isReadFrogEbookSection } from "./ebook-section"
+export { isReadYuriEbookSection } from "./ebook-section"
 
 interface PendingSelection extends DeferredSelectionOpenDetail {
   anchorNode: Node | null
@@ -42,7 +42,7 @@ export function registerIframeSelectionTrigger({
   }
 
   const replaySelection = () => {
-    if (disposed || !granted || !window.__READ_FROG_SELECTION_TOOLBAR_READY__) return
+    if (disposed || !granted || !window.__READ_YURI_SELECTION_TOOLBAR_READY__) return
     const selection = window.getSelection()
     // Never reopen a selection the user cleared or replaced during loading.
     if (

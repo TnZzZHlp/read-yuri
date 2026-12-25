@@ -49,7 +49,7 @@ export const MODEL_ENDED = {
 const callNote = (why: string) =>
   `${why} before this call finished. If it changes anything, it may or may not have taken effect: check before making it again.`
 export const STOPPED_CALL_NOTE = callNote("The user stopped the answer")
-export const INTERRUPTED_CALL_NOTE = callNote("The browser stopped Read Frog")
+export const INTERRUPTED_CALL_NOTE = callNote("The browser stopped Read Yuri")
 const BROKEN_OFF_CALL_NOTE = callNote("The answer broke off")
 /**
  * What the model reads of a call the user did not allow, whether they said no

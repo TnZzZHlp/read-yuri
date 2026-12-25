@@ -2,11 +2,10 @@ import type { CustomActionEditorTab } from "@/utils/navigation"
 import { IconBookmark, IconSettings } from "@tabler/icons-react"
 import { useSelector } from "@tanstack/react-store"
 import { useAtom } from "jotai"
-import { useMemo, useRef } from "react"
+import { useRef } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/base-ui/tabs"
 import { i18n } from "@/utils/i18n"
 import { CUSTOM_ACTION_NOTEBASE_SECTION_ID } from "@/utils/navigation"
-import { sanitizeCustomActionNotebaseConnection } from "@/utils/notebase/connection"
 import { cn } from "@/utils/styles/utils"
 import { customActionEditorTabAtom } from "../atoms"
 import { useActionEditor } from "./action-editor"
@@ -36,31 +35,10 @@ function StatusDot({ tone, label }: { tone: "neutral" | "destructive"; label: st
 
 function ConfigTabStatus() {
   const { form } = useActionEditor().state
-  // Mapping problems belong to the "Save to" tab's own dot.
   const hasErrors = useSelector(form.store, (state) =>
-    Object.entries(state.fieldMeta).some(
-      ([name, meta]) => !name.startsWith("notebaseConnection") && (meta?.errors.length ?? 0) > 0,
-    ),
+    Object.values(state.fieldMeta).some((meta) => (meta?.errors.length ?? 0) > 0),
   )
   return hasErrors ? <StatusDot tone="destructive" label={t("hasErrors")} /> : null
-}
-
-function NotebaseTabStatus() {
-  const { form } = useActionEditor().state
-  const outputSchema = useSelector(form.store, (state) => state.values.outputSchema)
-  const connection = useSelector(form.store, (state) => state.values.notebaseConnection)
-  const sanitized = useMemo(
-    () => sanitizeCustomActionNotebaseConnection(connection, outputSchema),
-    [connection, outputSchema],
-  )
-
-  // A connection the sanitizer rejects outright reads as "not connected" in the tab too.
-  if (!connection || !sanitized) return null
-  // Dropped mappings point at a deleted field or collide with another; saving would skip them.
-  if (sanitized.mappings.length < connection.mappings.length) {
-    return <StatusDot tone="destructive" label={t("needsAttention")} />
-  }
-  return <StatusDot tone="neutral" label={t("connected")} />
 }
 
 /**
@@ -108,7 +86,6 @@ export function ActionEditorTabs({
           >
             <IconBookmark />
             {t("saveTo")}
-            <NotebaseTabStatus />
           </TabsTrigger>
         </TabsList>
       </div>

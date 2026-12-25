@@ -1,7 +1,33 @@
 import { IconCheck, IconCopy } from "@tabler/icons-react"
-import { useCopyFeedback } from "@/components/built-in-ai-request-id"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/base-ui/button"
 import { i18n } from "@/utils/i18n"
+
+const COPY_FEEDBACK_MS = 1500
+
+function useCopyFeedback() {
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const copy = useCallback((text: string) => {
+    void navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      if (timerRef.current !== null) clearTimeout(timerRef.current)
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null
+        setCopied(false)
+      }, COPY_FEEDBACK_MS)
+    })
+  }, [])
+
+  return { copied, copy }
+}
 
 /** Copies an answer's text, and says so for a moment. */
 export function CopyAnswerButton({ text }: { text: string }) {

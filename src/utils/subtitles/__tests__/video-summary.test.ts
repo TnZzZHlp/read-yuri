@@ -47,13 +47,13 @@ describe("stripLeadingHeading", () => {
   })
 })
 
-function localRef(model: string) {
+function localRef(model: string, id = "deepseek") {
   return {
     kind: "local",
-    id: "deepseek",
+    id,
     name: "DeepSeek",
     config: {
-      id: "deepseek",
+      id,
       name: "DeepSeek",
       enabled: true,
       provider: "deepseek",
@@ -63,81 +63,39 @@ function localRef(model: string) {
   } as unknown as VideoSummaryProviderRef
 }
 
-function systemRef(providerId: string, model = providerId) {
-  return {
-    kind: "system",
-    id: providerId,
-    name: providerId,
-    model,
-  } as unknown as VideoSummaryProviderRef
-}
-
-const NO_BUILT_IN_AI_CHOICES = { models: {} }
-
 describe("videoSummaryQueryKey", () => {
   it("separates the cache per video, language and provider", () => {
-    const ref = systemRef("built-in-ai")
-    const base = videoSummaryQueryKey("video-1", "cmn", ref, NO_BUILT_IN_AI_CHOICES)
+    const ref = localRef("v1")
+    const base = videoSummaryQueryKey("video-1", "cmn", ref)
 
+    expect(hashKey(base)).not.toBe(hashKey(videoSummaryQueryKey("video-2", "cmn", ref)))
+    expect(hashKey(base)).not.toBe(hashKey(videoSummaryQueryKey("video-1", "eng", ref)))
     expect(hashKey(base)).not.toBe(
-      hashKey(videoSummaryQueryKey("video-2", "cmn", ref, NO_BUILT_IN_AI_CHOICES)),
+      hashKey(videoSummaryQueryKey("video-1", "cmn", localRef("v1", "other"))),
     )
-    expect(hashKey(base)).not.toBe(
-      hashKey(videoSummaryQueryKey("video-1", "eng", ref, NO_BUILT_IN_AI_CHOICES)),
-    )
-    expect(hashKey(base)).not.toBe(
-      hashKey(videoSummaryQueryKey("video-1", "cmn", systemRef("other"), NO_BUILT_IN_AI_CHOICES)),
-    )
-    expect(hashKey(base)).toBe(
-      hashKey(videoSummaryQueryKey("video-1", "cmn", ref, NO_BUILT_IN_AI_CHOICES)),
-    )
+    expect(hashKey(base)).toBe(hashKey(videoSummaryQueryKey("video-1", "cmn", ref)))
   })
 
   it("separates a local provider edited under the same id", () => {
-    const before = videoSummaryQueryKey("video-1", "cmn", localRef("v1"), NO_BUILT_IN_AI_CHOICES)
-    const after = videoSummaryQueryKey("video-1", "cmn", localRef("v2"), NO_BUILT_IN_AI_CHOICES)
+    const before = videoSummaryQueryKey("video-1", "cmn", localRef("v1"))
+    const after = videoSummaryQueryKey("video-1", "cmn", localRef("v2"))
 
     expect(hashKey(before)).not.toBe(hashKey(after))
   })
 
-  it("separates a Built-in AI model's summary per reasoning level picked for subtitles on it", () => {
-    const ref = systemRef("read-frog-ai:gpt-6-luna", "gpt-6-luna")
-    const keyWith = (models: Record<string, { reasoning?: Record<string, string> }>) =>
-      hashKey(videoSummaryQueryKey("video-1", "cmn", ref, { models }))
-
-    const unset = keyWith({})
-    const low = keyWith({ "gpt-6-luna": { reasoning: { videoSubtitles: "low" } } })
-    const high = keyWith({ "gpt-6-luna": { reasoning: { videoSubtitles: "high" } } })
-
-    expect(new Set([unset, low, high]).size).toBe(3)
-    // Another model's level, or another use's on this model, leaves the summary alone.
-    expect(keyWith({ "gpt-6.2-sol": { reasoning: { videoSubtitles: "high" } } })).toBe(unset)
-    expect(keyWith({ "gpt-6-luna": { reasoning: { chat: "high" } } })).toBe(unset)
-  })
-
   it("hashes the same regardless of the order fields were written in", () => {
-    const a = videoSummaryQueryKey(
-      "video-1",
-      "cmn",
-      {
-        kind: "system",
-        id: "built-in-ai",
-        name: "built-in-ai",
-        modelTier: "standard",
-      } as unknown as VideoSummaryProviderRef,
-      NO_BUILT_IN_AI_CHOICES,
-    )
-    const b = videoSummaryQueryKey(
-      "video-1",
-      "cmn",
-      {
-        modelTier: "standard",
-        name: "built-in-ai",
-        id: "built-in-ai",
-        kind: "system",
-      } as unknown as VideoSummaryProviderRef,
-      NO_BUILT_IN_AI_CHOICES,
-    )
+    const a = videoSummaryQueryKey("video-1", "cmn", {
+      kind: "local",
+      id: "deepseek",
+      name: "DeepSeek",
+      config: { id: "deepseek", provider: "deepseek" },
+    } as unknown as VideoSummaryProviderRef)
+    const b = videoSummaryQueryKey("video-1", "cmn", {
+      kind: "local",
+      id: "deepseek",
+      name: "DeepSeek",
+      config: { provider: "deepseek", id: "deepseek" },
+    } as unknown as VideoSummaryProviderRef)
 
     expect(hashKey(a)).toBe(hashKey(b))
   })

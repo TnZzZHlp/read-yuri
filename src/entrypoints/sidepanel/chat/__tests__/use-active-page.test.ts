@@ -31,7 +31,7 @@ const window5 = { kind: "window", windowId: 5 } as const
 
 beforeEach(() => {
   fakeBrowser.reset()
-  // A page Read Frog does not run in has nobody to answer.
+  // A page Read Yuri does not run in has nobody to answer.
   mocks.sendMessage.mockRejectedValue(new Error("Could not establish connection"))
   activeTab = tab({})
   vi.spyOn(browser.tabs, "query").mockImplementation(async () => (activeTab ? [activeTab] : []))

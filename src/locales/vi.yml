@@ -1,5 +1,5 @@
-name: Read Frog
-extName: "Read Frog - Dịch AI và thẻ ghi nhớ"
+name: Read Yuri
+extName: "Read Yuri - Dịch AI và thẻ ghi nhớ"
 extDescription: "Dịch song ngữ bằng AI cho trang web và phụ đề YouTube, Netflix, X. Lưu từ mới và ôn tập bằng thẻ ghi nhớ."
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
 account:
@@ -63,7 +63,7 @@ sidePanel:
     nothingDueTitle: "Hôm nay không có thẻ cần ôn"
     signedOut:
       title: "Đăng nhập để xem ôn tập"
-      description: "Từ đã lưu và lịch sử ôn tập nằm trong tài khoản Read Frog của bạn. Đăng nhập để xem hôm nay có bao nhiêu thẻ cần ôn."
+      description: "Từ đã lưu và lịch sử ôn tập nằm trong tài khoản Read Yuri của bạn. Đăng nhập để xem hôm nay có bao nhiêu thẻ cần ôn."
       logIn: "Đăng nhập"
     noNotebase:
       title: "Chưa có thẻ nào cần ôn"
@@ -157,7 +157,7 @@ sidePanel:
       readingWebPage: "Đang đọc một trang web"
       allowSite: "Cho phép truy cập $1"
       siteAllowed: "Đã cho phép. Hãy hỏi lại để đọc trang."
-      allowSiteInBrowser: "Để Read Frog đọc được $1, hãy cho phép tiện ích truy cập trang đó trong phần cài đặt tiện ích của trình duyệt, rồi hỏi lại."
+      allowSiteInBrowser: "Để Read Yuri đọc được $1, hãy cho phép tiện ích truy cập trang đó trong phần cài đặt tiện ích của trình duyệt, rồi hỏi lại."
       searchedWeb: "Đã tìm trên web"
       searchingWeb: "Đang tìm trên web"
       searchedWebFor: "Đã tìm “$1” trên web"
@@ -243,7 +243,7 @@ sidePanel:
       tooLong: "Cuộc trò chuyện này quá dài đối với mô hình. Hãy bắt đầu cuộc trò chuyện mới."
       cutOff: "Câu trả lời của mô hình bị cắt trước khi hoàn tất. Hãy thử lại hoặc yêu cầu ít hơn mỗi lần."
       tooManySteps: "Câu trả lời cần quá nhiều bước nên đã dừng lại. Hãy thử lại để tiếp tục, hoặc hỏi ít hơn mỗi lần."
-      disconnected: "Mất kết nối với Read Frog. Hãy thử lại."
+      disconnected: "Mất kết nối với Read Yuri. Hãy thử lại."
       imagesDropped: "Mô hình không nhận được hình ảnh. Hãy thử lại không kèm hình ảnh, hoặc chọn mô hình đọc được hình ảnh."
   tooNarrow:
     title: "Bảng bên quá hẹp"
@@ -285,7 +285,7 @@ popup:
     unavailable: Không khả dụng
     openUsagePage: Mở trang mức sử dụng
   blog:
-    notification: Có gì mới trong Read Frog
+    notification: Có gì mới trong Read Yuri
   aiSmartContext: Ngữ cảnh thông minh AI
   aiSmartContextDescription: Sử dụng ngữ cảnh trang web để cải thiện chất lượng dịch. Yêu cầu nhà cung cấp LLM.
   aiSmartContextNotice:
@@ -302,7 +302,7 @@ popup:
     tooltip: "Các công tắc cho trang web này và cho Dịch trang"
     thisSite: "Trang web này"
   storeReview:
-    title: Bạn thấy Read Frog thế nào?
+    title: Bạn thấy Read Yuri thế nào?
     description: Một đánh giá trên cửa hàng sẽ giúp nhiều người đọc khác tìm thấy nó.
     action: Viết đánh giá
     dismiss: Đóng
@@ -366,23 +366,23 @@ options:
     product: Sản phẩm
   fileTranslation:
     title: "Dịch tệp"
-    pageDescription: "Dịch và đọc PDF cùng sách điện tử EPUB trên trang web Read Frog."
+    pageDescription: "Dịch và đọc PDF cùng sách điện tử EPUB trên trang web Read Yuri."
     settings: "Cài đặt"
   pdf:
     title: "PDF"
     description: "Dịch toàn bộ PDF, giữ nguyên công thức, bảng và hình ảnh, rồi đọc song song với bản gốc. Hoặc mở PDF trên máy tính và chọn văn bản để dịch."
-    demoImageAlt: "PDF và bản dịch đặt cạnh nhau trên trang web Read Frog, một từ được chọn đang mở trong Từ điển"
+    demoImageAlt: "PDF và bản dịch đặt cạnh nhau trên trang web Read Yuri, một từ được chọn đang mở trong Từ điển"
     translate:
       title: "Dịch PDF"
     read:
       title: "Đọc PDF"
       viewerButton:
         title: 'Hiện nút "Dịch | Đọc" trong trình xem PDF của trình duyệt'
-        description: 'Tiện ích không hoạt động bên trong trình xem PDF có sẵn của trình duyệt. "Dịch" gửi cùng PDF đó đến trang dịch PDF của Read Frog, còn "Đọc" mở nó trong trình đọc PDF của Read Frog.'
+        description: 'Tiện ích không hoạt động bên trong trình xem PDF có sẵn của trình duyệt. "Dịch" gửi cùng PDF đó đến trang dịch PDF của Read Yuri, còn "Đọc" mở nó trong trình đọc PDF của Read Yuri.'
   ebooks:
     title: "Sách điện tử"
     description: "Đọc sách EPUB với bản dịch bên dưới mỗi đoạn. Vị trí đang đọc được lưu lại khi bạn đọc."
-    demoImageAlt: "Một cuốn sách điện tử mở trong trình đọc của Read Frog, mỗi đoạn có bản dịch bên dưới"
+    demoImageAlt: "Một cuốn sách điện tử mở trong trình đọc của Read Yuri, mỗi đoạn có bản dịch bên dưới"
     library:
       progress: "Đã đọc $1%"
       continue: "Đọc tiếp"
@@ -394,8 +394,8 @@ options:
       description: "Dịch đoạn văn và dịch văn bản được chọn trong trình đọc dùng cùng cài đặt như trang web."
   notebase:
     title: "Notebase"
-    pageDescription: "Từ vựng và giải thích bạn lưu khi đọc đều nằm trong Notebase. Read Frog biến chúng thành thẻ và lên lịch ôn tập để bạn không quên."
-    demoImageAlt: "Notebase trên trang web Read Frog với các từ đã lưu từ một bài báo, bên cạnh là thẻ ôn tập của một từ trong đó"
+    pageDescription: "Từ vựng và giải thích bạn lưu khi đọc đều nằm trong Notebase. Read Yuri biến chúng thành thẻ và lên lịch ôn tập để bạn không quên."
+    demoImageAlt: "Notebase trên trang web Read Yuri với các từ đã lưu từ một bài báo, bên cạnh là thẻ ôn tập của một từ trong đó"
     yours:
       title: "Notebase của bạn"
     review:
@@ -418,15 +418,15 @@ options:
         description: "Kết nối ChatGPT hoặc Claude, gửi cho nó một bài báo và nhờ lưu các từ khó."
   mcp:
     title: "Kết nối trợ lý AI"
-    pageDescription: "Cho ChatGPT, Claude và các trợ lý AI khác đọc và ghi vào Notebase Read Frog của bạn: lưu từ, ra câu hỏi kiểm tra, lên lịch ôn tập. Tính năng này hoạt động qua MCP và có ở mọi gói."
-    demoImageAlt: "Một trợ lý AI lưu các từ khó trong một bài báo vào Notebase của Read Frog"
+    pageDescription: "Cho ChatGPT, Claude và các trợ lý AI khác đọc và ghi vào Notebase Read Yuri của bạn: lưu từ, ra câu hỏi kiểm tra, lên lịch ôn tập. Tính năng này hoạt động qua MCP và có ở mọi gói."
+    demoImageAlt: "Một trợ lý AI lưu các từ khó trong một bài báo vào Notebase của Read Yuri"
     connect:
       title: "Kết nối"
       chatgpt:
-        description: "Read Frog đã có trong thư mục ứng dụng của ChatGPT. Thêm ở đó rồi đăng nhập tài khoản Read Frog khi được hỏi."
+        description: "Read Yuri đã có trong thư mục ứng dụng của ChatGPT. Thêm ở đó rồi đăng nhập tài khoản Read Yuri khi được hỏi."
         action: "Kết nối trong ChatGPT"
       claude:
-        description: "Read Frog đã có trong thư mục trình kết nối của Claude. Thêm ở đó rồi đăng nhập tài khoản Read Frog khi được hỏi."
+        description: "Read Yuri đã có trong thư mục trình kết nối của Claude. Thêm ở đó rồi đăng nhập tài khoản Read Yuri khi được hỏi."
         action: "Kết nối trong Claude"
       other:
         title: "Ứng dụng khác"
@@ -435,7 +435,7 @@ options:
         guide: "Hướng dẫn kết nối"
     prompts:
       title: "Thử hỏi như thế này"
-      saveWords: "Lưu các từ khó trong bài này vào Read Frog"
+      saveWords: "Lưu các từ khó trong bài này vào Read Yuri"
       quiz: "Ra 5 câu trắc nghiệm từ những từ tôi đã lưu tuần này"
       dueToday: "Hôm nay tôi cần ôn bao nhiêu thẻ, mất khoảng bao lâu?"
       needs: "Cần quyền: $1"
@@ -454,12 +454,12 @@ options:
     translationHub: Trung tâm Dịch thuật
   helpAndCommunity:
     title: Trợ giúp và cộng đồng
-    pageDescription: Tìm hiểu cách dùng Read Frog, nhờ nhóm hỗ trợ, hoặc tham gia cộng đồng cùng những người dùng khác.
+    pageDescription: Tìm hiểu cách dùng Read Yuri, nhờ nhóm hỗ trợ, hoặc tham gia cộng đồng cùng những người dùng khác.
     help:
       title: Trợ giúp
     tutorial:
       title: Hướng dẫn
-      description: Đọc tài liệu để biết cách sử dụng Read Frog
+      description: Đọc tài liệu để biết cách sử dụng Read Yuri
     email:
       title: Gửi email cho chúng tôi
       description: Liên hệ trực tiếp với nhóm qua support@readfrog.app
@@ -515,8 +515,8 @@ options:
       loadError: Không tải được danh sách trình duyệt.
   apiProviders:
     title: Nhà cung cấp API
-    pageDescription: Dùng các mô hình tích hợp của Read Frog hoặc kết nối dịch vụ AI bên thứ ba, rồi chọn dịch vụ cho từng tính năng.
-    description: Dùng các mô hình tích hợp của Read Frog hoặc thêm nhà cung cấp bên thứ ba. Hơn 20 nhà cung cấp đã được cấu hình sẵn; bạn cũng có thể thêm API tùy chỉnh tương thích Chat Completions và API Open Responses.
+    pageDescription: Dùng các mô hình tích hợp của Read Yuri hoặc kết nối dịch vụ AI bên thứ ba, rồi chọn dịch vụ cho từng tính năng.
+    description: Dùng các mô hình tích hợp của Read Yuri hoặc thêm nhà cung cấp bên thứ ba. Hơn 20 nhà cung cấp đã được cấu hình sẵn; bạn cũng có thể thêm API tùy chỉnh tương thích Chat Completions và API Open Responses.
     configTitle: Cấu hình nhà cung cấp
     addProvider: Thêm nhà cung cấp
     builtInProvider: Mô hình tích hợp
@@ -643,8 +643,8 @@ options:
         customChatComplete: Tùy chỉnh Chat Complete
         customResponses: Tùy chỉnh Responses
       attribution:
-        builtInAi: Mô hình tiêu chuẩn do Read Frog lưu trữ. Miễn phí sau khi đăng nhập, theo hạn mức tuần.
-        builtInAiAdvance: Mô hình nâng cao do Read Frog lưu trữ, dành riêng cho thành viên Ultra.
+        builtInAi: Mô hình tiêu chuẩn do Read Yuri lưu trữ. Miễn phí sau khi đăng nhập, theo hạn mức tuần.
+        builtInAiAdvance: Mô hình nâng cao do Read Yuri lưu trữ, dành riêng cho thành viên Ultra.
       description:
         openai: API chính thức của OpenAI cho các mô hình GPT
         azure: Mô hình OpenAI lưu trữ trên Azure qua các bản triển khai của bạn
@@ -729,15 +729,15 @@ options:
   patterns:
     duplicate: Mẫu này đã có trong danh sách
     gluedWildcard: Dấu "*" phải thay cho trọn một phần của địa chỉ, ví dụ *.example.com hoặc example.*
-    unsupported: Read Frog không khớp được địa chỉ này. Cổng và các giao thức ngoài http, https đều không được hỗ trợ.
+    unsupported: Read Yuri không khớp được địa chỉ này. Cổng và các giao thức ngoài http, https đều không được hỗ trợ.
   preference:
     title: Tùy chọn
-    pageDescription: Đặt giao diện của Read Frog, nơi tiện ích hoạt động và cách cấu hình được đồng bộ, sao lưu.
+    pageDescription: Đặt giao diện của Read Yuri, nơi tiện ích hoạt động và cách cấu hình được đồng bộ, sao lưu.
     appearanceAndLanguage:
       title: Giao diện & ngôn ngữ
       theme:
         title: Chủ đề
-        description: Chọn chủ đề cho Read Frog.
+        description: Chọn chủ đề cho Read Yuri.
         system: Hệ thống
         light: Sáng
         dark: Tối
@@ -859,7 +859,7 @@ options:
           accountChangedRetry: Tài khoản Google đã đăng nhập thay đổi trong khi hộp thoại đang mở. Chưa tải lên gì cả — hãy đồng bộ lại.
           busy: Một thẻ khác đang đồng bộ bảng thuật ngữ của bạn.
           malformed: Không đọc được tệp bảng thuật ngữ trên Drive, nên không có gì thay đổi.
-          versionTooNew: Tệp bảng thuật ngữ đó do một phiên bản Read Frog mới hơn ghi. Hãy cập nhật tiện ích trước.
+          versionTooNew: Tệp bảng thuật ngữ đó do một phiên bản Read Yuri mới hơn ghi. Hãy cập nhật tiện ích trước.
           duplicateFiles: Drive của bạn có nhiều hơn một tệp bảng thuật ngữ. Không có gì thay đổi - hãy xóa tệp thừa.
           capExceeded: "Hợp nhất sẽ vượt giới hạn bảng thuật ngữ $1 mục. Không có gì thay đổi."
           failed: Đồng bộ bảng thuật ngữ thất bại
@@ -872,9 +872,67 @@ options:
             moreConflicts: "Còn $1 khác biệt không được liệt kê. Mỗi mục giữ lựa chọn của quá trình hợp nhất."
             confirm: Đồng bộ
             cancel: Hủy
+      webdav:
+        title: Đồng bộ WebDAV
+        description: Đồng bộ cài đặt (bao gồm API key nhà cung cấp) và bảng thuật ngữ với máy chủ WebDAV. Thông tin đăng nhập WebDAV chỉ lưu trên thiết bị này.
+        configure: Cấu hình
+        sync: Đồng bộ ngay
+        syncing: Đang đồng bộ...
+        syncError: Đồng bộ WebDAV thất bại, vui lòng thử lại
+        busy: Một tác vụ đồng bộ WebDAV khác đang chạy.
+        endpointChangedError: Máy chủ hoặc đường dẫn WebDAV đã thay đổi trong khi hộp thoại đang mở. Không có gì được tải lên — vui lòng đồng bộ lại.
+        autoSyncBadge: Tự động đồng bộ
+        pendingConflictHint: Đồng bộ nền phát hiện xung đột hoặc mục cần xác nhận. Nhấn Đồng bộ ngay để xử lý.
+        dialog:
+          title: Cấu hình WebDAV
+          description: Nhập URL máy chủ WebDAV và thông tin đăng nhập. Cài đặt chỉ được lưu cục bộ.
+          url: URL máy chủ
+          username: Tên đăng nhập
+          password: Mật khẩu
+          showPassword: Hiện mật khẩu
+          hidePassword: Ẩn mật khẩu
+          remotePath: Thư mục từ xa
+          allowInsecureHttp: Cho phép HTTP không an toàn
+          allowInsecureHttpDescription: "Cảnh báo: Thông tin đăng nhập WebDAV và API key sẽ được gửi không mã hóa. Chỉ bật trên mạng nội bộ đáng tin cậy."
+          autoSync: Tự động đồng bộ định kỳ
+          autoSyncDescription: Tự động đồng bộ trong nền khi không có xung đột.
+          autoSyncInterval: Chu kỳ đồng bộ
+          intervalMinutes: "Mỗi $1 phút"
+          intervalHours: "Mỗi $1 giờ"
+          testConnection: Kiểm tra kết nối
+          testing: Đang kiểm tra...
+          testSuccess: Kết nối máy chủ WebDAV thành công
+          testFailed: Kết nối WebDAV thất bại
+          clear: Xóa cấu hình
+          clearSuccess: Đã xóa cấu hình WebDAV
+          clearError: Xóa cấu hình WebDAV thất bại
+          cancel: Hủy
+          save: Lưu
+          saveSuccess: Đã lưu cấu hình WebDAV
+          saveError: Lưu cấu hình WebDAV thất bại
+        errors:
+          invalidUrl: Vui lòng nhập URL WebDAV HTTPS và đường dẫn từ xa hợp lệ.
+          insecureHttp: Mặc định yêu cầu HTTPS. Chỉ bật "Cho phép HTTP không an toàn" trên mạng nội bộ đáng tin cậy.
+          urlCredentialsForbidden: URL máy chủ không được chứa thông tin đăng nhập, tham số truy vấn hoặc đoạn neo.
+          invalidUsername: Tên đăng nhập không được chứa dấu hai chấm (:).
+          invalidRemotePath: Đường dẫn từ xa không được chứa "..".
+          authFailed: Xác thực thất bại. Hãy kiểm tra tên đăng nhập và mật khẩu.
+          forbidden: Máy chủ WebDAV từ chối truy cập. Hãy kiểm tra quyền thư mục.
+          notFound: Không tìm thấy đường dẫn hoặc tệp WebDAV trên máy chủ.
+          preconditionFailed: Tệp từ xa đã thay đổi trong lúc đồng bộ. Vui lòng đồng bộ lại.
+          weakValidator: Máy chủ WebDAV không cung cấp ETag mạnh để ghi đè tự động an toàn. Hãy chạy đồng bộ thủ công.
+          malformedConfig: Tệp cấu hình WebDAV từ xa bị hỏng hoặc không hợp lệ.
+          staleConflict: Cấu hình cục bộ hoặc từ xa đã thay đổi khi hộp thoại đang mở. Vui lòng đồng bộ lại.
+          timeout: Yêu cầu WebDAV hết thời gian chờ. Hãy kiểm tra máy chủ và mạng.
+          payloadTooLarge: Tệp WebDAV từ xa vượt quá kích thước tối đa cho phép.
+          redirectBlocked: Đã chặn chuyển hướng không an toàn từ máy chủ WebDAV.
+          unsupportedDav: Máy chủ không trả về phản hồi WebDAV hợp lệ. Hãy kiểm tra URL.
+          glossaryMalformed: Không thể đọc tệp bảng thuật ngữ từ xa. Chưa có thay đổi nào được áp dụng.
+          network: Không thể kết nối đến máy chủ WebDAV. Hãy kiểm tra URL và mạng.
+          serverError: Máy chủ WebDAV trả về lỗi. Vui lòng thử lại sau.
       manualSyncPage:
         title: "Đồng bộ thủ công"
-        description: "Đồng bộ cấu hình và bảng thuật ngữ qua Google Drive hoặc tệp, khi bạn muốn"
+        description: "Đồng bộ cấu hình và bảng thuật ngữ qua Google Drive, WebDAV hoặc tệp, khi bạn muốn"
       manualSync:
         title: "Đồng bộ bằng tệp cấu hình"
         description: "Xuất cấu hình ra tệp hoặc nhập từ tệp, kèm theo bảng thuật ngữ của bạn"
@@ -889,7 +947,7 @@ options:
         glossaryUndone: Bảng thuật ngữ đã trở lại như trước khi nhập
         glossaryUndoUnavailable: Không thể hoàn tác nữa — bộ thuật ngữ của bạn đã thay đổi kể từ đó.
         glossaryMalformed: Không đọc được bảng thuật ngữ trong tệp đó. Không có gì thay đổi.
-        glossaryVersionTooNew: Bảng thuật ngữ trong tệp đó do một phiên bản Read Frog mới hơn ghi. Hãy cập nhật tiện ích trước.
+        glossaryVersionTooNew: Bảng thuật ngữ trong tệp đó do một phiên bản Read Yuri mới hơn ghi. Hãy cập nhật tiện ích trước.
         glossaryCapExceeded: "Tệp đó có nhiều hơn giới hạn $2 dòng bảng thuật ngữ $1 dòng. Không có gì thay đổi."
         exportOptions:
           title: Chọn tùy chọn xuất
@@ -1546,8 +1604,8 @@ options:
         title: Trải nghiệm người dùng
         analytics:
           title: Giúp cải thiện trải nghiệm người dùng
-          tooltip: Khi bật, Read Frog sẽ gửi các tín hiệu sử dụng ẩn danh để phát hiện lỗi, xác minh tính ổn định của tính năng, tối ưu hiệu năng và độ tinh chỉnh UX, đồng thời giúp chúng tôi ưu tiên những gì cần xây tiếp theo.
-          description: Cải thiện Read Frog bằng cách giúp chúng tôi tìm lỗi, tinh chỉnh giao diện và hơn thế nữa
+          tooltip: Khi bật, Read Yuri sẽ gửi các tín hiệu sử dụng ẩn danh để phát hiện lỗi, xác minh tính ổn định của tính năng, tối ưu hiệu năng và độ tinh chỉnh UX, đồng thời giúp chúng tôi ưu tiên những gì cần xây tiếp theo.
+          description: Cải thiện Read Yuri bằng cách giúp chúng tôi tìm lỗi, tinh chỉnh giao diện và hơn thế nữa
     glossary:
       title: Bảng thuật ngữ
       pageDescription: Đặt bản dịch cố định cho những từ quan trọng với bạn, và chọn nơi áp dụng cho từng danh sách.
@@ -1634,7 +1692,7 @@ options:
       importModeMerge: Thêm vào danh sách
       importModeReplace: Thay thế danh sách
       importEmpty: Không tìm thấy thuật ngữ nào trong tệp đó.
-      importMissingHeader: "Tệp đó không phải là tệp xuất bộ thuật ngữ của Read Frog. Nó cần các cột sau:"
+      importMissingHeader: "Tệp đó không phải là tệp xuất bộ thuật ngữ của Read Yuri. Nó cần các cột sau:"
       importOverflow: "Lần nhập này sẽ vượt giới hạn $1 thuật ngữ. Không có gì thay đổi."
       importSuccess: "Đã nhập $1 thuật ngữ mới và cập nhật $2 thuật ngữ."
       importSkipped: "Đã bỏ qua $1 dòng không hợp lệ và $2 mục trùng lặp."
@@ -1672,7 +1730,7 @@ options:
       loadError: Không tải được trình độ đọc của bạn. Hãy thử lại sau.
   contextMenu:
     title: Menu ngữ cảnh
-    pageDescription: Kiểm soát các mục Read Frog trong menu chuột phải của trình duyệt.
+    pageDescription: Kiểm soát các mục Read Yuri trong menu chuột phải của trình duyệt.
     demoImageAlt: Demo menu ngữ cảnh
   translation:
     title: "Trang web"
@@ -1749,7 +1807,7 @@ options:
       description: Tùy chỉnh các loại Prompt khác nhau cho phép bạn tự điều chỉnh loại Prompt trong quá trình dịch. Prompt là văn bản mà người dùng gửi cho LLM.
       managePrompts: Quản lý prompt
       communityPrompts: Nhận hoặc chia sẻ prompt từ cộng đồng
-      communityPromptsUrl: https://github.com/mengxi-ream/read-frog/discussions/821
+      communityPromptsUrl: https://github.com/mengxi-ream/read-yuri/discussions/821
       variableReference: Tham chiếu biến
       variableReferenceUrl: https://readfrog.app/vi/docs/page-translation/prompts/variables
       addPrompt: Thêm Prompt
@@ -1892,7 +1950,7 @@ options:
       title: "Quyền dùng công cụ"
       description: "AI có hỏi bạn trước khi dùng từng công cụ hay không. Các công cụ sửa hoặc xóa ghi chú mặc định sẽ hỏi mỗi lần."
       loading: "Đang tải danh sách công cụ…"
-      unreachable: "Hiện không kết nối được với Read Frog nên chưa hiển thị các công cụ Notebase."
+      unreachable: "Hiện không kết nối được với Read Yuri nên chưa hiển thị các công cụ Notebase."
       signedOut: "Đăng nhập để thiết lập cả các công cụ Notebase tại đây."
       defaultIs: "Mặc định: $1"
       permission:
@@ -1914,13 +1972,13 @@ options:
       stopPreview: Dừng nghe thử $1
       previewFailed: Không phát được $1. Thử lại
       readFrog:
-        title: Dùng giọng Read Frog
-        description: Khi bật, văn bản được đọc bằng dịch vụ giọng nói của Read Frog. Khi tắt, dùng dịch vụ của Microsoft Edge.
+        title: Dùng giọng Read Yuri
+        description: Khi bật, văn bản được đọc bằng dịch vụ giọng nói của Read Yuri. Khi tắt, dùng dịch vụ của Microsoft Edge.
       language:
         title: Giọng nói theo ngôn ngữ
-        description: Chọn một ngôn ngữ, rồi chọn giọng đọc ngôn ngữ đó. Đặt lại sẽ trả về giọng mà Read Frog chọn cho ngôn ngữ này.
+        description: Chọn một ngôn ngữ, rồi chọn giọng đọc ngôn ngữ đó. Đặt lại sẽ trả về giọng mà Read Yuri chọn cho ngôn ngữ này.
         reset: Đặt lại
-        previewSample: Xin chào từ Read Frog! Đây là cách tôi sẽ phát âm khi đọc to.
+        previewSample: Xin chào từ Read Yuri! Đây là cách tôi sẽ phát âm khi đọc to.
       fallback:
         title: Giọng dự phòng
         description: Ngôn ngữ nào bạn chưa gán giọng riêng sẽ được đọc bằng giọng này.
@@ -2076,7 +2134,7 @@ options:
       title: "Gợi ý"
       siteIntros:
         title: "Giới thiệu tính năng trên trang web"
-        description: "Trên ChatGPT, Claude và các trang bài báo, sách điện tử, từ điển, một thẻ cho biết Read Frog làm được gì ở đó. Tối đa một thẻ mỗi tuần."
+        description: "Trên ChatGPT, Claude và các trang bài báo, sách điện tử, từ điển, một thẻ cho biết Read Yuri làm được gì ở đó. Tối đa một thẻ mỗi tuần."
     features:
       title: "Tính năng"
       customActions:
@@ -2096,7 +2154,7 @@ options:
         description: "Nhấn phím cách nhanh ba lần, hoặc phím tắt bạn đã đặt, trong bất kỳ ô nhập nào để dịch nội dung bạn vừa gõ"
       floatingButton:
         title: "Nút nổi"
-        description: "Hiển thị nút nổi trên các trang web để truy cập nhanh các tính năng Read Frog"
+        description: "Hiển thị nút nổi trên các trang web để truy cập nhanh các tính năng Read Yuri"
       selectionToolbar:
         title: "Thanh công cụ chọn"
         description: "Hiển thị thanh công cụ khi chọn văn bản trên trang web để dịch nhanh, đọc to và dùng các hành động AI"
@@ -2114,7 +2172,7 @@ options:
           description: "Hiển thị nút đọc, dùng để đọc to văn bản đã chọn"
       contextMenu:
         title: "Menu ngữ cảnh"
-        description: "Các mục Read Frog trong menu chuột phải của trình duyệt"
+        description: "Các mục Read Yuri trong menu chuột phải của trình duyệt"
       translationHub:
         title: "Trung tâm Dịch thuật"
         description: "Dịch văn bản với nhiều mô hình đồng thời"
@@ -2126,7 +2184,7 @@ options:
         description: "Dịch những từ quan trọng với bạn theo cách bạn đã chọn"
       fileTranslation:
         title: "Dịch tệp"
-        description: "Dịch PDF và đọc sách điện tử trên trang web Read Frog"
+        description: "Dịch PDF và đọc sách điện tử trên trang web Read Yuri"
       sidePanel:
         title: "Bảng điều khiển bên"
         description: "Trò chuyện và dịch trong bảng bên cạnh trang"
@@ -2154,7 +2212,7 @@ options:
       later: "Để sau"
       go: "Tặng bạn bè"
     album:
-      title: "Album tem Read Frog"
+      title: "Album tem Read Yuri"
       count: "$1 tem"
       stampValue: "1 tháng"
       slot:
@@ -2177,7 +2235,7 @@ options:
       copied: "Đã sao chép"
     how:
       title: "Bạn bè nhận thế nào"
-      step1: "Mở liên kết bạn gửi và đăng nhập Read Frog"
+      step1: "Mở liên kết bạn gửi và đăng nhập Read Yuri"
       step2: "Thêm một thẻ để bắt đầu một tháng dùng thử Pro miễn phí"
       step3: "Hủy trước khi hết hạn thì không mất phí; khi thanh toán, bạn nhận 10 triệu token"
       eligibility: "Chỉ dành cho tài khoản chưa từng đăng ký Pro hoặc Ultra"
@@ -2190,7 +2248,7 @@ options:
   rateUs:
     title: Đánh giá chúng tôi
   configMigration:
-    versionTooNew: Phiên bản cấu hình đã nhập mới hơn, vui lòng nâng cấp Read Frog lên phiên bản mới nhất
+    versionTooNew: Phiên bản cấu hình đã nhập mới hơn, vui lòng nâng cấp Read Yuri lên phiên bản mới nhất
     validationError: Xác thực cấu hình thất bại
 side:
   sourceLang: Ngôn ngữ nguồn
@@ -2239,8 +2297,8 @@ pageDiagnosis:
   framesNotIncluded: "Văn bản bên trong các khung nhúng không được tính ở đây."
   hint: "Nhấp vào một lý do để khoanh các đoạn tương ứng trên trang."
   close: "Đóng"
-  unavailable: "Read Frog không thể chạy trên trang này"
-  refreshNeeded: "Tải lại trang này để Read Frog chạy trên đó"
+  unavailable: "Read Yuri không thể chạy trên trang này"
+  refreshNeeded: "Tải lại trang này để Read Yuri chạy trên đó"
   refresh: "Tải lại"
   reasons:
     noProse: "Không có chữ để dịch"
@@ -2265,8 +2323,8 @@ annotation:
   failed: "Không lấy được nghĩa"
   remove: "Xóa chú thích"
   askChat: "Hỏi trong Trò chuyện"
-  chatWaiting: "Để trò chuyện về các từ bạn đã chú thích, hãy mở bảng điều khiển bên của Read Frog."
-  chatWaitingShortcut: "Để trò chuyện về các từ bạn đã chú thích, hãy mở bảng điều khiển bên của Read Frog hoặc nhấn $1."
+  chatWaiting: "Để trò chuyện về các từ bạn đã chú thích, hãy mở bảng điều khiển bên của Read Yuri."
+  chatWaitingShortcut: "Để trò chuyện về các từ bạn đã chú thích, hãy mở bảng điều khiển bên của Read Yuri hoặc nhấn $1."
   chatFailed: "Không mở được Trò chuyện. Hãy thử lại."
 speak:
   readAloudIn: Đọc to bằng
@@ -2280,9 +2338,9 @@ speak:
   failedToGenerateSpeech: Không thể tạo giọng nói
   failedToPlaySound: Không thể phát âm thanh
   playbackBlocked: Safari chỉ phát âm thanh ngay sau khi bạn nhấp vào trang. Vui lòng thử lại.
-  useReadFrogVoice: Chuyển sang giọng Read Frog
-  readFrogVoiceDailyLimit: Bạn đã dùng hết lượt giọng Read Frog hôm nay. Hãy thử lại sau hoặc tắt nó trong cài đặt Chuyển văn bản thành giọng nói.
-  readFrogVoiceUnavailable: Giọng Read Frog hiện không khả dụng. Hãy thử lại hoặc tắt nó trong cài đặt Chuyển văn bản thành giọng nói.
+  useReadFrogVoice: Chuyển sang giọng Read Yuri
+  readFrogVoiceDailyLimit: Bạn đã dùng hết lượt giọng Read Yuri hôm nay. Hãy thử lại sau hoặc tắt nó trong cài đặt Chuyển văn bản thành giọng nói.
+  readFrogVoiceUnavailable: Giọng Read Yuri hiện không khả dụng. Hãy thử lại hoặc tắt nó trong cài đặt Chuyển văn bản thành giọng nói.
   noTextSelected: Không có văn bản nào được chọn
   openaiNotConfigured: Nhà cung cấp OpenAI chưa được cấu hình hoặc chưa được bật
   openaiApiKeyNotConfigured: API key OpenAI chưa được cấu hình
@@ -2293,7 +2351,7 @@ pdfViewerButton:
   hide: "Ẩn trên trang này"
   openReader: "Mở trình đọc PDF"
   openTranslation: "Mở trang dịch PDF"
-  readerHint: "Trong trình đọc PDF của Read Frog, chọn văn bản để dịch, tra Từ điển, Phân tích câu hoặc đọc thành tiếng."
+  readerHint: "Trong trình đọc PDF của Read Yuri, chọn văn bản để dịch, tra Từ điển, Phân tích câu hoặc đọc thành tiếng."
   translateHint: "Dịch toàn bộ PDF. Công thức, bảng và hình giữ nguyên vị trí, đặt cạnh bản gốc."
   failed: "Không đọc được PDF này ở đây. Hãy tải xuống rồi mở trong trình đọc PDF."
   tooLarge: "PDF này lớn hơn 100 MB. Hãy tải xuống rồi mở trong trình đọc PDF."
@@ -2316,7 +2374,7 @@ siteIntro:
     action: "Dịch PDF"
   ebook:
     title: "Đọc cuốn sách này bằng hai ngôn ngữ"
-    description: "Mở EPUB trong Read Frog, mỗi đoạn nằm cạnh bản dịch."
+    description: "Mở EPUB trong Read Yuri, mỗi đoạn nằm cạnh bản dịch."
     action: "Mở trình đọc"
   dictionary:
     title: "Lưu lại những từ bạn đã tra"
@@ -2357,13 +2415,13 @@ action:
   saveToNotebaseConnectExisting: Kết nối Notebase hiện có
   saveToNotebaseGoConfigure: Cấu hình
   saveToNotebaseLoginConnectedTitle: Đăng nhập để lưu?
-  saveToNotebaseLoginConnectedDescription: Custom Action này đang kết nối với tài khoản bên dưới. Sau khi đăng nhập, Read Frog sẽ lưu vào Notebase hiện có nếu có thể, hoặc tạo Notebase mới cho tài khoản đã đăng nhập.
+  saveToNotebaseLoginConnectedDescription: Custom Action này đang kết nối với tài khoản bên dưới. Sau khi đăng nhập, Read Yuri sẽ lưu vào Notebase hiện có nếu có thể, hoặc tạo Notebase mới cho tài khoản đã đăng nhập.
   saveToNotebaseConnectionUnavailableTitle: Kết nối Notebase không khả dụng
   saveToNotebaseMissingNotebaseDescription: Notebase cũ không còn tồn tại hoặc tài khoản này không mở được. Hãy tạo Notebase mới và lưu kết quả này, hoặc kết nối Notebase hiện có trong Custom AI Actions.
   saveToNotebaseAccountUnavailableDescription: Tài khoản đã đăng nhập không khớp với tài khoản đã kết nối bên dưới. Tạo và lưu sẽ thay thế kết nối trước đó cùng các ánh xạ trường. Bạn cũng có thể kết nối Notebase hiện có trong Custom AI Actions.
   saveToNotebasePendingLogin: Đăng nhập để hoàn tất lưu
-  saveToNotebasePendingLoginDescription: Sau khi đăng nhập, Read Frog sẽ tự động tạo Notebase và lưu kết quả này.
-  saveToNotebasePendingConnectedLoginDescription: Sau khi đăng nhập, Read Frog sẽ lưu vào Notebase đã kết nối nếu có thể. Nếu tài khoản này không dùng được, Read Frog sẽ tạo Notebase mới và lưu kết quả này.
+  saveToNotebasePendingLoginDescription: Sau khi đăng nhập, Read Yuri sẽ tự động tạo Notebase và lưu kết quả này.
+  saveToNotebasePendingConnectedLoginDescription: Sau khi đăng nhập, Read Yuri sẽ lưu vào Notebase đã kết nối nếu có thể. Nếu tài khoản này không dùng được, Read Yuri sẽ tạo Notebase mới và lưu kết quả này.
   upgrade: Nâng cấp
   updatePayment: Cập nhật thanh toán
   buyAiCreditPack: "Mua gói nạp hạn mức AI"
@@ -2387,8 +2445,8 @@ action:
   followUpPlaceholder: Đặt câu hỏi tiếp theo
   followUpSend: Hỏi trong Trò chuyện
   followUpBack: Quay lại
-  followUpWaiting: Đã gửi đến Trò chuyện. Mở bảng điều khiển bên của Read Frog để xem câu trả lời.
-  followUpWaitingShortcut: "Đã gửi đến Trò chuyện. Mở bảng điều khiển bên của Read Frog hoặc nhấn $1 để xem câu trả lời."
+  followUpWaiting: Đã gửi đến Trò chuyện. Mở bảng điều khiển bên của Read Yuri để xem câu trả lời.
+  followUpWaitingShortcut: "Đã gửi đến Trò chuyện. Mở bảng điều khiển bên của Read Yuri hoặc nhấn $1 để xem câu trả lời."
   followUpFailed: Không gửi được câu hỏi đến Trò chuyện. Hãy thử lại.
 noteEdit:
   edit: Chỉnh sửa trước khi lưu
@@ -2472,7 +2530,7 @@ subtitles:
     downloadTranslatedComplete: Đã tải phụ đề đã dịch
     downloadSource: Tải phụ đề gốc
   state:
-    loading: Read Frog đang tải phụ đề
+    loading: Read Yuri đang tải phụ đề
     translating: Đang dịch…
     error: Đã xảy ra lỗi
   errors:
@@ -2617,8 +2675,8 @@ difficultWords:
   scanTooltip: Tiếp tục tô sáng những từ có lẽ bạn chưa biết
   clearTooltip: Bỏ tô sáng và dừng quét
   translationOnlyUnavailable: Không dùng được ở chế độ "Chỉ bản dịch", vì chế độ này không giữ văn bản gốc trên trang
-  unavailableHere: Read Frog không bật trên trang này
-  unavailableHereHint: Nếu trang đã mở từ trước khi cài đặt hoặc cập nhật Read Frog, hãy tải lại trang rồi thử lại.
+  unavailableHere: Read Yuri không bật trên trang này
+  unavailableHereHint: Nếu trang đã mở từ trước khi cài đặt hoặc cập nhật Read Yuri, hãy tải lại trang rồi thử lại.
   known: Đã biết
   knownDescription: Đánh dấu là đã biết. Từ này sẽ không được tô sáng nữa, trên trang này hay trang khác.
   markKnown: Tôi biết từ này
@@ -2665,11 +2723,11 @@ connectedApps:
     goConnect: "Kết nối"
     goEnable: "Bật"
     changeDefault: "Đổi nơi lưu mặc định"
-  maimemoNotepadBrief: "Từ đã lưu từ Read Frog"
+  maimemoNotepadBrief: "Từ đã lưu từ Read Yuri"
   maimemoNotepadCreated: "Đã tạo sổ từ “$1” trong Maimemo"
   maimemoNotepadLimit: "Maimemo không cho tạo thêm sổ từ trong tài khoản của bạn. Hãy chọn một sổ từ có sẵn."
   anki:
-    modelName: "Read Frog · $1"
+    modelName: "Read Yuri · $1"
     originField: "Nguồn"
   toast:
     notSaved: "Chưa lưu được."
@@ -2695,7 +2753,7 @@ connectedApps:
       notConnected: "Chưa kết nối Anki"
       notConnectedDescription: "Chưa lưu được. Hãy kết nối Anki trong cài đặt trước."
       badKeyDescription: "Chưa lưu được. API key của AnkiConnect không đúng."
-      permissionDeniedDescription: "Chưa lưu được. Anki không cho Read Frog kết nối."
+      permissionDeniedDescription: "Chưa lưu được. Anki không cho Read Yuri kết nối."
       addonOutdatedDescription: "Chưa lưu được. AnkiConnect đã cũ. Cập nhật rồi thử lại."
       modelMissingDescription: "Chưa lưu được. Anki không có kiểu ghi chú “$1”."
       modelFieldMissingDescription: "Chưa lưu được. Kiểu ghi chú “$1” không có trường “$2”."
@@ -2713,7 +2771,7 @@ connectedApps:
       notConnected: "Chưa kết nối Maimemo"
       notConnectedDescription: "Chưa lưu được. Hãy kết nối lại Maimemo trong cài đặt."
       rejected: "Maimemo không nhận từ này"
-      forbidden: "Maimemo từ chối yêu cầu của Read Frog"
+      forbidden: "Maimemo từ chối yêu cầu của Read Yuri"
       emptyFieldDescription: "“$1” đang trống."
       rejectedMessage: "Chưa lưu được. Maimemo trả lời: $1"
       unknownWord: "Từ điển Maimemo không có “$1”"
@@ -2743,7 +2801,7 @@ connectedApps:
       stepOpen: "Mở Anki trên máy tính này"
       stepInstall: "Công cụ → Tiện ích → Tải tiện ích, nhập mã $1 để cài AnkiConnect"
       stepRestart: "Khởi động lại Anki và để nó mở"
-      permissionDenied: "Anki không cho Read Frog kết nối. Cho phép trong cài đặt AnkiConnect rồi thử lại."
+      permissionDenied: "Anki không cho Read Yuri kết nối. Cho phép trong cài đặt AnkiConnect rồi thử lại."
       outdated: "AnkiConnect đã cũ. Trong Anki, kiểm tra cập nhật ở Công cụ → Tiện ích rồi thử lại"
       refused: "AnkiConnect trả lời: $1. Cập nhật AnkiConnect rồi thử lại"
       badKey: "AnkiConnect yêu cầu API key"
@@ -2770,9 +2828,9 @@ connectedApps:
       skipUndecidedOne: "Không lưu trường này"
       skipUndecidedMany: "Không lưu các trường này"
     maimemo:
-      connectHelp: "Mở trang cấp quyền của Maimemo trong thẻ mới: cho phép Read Frog ở đó rồi quay lại đây. Kết nối gắn với tài khoản Read Frog của bạn, dùng được trên mọi trình duyệt bạn đăng nhập."
-      needsAccount: "Cần đăng nhập Read Frog để kết nối Maimemo. Bấm Kết nối, bạn sẽ đăng nhập trước."
-      disconnectEverywhere: "Quyền truy cập Maimemo của Read Frog sẽ bị thu hồi trên mọi trình duyệt đăng nhập tài khoản này."
+      connectHelp: "Mở trang cấp quyền của Maimemo trong thẻ mới: cho phép Read Yuri ở đó rồi quay lại đây. Kết nối gắn với tài khoản Read Yuri của bạn, dùng được trên mọi trình duyệt bạn đăng nhập."
+      needsAccount: "Cần đăng nhập Read Yuri để kết nối Maimemo. Bấm Kết nối, bạn sẽ đăng nhập trước."
+      disconnectEverywhere: "Quyền truy cập Maimemo của Read Yuri sẽ bị thu hồi trên mọi trình duyệt đăng nhập tài khoản này."
       disconnectFailed: "Không ngắt kết nối Maimemo được. Lát nữa hãy thử lại."
       actionsTitle: "Hành động có thể lưu vào Maimemo"
       actionsHint: "Maimemo chỉ lưu chính từ đó; các trường khác không được lưu."
@@ -2799,7 +2857,7 @@ connectedApps:
       createNoteType: "Mới: “$1”"
       offline: "Không kết nối được Anki. Mở Anki để chọn bộ thẻ hoặc kiểu ghi chú khác."
       fieldsHint: "Mỗi trường có một trường riêng trong Anki: mặt trước hiện trường đầu, mặt sau hiện các trường còn lại. Chọn kiểu ghi chú của riêng bạn để ghép từng trường."
-      undecidedHint: "Các trường này chưa có trong kiểu ghi chú. Read Frog không bao giờ đổi kiểu ghi chú trong Anki: đổi trường sẽ khiến Anki tải lên toàn bộ bộ sưu tập ở lần đồng bộ tới."
+      undecidedHint: "Các trường này chưa có trong kiểu ghi chú. Read Yuri không bao giờ đổi kiểu ghi chú trong Anki: đổi trường sẽ khiến Anki tải lên toàn bộ bộ sưu tập ở lần đồng bộ tới."
       mappingAction: "Trường của hành động"
       mappingAnki: "Lưu vào Anki thành"
       skip: "Không lưu"

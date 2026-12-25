@@ -26,6 +26,6 @@ export function getEbookReaderBookId(
  * runtime stays out because the reader relays selections to the top frame
  * through the ebook selection bridge.
  */
-export function isReadFrogEbookSection(doc: Document): boolean {
+export function isReadYuriEbookSection(doc: Document): boolean {
   return doc.documentElement?.hasAttribute(EBOOK_SECTION_DOCUMENT_ATTRIBUTE) ?? false
 }

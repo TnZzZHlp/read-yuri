@@ -78,22 +78,22 @@ describe("the player's video", () => {
     const video = playerVideo()
 
     setDuration(video, 4419)
-    expect(video.getAttribute("data-read-frog-title-id")).toBe(titleId)
+    expect(video.getAttribute("data-read-yuri-title-id")).toBe(titleId)
 
     setDuration(video, Number.NaN, "emptied")
-    expect(video.hasAttribute("data-read-frog-title-id")).toBe(false)
+    expect(video.hasAttribute("data-read-yuri-title-id")).toBe(false)
   })
 
   it("is marked once its title's resources arrive after its length", () => {
     const video = playerVideo()
     setDuration(video, 3495)
-    expect(video.hasAttribute("data-read-frog-title-id")).toBe(false)
+    expect(video.hasAttribute("data-read-yuri-title-id")).toBe(false)
 
     const titleId = nextTitleId()
     recordPlaybackResources(titleId, resources(3_495_000))
     markUnmarkedVideo()
 
-    expect(video.getAttribute("data-read-frog-title-id")).toBe(titleId)
+    expect(video.getAttribute("data-read-yuri-title-id")).toBe(titleId)
   })
 
   it("is marked again with the next title when its length changes", () => {
@@ -106,7 +106,7 @@ describe("the player's video", () => {
     setDuration(video, 2640)
     setDuration(video, 2580)
 
-    expect(video.getAttribute("data-read-frog-title-id")).toBe(next)
+    expect(video.getAttribute("data-read-yuri-title-id")).toBe(next)
   })
 
   it("keeps its title when an equally long one is asked for later", () => {
@@ -118,7 +118,7 @@ describe("the player's video", () => {
     recordPlaybackResources(nextTitleId(), resources(1_440_000))
     markUnmarkedVideo()
 
-    expect(video.getAttribute("data-read-frog-title-id")).toBe(playing)
+    expect(video.getAttribute("data-read-yuri-title-id")).toBe(playing)
   })
 
   it("leaves a video outside the player alone", () => {
@@ -128,7 +128,7 @@ describe("the player's video", () => {
 
     setDuration(trailer, 17)
 
-    expect(trailer.hasAttribute("data-read-frog-title-id")).toBe(false)
+    expect(trailer.hasAttribute("data-read-yuri-title-id")).toBe(false)
   })
 })
 

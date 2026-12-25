@@ -39,7 +39,7 @@ describe("getOrCreateWebPageContext", () => {
     document.title = "Original Title"
     document.body.innerHTML = "<main>Page body</main>"
     window.history.replaceState({}, "", "/article")
-    delete window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
+    delete window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
   })
 
   it("keeps the original title stable on the same URL", async () => {
@@ -274,7 +274,7 @@ describe("getOrCreateWebPageContext", () => {
 })
 
 describe("extractPageMarkdown without page translation", () => {
-  const WRAPPER = `<span class="notranslate read-frog-translated-content-wrapper">`
+  const WRAPPER = `<span class="notranslate read-yuri-translated-content-wrapper">`
 
   /** The document Defuddle was given to parse. */
   const parsedDocument = () => mockDefuddleConstructor.mock.lastCall?.[0] as Document
@@ -291,13 +291,13 @@ describe("extractPageMarkdown without page translation", () => {
     document.title = "Original Title"
     document.body.innerHTML = "<main><p>Page body</p></main>"
     window.history.replaceState({}, "", "/article")
-    delete window.__READ_FROG_TRANSLATED_DOCUMENT_TITLE__
-    delete window.__READ_FROG_RESTORE_SOURCE_IN_COPY__
+    delete window.__READ_YURI_TRANSLATED_DOCUMENT_TITLE__
+    delete window.__READ_YURI_RESTORE_SOURCE_IN_COPY__
   })
 
   it("parses a page that page translation has left nothing on as it stands", async () => {
     const restore = vi.fn<(live: Node, copy: Node) => void>()
-    window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = restore
+    window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = restore
     const { extractPageMarkdown } = await loadModule()
 
     await extractPageMarkdown(100, { withoutPageTranslation: true })
@@ -310,7 +310,7 @@ describe("extractPageMarkdown without page translation", () => {
   })
 
   it("takes every translation wrapper out of what is parsed, and none off the page", async () => {
-    document.body.innerHTML = `<main><p>Page body${WRAPPER}<br><span>页面正文</span></span></p><p>Next${WRAPPER}<span class="read-frog-spinner"></span></span></p></main>`
+    document.body.innerHTML = `<main><p>Page body${WRAPPER}<br><span>页面正文</span></span></p><p>Next${WRAPPER}<span class="read-yuri-spinner"></span></span></p></main>`
     const shown = document.body.innerHTML
     const { extractPageMarkdown } = await loadModule()
 
@@ -330,9 +330,9 @@ describe("extractPageMarkdown without page translation", () => {
   })
 
   it("has the content runtime put the page's own text back in a copy that no window holds", async () => {
-    document.body.innerHTML = `<main><p data-read-frog-translation-only="">页面正文</p>${WRAPPER}译文</span></main>`
+    document.body.innerHTML = `<main><p data-read-yuri-translation-only="">页面正文</p>${WRAPPER}译文</span></main>`
     let given: { live: Node; pairsOff: boolean; view: Window | null | undefined } | undefined
-    window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = (live, copy) => {
+    window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = (live, copy) => {
       given = {
         live,
         // Node for node the page still, wrappers and all: the two are walked together.
@@ -347,14 +347,14 @@ describe("extractPageMarkdown without page translation", () => {
 
     expect(given).toEqual({ live: document.documentElement, pairsOff: true, view: null })
     expect(parsedDocument().body.innerHTML).toBe(
-      `<main><p data-read-frog-translation-only="">Page body</p></main>`,
+      `<main><p data-read-yuri-translation-only="">Page body</p></main>`,
     )
     expect(document.querySelector("p")!.textContent).toBe("页面正文")
   })
 
   it("still takes the wrappers out when the content runtime fails to put the text back", async () => {
     document.body.innerHTML = `<main><p>Page body${WRAPPER}页面正文</span></p></main>`
-    window.__READ_FROG_RESTORE_SOURCE_IN_COPY__ = () => {
+    window.__READ_YURI_RESTORE_SOURCE_IN_COPY__ = () => {
       throw new Error("restore failed")
     }
     const { extractPageMarkdown } = await loadModule()
@@ -374,12 +374,12 @@ describe("extractPageMarkdown without page translation", () => {
   // After an extension update a script injected into the tab runs in a new world, which on
   // Chrome has no restore set, on a page the runtime that is gone has left its translations on.
   it("reads a translation in place of the text it displaced when nothing puts that back", async () => {
-    const only = `<span class="notranslate read-frog-translated-content-wrapper" data-read-frog-translation-mode="translationOnly">`
-    const bilingual = `<span class="notranslate read-frog-translated-content-wrapper" data-read-frog-translation-mode="bilingual">`
+    const only = `<span class="notranslate read-yuri-translated-content-wrapper" data-read-yuri-translation-mode="translationOnly">`
+    const bilingual = `<span class="notranslate read-yuri-translated-content-wrapper" data-read-yuri-translation-mode="bilingual">`
     document.body.innerHTML =
       `<main><p>Page body${bilingual}页面正文</span></p><p>${only}只剩译文的一段</span></p>` +
-      `<p>Still waiting${only}<span class="read-frog-spinner"></span></span></p>` +
-      `<p>Failed${only}<span class="read-frog-translation-error-container"></span></span></p></main>`
+      `<p>Still waiting${only}<span class="read-yuri-spinner"></span></span></p>` +
+      `<p>Failed${only}<span class="read-yuri-translation-error-container"></span></span></p></main>`
     const { extractPageMarkdown } = await loadModule()
 
     await extractPageMarkdown(100, { withoutPageTranslation: true })

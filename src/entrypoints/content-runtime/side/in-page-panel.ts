@@ -30,7 +30,7 @@ const MAX_WINDOW_SHARE = 2 / 3
 const WIDTH_KEY = "local:inPagePanelWidth"
 const SLIDE_MS = 150
 
-const HOST_TAG = "read-frog-side-panel"
+const HOST_TAG = "read-yuri-side-panel"
 
 const FRAME_CSS = `
 .edge {

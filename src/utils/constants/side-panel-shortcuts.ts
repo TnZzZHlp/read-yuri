@@ -1,7 +1,7 @@
 export type SidePanelShortcutId = "panel" | "translate"
 
 /**
- * The side panel's keys, which the page listens for as it does for Read Frog's other shortcuts
+ * The side panel's keys, which the page listens for as it does for Read Yuri's other shortcuts
  * (content-runtime/host/bind-side-panel-shortcuts.ts), and the panel while it has the focus.
  * ChromeOS keeps Alt+Shift+S and Alt+Shift+L for itself: a page there never hears them.
  */

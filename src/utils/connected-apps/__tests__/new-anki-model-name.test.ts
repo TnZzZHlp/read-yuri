@@ -14,20 +14,20 @@ describe("pickNewAnkiModelName", () => {
     const getModelFields = fieldsOf({})
 
     await expect(
-      pickNewAnkiModelName("Read Frog · Dictionary", FIELDS, ["Basic"], getModelFields),
-    ).resolves.toBe("Read Frog · Dictionary")
+      pickNewAnkiModelName("Read Yuri · Dictionary", FIELDS, ["Basic"], getModelFields),
+    ).resolves.toBe("Read Yuri · Dictionary")
     expect(getModelFields).not.toHaveBeenCalled()
   })
 
   it("reuses a note type of that name that has every field, as an earlier save made it", async () => {
     await expect(
       pickNewAnkiModelName(
-        "Read Frog · Dictionary",
+        "Read Yuri · Dictionary",
         FIELDS,
-        ["Basic", "Read Frog · Dictionary"],
-        fieldsOf({ "Read Frog · Dictionary": [...FIELDS, "Extra"] }),
+        ["Basic", "Read Yuri · Dictionary"],
+        fieldsOf({ "Read Yuri · Dictionary": [...FIELDS, "Extra"] }),
       ),
-    ).resolves.toBe("Read Frog · Dictionary")
+    ).resolves.toBe("Read Yuri · Dictionary")
   })
 
   // A field the action gained after the first save: the note type made then
@@ -35,37 +35,37 @@ describe("pickNewAnkiModelName", () => {
   it("numbers the name when Anki's note type of that name lacks a field", async () => {
     await expect(
       pickNewAnkiModelName(
-        "Read Frog · Dictionary",
+        "Read Yuri · Dictionary",
         [...FIELDS, "Example"],
-        ["Read Frog · Dictionary"],
-        fieldsOf({ "Read Frog · Dictionary": FIELDS }),
+        ["Read Yuri · Dictionary"],
+        fieldsOf({ "Read Yuri · Dictionary": FIELDS }),
       ),
-    ).resolves.toBe("Read Frog · Dictionary 2")
+    ).resolves.toBe("Read Yuri · Dictionary 2")
   })
 
   it("skips numbered names taken by note types that lack a field too", async () => {
     await expect(
       pickNewAnkiModelName(
-        "Read Frog · Dictionary",
+        "Read Yuri · Dictionary",
         [...FIELDS, "Example"],
-        ["Read Frog · Dictionary", "Read Frog · Dictionary 2", "Read Frog · Dictionary 3"],
+        ["Read Yuri · Dictionary", "Read Yuri · Dictionary 2", "Read Yuri · Dictionary 3"],
         fieldsOf({
-          "Read Frog · Dictionary": FIELDS,
-          "Read Frog · Dictionary 2": ["Front", "Back"],
-          "Read Frog · Dictionary 3": [...FIELDS, "Example"],
+          "Read Yuri · Dictionary": FIELDS,
+          "Read Yuri · Dictionary 2": ["Front", "Back"],
+          "Read Yuri · Dictionary 3": [...FIELDS, "Example"],
         }),
       ),
-    ).resolves.toBe("Read Frog · Dictionary 3")
+    ).resolves.toBe("Read Yuri · Dictionary 3")
   })
 
   it("moves past a name whose fields Anki doesn't say", async () => {
     await expect(
       pickNewAnkiModelName(
-        "Read Frog · Dictionary",
+        "Read Yuri · Dictionary",
         FIELDS,
-        ["Read Frog · Dictionary"],
+        ["Read Yuri · Dictionary"],
         fieldsOf({}),
       ),
-    ).resolves.toBe("Read Frog · Dictionary 2")
+    ).resolves.toBe("Read Yuri · Dictionary 2")
   })
 })

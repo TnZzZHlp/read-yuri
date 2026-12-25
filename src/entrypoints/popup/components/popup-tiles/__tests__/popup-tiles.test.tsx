@@ -11,9 +11,6 @@ import { PopupTiles } from ".."
 
 const mocks = vi.hoisted(() => ({
   sendMessage: vi.fn<(...args: any[]) => Promise<unknown>>(),
-  openLogIn: vi.fn<() => void>(),
-  openInNewTab: vi.fn<(url: string) => Promise<void>>(async () => {}),
-  signedIn: true,
 }))
 
 vi.mock("@/utils/message", () => ({ sendMessage: mocks.sendMessage }))
@@ -21,11 +18,6 @@ vi.mock("@/components/ui/base-ui/toast", () => ({
   toastManager: { add: vi.fn<(toast: unknown) => string>() },
 }))
 vi.mock("@/utils/i18n", () => ({ i18n: { t: (key: string) => key } }))
-vi.mock("@/utils/difficult-words/tab-state", () => ({
-  useDifficultWordsSignedIn: () => ({ data: mocks.signedIn }),
-}))
-vi.mock("@/components/user-account-menu/shared", () => ({ openLogIn: mocks.openLogIn }))
-vi.mock("@/utils/navigation", () => ({ openInNewTab: mocks.openInNewTab }))
 vi.mock("@/hooks/use-feature-on", () => ({ useFeatureOn: () => true }))
 vi.mock("@/utils/atoms/config", async () => {
   const jotai = await import("jotai")
@@ -35,7 +27,6 @@ vi.mock("@/utils/atoms/config", async () => {
   return {
     configAtom,
     configFieldsAtomMap: {
-      difficultWords: field("difficultWords"),
       pageTranslation: field("pageTranslation"),
       sidePanel: field("sidePanel"),
       siteControl: field("siteControl"),
@@ -43,19 +34,17 @@ vi.mock("@/utils/atoms/config", async () => {
     },
   }
 })
-const siteBlocked = vi.hoisted(() => ({ value: false }))
 vi.mock("../../../atoms/auto-translate", () => ({ isPageTranslatedAtom: atom(false) }))
 vi.mock("../../../atoms/ignore", () => ({ isIgnoreTabAtom: atom(false) }))
 vi.mock("../../../atoms/site-control", () => ({
   isCurrentSiteInWhitelistAtom: atom(false),
-  isCurrentSiteInBlacklistAtom: atom(() => siteBlocked.value),
+  isCurrentSiteInBlacklistAtom: atom(false),
 }))
 // Stubbed: these tests are about the tiles, not the switches in the settings drawer.
 vi.mock("../../always-translate", () => ({ AlwaysTranslate: () => null }))
 vi.mock("../../node-translation-hotkey-selector", () => ({ default: () => null }))
 vi.mock("../../site-control-toggle", () => ({ SiteControlToggle: () => null }))
 
-const SCAN = "difficultWords.name"
 const FILES = "options.simpleMode.features.fileTranslation.title"
 const PANEL = "options.simpleMode.features.sidePanel.title"
 const SETTINGS = "popup.translationSettings.title"
@@ -93,14 +82,10 @@ beforeEach(() => {
   vi.spyOn(browser.windows, "getCurrent").mockResolvedValue({ id: 3 } as any)
   Object.assign(browser, { sidePanel: { open: sidePanelOpen } })
   vi.spyOn(window, "close").mockImplementation(() => {})
-  mocks.sendMessage.mockImplementation(async (type: string) =>
-    type === "getDifficultWordsState" ? { enabled: false, count: 0 } : undefined,
-  )
+  mocks.sendMessage.mockResolvedValue(undefined)
 })
 
 afterEach(() => {
-  mocks.signedIn = true
-  siteBlocked.value = false
   vi.unstubAllEnvs()
   vi.clearAllMocks()
   vi.restoreAllMocks()
@@ -113,7 +98,7 @@ describe("popup tiles", () => {
       vi.stubEnv("BROWSER", target)
       renderTiles()
 
-      expect((await tileRow()).names).toEqual([SCAN, FILES, PANEL, SETTINGS])
+      expect((await tileRow()).names).toEqual([FILES, PANEL, SETTINGS])
     },
   )
 
@@ -124,74 +109,10 @@ describe("popup tiles", () => {
     })
     try {
       renderTiles()
-      expect((await tileRow()).names).toEqual([SCAN, FILES, SETTINGS])
+      expect((await tileRow()).names).toEqual([FILES, SETTINGS])
     } finally {
       vi.unstubAllGlobals()
     }
-  })
-
-  describe("difficult words", () => {
-    it("starts marking the page", async () => {
-      renderTiles()
-      const tile = await screen.findByRole("button", { name: SCAN })
-      expect(tile).toHaveAttribute("aria-pressed", "false")
-
-      await waitFor(() => expect(tile).not.toHaveAttribute("aria-disabled"))
-      fireEvent.click(tile)
-
-      await waitFor(() => {
-        expect(mocks.sendMessage).toHaveBeenCalledWith(
-          "setDifficultWordsEnabled",
-          { enabled: true },
-          { tabId: 7, frameId: 0 },
-        )
-      })
-    })
-
-    it("does nothing on a site Read Frog is off on", async () => {
-      siteBlocked.value = true
-      renderTiles()
-
-      const tile = await screen.findByRole("button", { name: SCAN })
-      await waitFor(() => expect(tile).toHaveAttribute("aria-disabled", "true"))
-      fireEvent.click(tile)
-
-      expect(mocks.sendMessage).not.toHaveBeenCalledWith(
-        "setDifficultWordsEnabled",
-        expect.anything(),
-        expect.anything(),
-      )
-    })
-
-    it("sends a signed-out reader to log in", async () => {
-      mocks.signedIn = false
-      renderTiles()
-
-      fireEvent.click(await screen.findByRole("button", { name: SCAN }))
-
-      expect(mocks.openLogIn).toHaveBeenCalledTimes(1)
-      expect(mocks.sendMessage).not.toHaveBeenCalledWith(
-        "setDifficultWordsEnabled",
-        expect.anything(),
-        expect.anything(),
-      )
-    })
-
-    it("still clears a marked page once the reader is signed out", async () => {
-      mocks.signedIn = false
-      mocks.sendMessage.mockImplementation(async (type: string) =>
-        type === "getDifficultWordsState" ? { enabled: true, count: 3 } : undefined,
-      )
-      renderTiles()
-      fireEvent.click(await screen.findByRole("button", { name: "difficultWords.clearCount" }))
-      await waitFor(() => {
-        expect(mocks.sendMessage).toHaveBeenCalledWith(
-          "setDifficultWordsEnabled",
-          { enabled: false },
-          { tabId: 7, frameId: 0 },
-        )
-      })
-    })
   })
 
   it("opens the side panel of its window as the click is handled, then closes the popup", async () => {

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { mountCourseraTranslateButton, removeCourseraTranslateButton } from "../translate-button"
 
 vi.mock("../../../renderer/render-translate-button", () => ({
-  renderSubtitlesTranslateButton: () => document.createElement("read-frog-button"),
+  renderSubtitlesTranslateButton: () => document.createElement("read-yuri-button"),
 }))
 vi.mock("@/utils/react-shadow-host/create-shadow-host", () => ({
   removeReactShadowHost: (host: Element) => host.remove(),
@@ -38,9 +38,9 @@ describe("mountCourseraTranslateButton", () => {
     mountCourseraTranslateButton(adapter)
 
     expect(document.getElementById("settings")?.previousElementSibling?.tagName).toBe(
-      "READ-FROG-BUTTON",
+      "READ-YURI-BUTTON",
     )
-    expect(document.querySelectorAll("read-frog-button")).toHaveLength(1)
+    expect(document.querySelectorAll("read-yuri-button")).toHaveLength(1)
   })
 
   it("puts the button back once Coursera rebuilds its controls", () => {
@@ -51,9 +51,9 @@ describe("mountCourseraTranslateButton", () => {
     mountCourseraTranslateButton(adapter)
 
     expect(document.getElementById("settings")?.previousElementSibling?.tagName).toBe(
-      "READ-FROG-BUTTON",
+      "READ-YURI-BUTTON",
     )
-    expect(document.querySelectorAll("read-frog-button")).toHaveLength(1)
+    expect(document.querySelectorAll("read-yuri-button")).toHaveLength(1)
   })
 
   it("puts the button in the player subtitles follow, not the first one on the page", () => {
@@ -64,9 +64,9 @@ describe("mountCourseraTranslateButton", () => {
     mountCourseraTranslateButton(adapter)
 
     expect(document.getElementById("second")?.previousElementSibling?.tagName).toBe(
-      "READ-FROG-BUTTON",
+      "READ-YURI-BUTTON",
     )
-    expect(document.querySelectorAll("read-frog-button")).toHaveLength(1)
+    expect(document.querySelectorAll("read-yuri-button")).toHaveLength(1)
   })
 
   it("takes the button out of the old player while the new one has no settings button yet", () => {
@@ -75,18 +75,18 @@ describe("mountCourseraTranslateButton", () => {
       <div id="next" data-testid="playerContainer"><video src="https://example.com/b.mp4"></video></div>`
     mountCourseraTranslateButton(adapter)
     expect(document.getElementById("first")?.previousElementSibling?.tagName).toBe(
-      "READ-FROG-BUTTON",
+      "READ-YURI-BUTTON",
     )
 
     const next = document.getElementById("next")!
     Object.defineProperty(next.querySelector("video"), "paused", { value: false })
     mountCourseraTranslateButton(adapter)
-    expect(document.querySelectorAll("read-frog-button")).toHaveLength(0)
+    expect(document.querySelectorAll("read-yuri-button")).toHaveLength(0)
 
     next.insertAdjacentHTML("beforeend", row("second"))
     mountCourseraTranslateButton(adapter)
     expect(document.getElementById("second")?.previousElementSibling?.tagName).toBe(
-      "READ-FROG-BUTTON",
+      "READ-YURI-BUTTON",
     )
   })
 })

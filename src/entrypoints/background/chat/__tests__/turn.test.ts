@@ -1,5 +1,5 @@
 import type { LLMProviderConfig } from "@read-frog/providers"
-import type { LanguageModelV4 } from "../hosted-model"
+import type { LanguageModel } from "ai"
 import type { ChatModel } from "../model"
 import type { ChatToolEntry } from "../tools"
 import type { ContextLimits } from "@/utils/chat/budget"
@@ -32,11 +32,11 @@ import { ChatContextOverflowError, ChatStepTooLargeError } from "@/utils/chat/re
 import { createConversationRecord } from "@/utils/chat/store"
 import { chatSystemPrompt } from "@/utils/chat/system-prompt"
 import { estimateTokens } from "@/utils/chat/tokens"
-import { BackgroundStreamError } from "../../background-stream"
 import { createPageTools } from "../page-tools"
 import { toToolSet } from "../tools"
 import { readSettledConversation, startChatTurn } from "../turn"
 
+type LanguageModelV4 = Extract<LanguageModel, { specificationVersion: "v4" }>
 type StreamPart =
   Awaited<ReturnType<LanguageModelV4["doStream"]>>["stream"] extends ReadableStream<infer Chunk>
     ? Chunk
@@ -47,7 +47,6 @@ type Part = ChatUIMessage["parts"][number]
 type ReadPage = (input: unknown) => Promise<string>
 
 const mocks = vi.hoisted(() => ({
-  captureFeatureUsed: vi.fn<(properties: unknown, tab?: unknown) => Promise<void>>(async () => {}),
   recordActiveDay: vi.fn<() => Promise<void>>(async () => {}),
 }))
 
@@ -55,10 +54,6 @@ const state = vi.hoisted(() => ({
   records: new Map<string, unknown>(),
   chatModel: undefined as unknown,
   readPage: undefined as unknown as import("vitest").Mock<(input: unknown) => Promise<string>>,
-  /** The server's tool list as a turn waits for it; none, at once, unless a test sets it. */
-  listTools: undefined as ((signal: AbortSignal) => Promise<unknown[] | null>) | undefined,
-  /** The notebook tools a turn is given, as entries; none unless a test sets them. */
-  notebookTools: [] as ChatToolEntry[],
   /** What the user chose for the tools. */
   choices: {} as Record<string, "allow" | "ask" | "off">,
   /** The images kept in this browser, by id, as a step sends them. */
@@ -91,10 +86,6 @@ vi.mock("@/utils/chat/store", async (importOriginal) => {
   }
 })
 
-vi.mock("../../analytics", () => ({
-  captureFeatureUsedEventInBackground: mocks.captureFeatureUsed,
-}))
-
 vi.mock("@/utils/feature-active-days", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/utils/feature-active-days")>()),
   recordFeatureActiveDay: mocks.recordActiveDay,
@@ -109,13 +100,6 @@ vi.mock("../model", () => ({
 
 vi.mock("../web-tools", () => ({
   createWebTools: vi.fn<() => ChatToolEntry[]>(() => state.webTools),
-}))
-
-vi.mock("../notebook-tools", () => ({
-  listNotebookTools: vi.fn<(signal: AbortSignal) => Promise<unknown[] | null>>(async (signal) =>
-    state.listTools ? await state.listTools(signal) : [],
-  ),
-  createNotebookTools: vi.fn<() => unknown[]>(() => state.notebookTools),
 }))
 
 vi.mock("../tool-permissions", () => ({
@@ -384,14 +368,11 @@ function seed(turns: number, tokens: number) {
 const page = (tokens: number) => "frog ".repeat(Math.ceil((tokens * 3) / 5))
 
 beforeEach(() => {
-  mocks.captureFeatureUsed.mockClear()
   mocks.recordActiveDay.mockClear()
   vi.mocked(createPageTools).mockClear()
   state.records.clear()
   state.readPage = vi.fn<ReadPage>(async () => "The goliath frog is the largest frog.")
-  state.listTools = undefined
   state.images.clear()
-  state.notebookTools = []
   state.choices = {}
   state.webTools = []
 })
@@ -713,18 +694,11 @@ describe("startChatTurn", () => {
       expect(lastAnswer().metadata?.turn).toEqual({ status: "done" })
     })
 
-    it("reports the turn once, with what it took", async () => {
+    it("records an active day for the turn", async () => {
       useModel([callsReadPage(), says("It is the goliath frog.")])
       await run(submit("Which frog is the largest?"))
 
-      await vi.waitFor(() => expect(mocks.captureFeatureUsed).toHaveBeenCalledTimes(1))
-      expect(mocks.captureFeatureUsed.mock.calls[0]![0]).toMatchObject({
-        feature: "chat",
-        outcome: "success",
-        step_count: 2,
-        tool_call_count: 1,
-      })
-      expect(mocks.recordActiveDay).toHaveBeenCalledTimes(1)
+      await vi.waitFor(() => expect(mocks.recordActiveDay).toHaveBeenCalledTimes(1))
     })
 
     it("keeps how its model counts tokens with the answer, for the turns that follow", async () => {
@@ -841,19 +815,6 @@ describe("startChatTurn", () => {
       expect(answer.parts).toEqual([])
       expect(answer.metadata?.turn).toMatchObject({ status: "failed", kind: "error" })
       expect(chunks.at(-1)).toMatchObject({ type: "finish" })
-      await vi.waitFor(() => expect(mocks.captureFeatureUsed).toHaveBeenCalledTimes(1))
-      expect(mocks.captureFeatureUsed.mock.calls[0]![0]).toMatchObject({ outcome: "failure" })
-    })
-
-    it("says what the user can do about a failure the server names a way past", async () => {
-      useModel([
-        new BackgroundStreamError("HOSTED_AI_TIER_RESTRICTED", "Upgrade to use this model"),
-      ])
-      await run(submit("Tell me about frogs"))
-
-      const turn = lastAnswer().metadata?.turn
-      expect(turn).toMatchObject({ status: "failed", kind: "error" })
-      expect(turn?.status === "failed" && turn.error.action).toBeTruthy()
     })
 
     it("goes on from the steps that were kept when asked to try again, running no tool twice", async () => {
@@ -1023,20 +984,6 @@ describe("startChatTurn", () => {
         state: "output-error",
         errorText: STOPPED_CALL_NOTE,
       })
-    })
-
-    it("stops before the model is asked when it is stopped while the tools are listed", async () => {
-      const stop = new AbortController()
-      state.listTools = async (signal) =>
-        await new Promise((resolve) => signal.addEventListener("abort", () => resolve(null)))
-      const { prompts } = useModel([])
-      const { done } = start(submit("Hi"), stop.signal)
-      await vi.waitFor(() => expect(stored()).toBeDefined())
-      stop.abort()
-      await done
-
-      expect(prompts).toEqual([])
-      expect(lastAnswer().metadata?.turn).toEqual({ status: "stopped" })
     })
   })
 
@@ -1885,7 +1832,7 @@ describe("startChatTurn", () => {
 
     beforeEach(() => {
       deleteNotes.mockClear()
-      state.notebookTools = [DELETE_NOTES]
+      state.webTools = [DELETE_NOTES]
     })
 
     it("ends the turn as waiting before a call that changes the user's notes, which does not run", async () => {
@@ -2009,10 +1956,7 @@ describe("startChatTurn", () => {
       expect(toolNames[0]).toEqual(["read_page"])
     })
 
-    // Told to read the page without the tool, a model calls it all the same;
-    // told nothing of why it has no notebook tools, it tells a user who is
-    // signed in to sign in.
-    it("tells the model why it has no tool for the page or the notebooks, when the user turned them off", async () => {
+    it("tells the model why it has no tool for the page when the user turned it off", async () => {
       state.choices = { delete_notes: "off", read_page: "off" }
       const { prompts, toolNames } = useModel([says("Hello.")])
       await run(submit("Hi"))
@@ -2020,7 +1964,7 @@ describe("startChatTurn", () => {
       expect(toolNames[0]).toEqual([])
       expect(prompts[0]![0]).toEqual({
         role: "system",
-        content: chatSystemPrompt([], { notebookTools: ["delete_notes"] }),
+        content: chatSystemPrompt([]),
       })
     })
 
@@ -2176,31 +2120,6 @@ describe("startChatTurn", () => {
         output: { text: STOPPED_CALL_NOTE, isError: true },
       })
       expect(callOf("call_n2")).toMatchObject({
-        state: "output-error",
-        errorText: STOPPED_NOT_RUN_CALL_NOTE,
-      })
-    })
-
-    it("says a call the user allowed never ran when they stop the answer before it has its tools", async () => {
-      useModel([callsDeleteNotes()])
-      await run(submit("Delete the note on frogs"))
-
-      const stop = new AbortController()
-      let listing = false
-      state.listTools = async (signal) => {
-        listing = true
-        return await new Promise((resolve) => signal.addEventListener("abort", () => resolve(null)))
-      }
-      const { prompts } = useModel([])
-      const { done } = start(decide(true), stop.signal)
-      await vi.waitFor(() => expect(listing).toBe(true))
-      stop.abort()
-      await done
-
-      expect(prompts).toEqual([])
-      expect(deleteNotes).not.toHaveBeenCalled()
-      expect(lastAnswer().metadata?.turn).toEqual({ status: "stopped" })
-      expect(callOf("call_d")).toMatchObject({
         state: "output-error",
         errorText: STOPPED_NOT_RUN_CALL_NOTE,
       })

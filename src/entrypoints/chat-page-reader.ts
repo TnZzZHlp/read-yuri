@@ -2,7 +2,7 @@ import type { ExtractedPage } from "@/utils/chat/read-page"
 import { defineUnlistedScript } from "#imports"
 import { PAGE_MAX_CHARS } from "@/utils/chat/read-page"
 import { getSourceDocumentTitle } from "@/utils/content/document-title"
-import { isReadFrogEbookSection } from "@/utils/ebook-section"
+import { isReadYuriEbookSection } from "@/utils/ebook-section"
 import { extractPageContent } from "@/utils/host/translate/webpage-context"
 import { setupContentScriptLogging } from "@/utils/logging/setup"
 
@@ -22,7 +22,7 @@ import { setupContentScriptLogging } from "@/utils/logging/setup"
  */
 export default defineUnlistedScript(async (): Promise<ExtractedPage | null> => {
   const inFrame = window.parent !== window
-  if (inFrame && !isReadFrogEbookSection(document)) return null
+  if (inFrame && !isReadYuriEbookSection(document)) return null
 
   setupContentScriptLogging()
   const content = await extractPageContent(PAGE_MAX_CHARS, { withoutPageTranslation: true })

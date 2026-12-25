@@ -29,8 +29,8 @@ const dictionary = {
 }
 
 const names = {
-  deckName: "Read Frog",
-  modelName: "Read Frog · Dictionary",
+  deckName: "Read Yuri",
+  modelName: "Read Yuri · Dictionary",
   originFieldName: "Source",
 }
 
@@ -40,8 +40,8 @@ describe("default Anki settings", () => {
   it("gives every field but the annotations a field of its own, and one for the source", () => {
     expect(createDefaultAnkiSettings(dictionary, names)).toEqual({
       enabled: true,
-      deckName: "Read Frog",
-      modelName: "Read Frog · Dictionary",
+      deckName: "Read Yuri",
+      modelName: "Read Yuri · Dictionary",
       createdModelFields: ["Term", "Definition", "Sentence", "Source"],
       mappings: [
         { fieldId: "default-dictionary-term", ankiField: "Term" },
@@ -159,8 +159,8 @@ describe("buildAnkiSavePayload", () => {
       ),
     ).toEqual({
       app: "anki",
-      deckName: "Read Frog",
-      modelName: "Read Frog · Dictionary",
+      deckName: "Read Yuri",
+      modelName: "Read Yuri · Dictionary",
       createModelFields: ["Term", "Definition", "Sentence", "Source"],
       requiredFields: ["Term", "Definition", "Sentence", "Source"],
       notes: [
@@ -212,7 +212,7 @@ describe("buildMaimemoSavePayload", () => {
     expect(
       buildMaimemoSavePayload(
         dictionary,
-        { enabled: true, notepadId: "np1", notepadTitle: "Read Frog" },
+        { enabled: true, notepadId: "np1", notepadTitle: "Read Yuri" },
         "np1",
         [{ Term: " apple " }, { Term: "apple" }, { Term: "" }, { Term: "pear" }],
       ),
@@ -238,7 +238,7 @@ describe("where the save button saves", () => {
     ...dictionary,
     saveDestination: "anki" as const,
     anki: createDefaultAnkiSettings(dictionary, names),
-    maimemo: { enabled: true, notepadId: "np1", notepadTitle: "Read Frog" },
+    maimemo: { enabled: true, notepadId: "np1", notepadTitle: "Read Yuri" },
   }
 
   it("is the default destination while the action can save there", () => {
@@ -266,7 +266,7 @@ describe("where the save button saves", () => {
     const unpicked = {
       ...action,
       saveDestination: "maimemo" as const,
-      maimemo: { enabled: true, notepadTitle: "Read Frog" },
+      maimemo: { enabled: true, notepadTitle: "Read Yuri" },
     }
     const withMaimemo = { ...connected, maimemo: true }
     expect(canSaveToConnectedApp(withMaimemo, unpicked, "maimemo")).toBe(false)
@@ -283,20 +283,20 @@ describe("where the save button saves", () => {
 describe("the notepad an action newly turned on for Maimemo gets", () => {
   const notepads = [
     { id: "a", title: "考研词汇" },
-    { id: "b", title: "Read Frog" },
+    { id: "b", title: "Read Yuri" },
     { id: "c", title: "英语生词" },
-    { id: "d", title: "Read Frog" },
+    { id: "d", title: "Read Yuri" },
   ]
 
   it("is the one another action saves to, the first action's first, while Maimemo has it", () => {
-    expect(pickDefaultMaimemoNotepad(notepads, ["gone", "c", "a"], "Read Frog")).toEqual({
+    expect(pickDefaultMaimemoNotepad(notepads, ["gone", "c", "a"], "Read Yuri")).toEqual({
       id: "c",
       title: "英语生词",
     })
   })
 
   it("is else the first one with the default title, and none to make one", () => {
-    expect(pickDefaultMaimemoNotepad(notepads, ["gone"], "Read Frog")?.id).toBe("b")
-    expect(pickDefaultMaimemoNotepad(notepads, [], "陪读蛙")).toBeNull()
+    expect(pickDefaultMaimemoNotepad(notepads, ["gone"], "Read Yuri")?.id).toBe("b")
+    expect(pickDefaultMaimemoNotepad(notepads, [], "Other Notepad")).toBeNull()
   })
 })

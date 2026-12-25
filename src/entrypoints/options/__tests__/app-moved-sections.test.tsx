@@ -12,9 +12,6 @@ function LocationProbe({ page }: { page: string }) {
 vi.mock("../pages/preference", () => ({
   PreferencePage: () => <LocationProbe page="preference" />,
 }))
-vi.mock("../pages/advanced/other-settings", () => ({
-  OtherSettingsPage: () => <LocationProbe page="other-settings" />,
-}))
 vi.mock("../pages/shortcuts", () => ({
   ShortcutsPage: () => <LocationProbe page="shortcuts" />,
 }))
@@ -34,16 +31,6 @@ function renderAt(entry: string) {
 }
 
 describe("options sections that moved off Preferences", () => {
-  for (const entry of ["/preference?section=analytics", "/?section=analytics"]) {
-    it(`sends an old analytics link (${entry}) to Other settings`, async () => {
-      renderAt(entry)
-
-      expect((await screen.findByTestId("page")).textContent).toBe(
-        "other-settings /advanced/other-settings?section=analytics",
-      )
-    })
-  }
-
   for (const sectionId of ["google-drive-sync", "manual-config-sync"]) {
     it(`sends an old ${sectionId} link to the Manual sync page`, async () => {
       renderAt(`/preference?section=${sectionId}`)

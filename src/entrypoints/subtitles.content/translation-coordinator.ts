@@ -15,10 +15,7 @@ import {
   TRANSLATE_LOOK_AHEAD_MS,
 } from "@/utils/constants/subtitles"
 import { DEFAULT_BATCH_CONFIG } from "@/utils/constants/translate"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
-import { getBuiltInAiRequestId } from "@/utils/hosted-ai/request-id"
 import { createLogger } from "@/utils/logging/logger"
-import { HostedAiProviderUnavailableError } from "@/utils/providers/provider-ref"
 import { isPermanentRequestError } from "@/utils/request/retry-policy"
 import { effectiveLookAheadMs } from "@/utils/subtitles/lookahead"
 import {
@@ -76,12 +73,7 @@ function takeBatch(pending: SubtitlesFragment[], limits: BatchQueueConfig): Subt
  * (`isPermanentRequestError`).
  */
 function failsEveryBatch(error: unknown): boolean {
-  return (
-    getBuiltInAiRefusalKind(error) !== null ||
-    error instanceof HostedAiProviderUnavailableError ||
-    error instanceof SubtitlesProviderNeedsReselectError ||
-    isPermanentRequestError(error)
-  )
+  return error instanceof SubtitlesProviderNeedsReselectError || isPermanentRequestError(error)
 }
 
 /** The provider subtitles use, by id, with its settings (none for Built-in AI). */
@@ -134,7 +126,6 @@ export class TranslationCoordinator {
   private onTranslated: (fragments: SubtitlesFragment[]) => void
   private onStateChange: (state: SubtitlesState, data?: Omit<StateData, "state">) => void
   private onMachineTranslationsDropped: (() => void) | undefined
-  private onBuiltInAiRefused: ((error: unknown) => void) | undefined
   private batchLimits: BatchQueueConfig
   private machinePlaceholder: boolean
   private unwatchConfig: (() => void) | null = null
@@ -149,7 +140,6 @@ export class TranslationCoordinator {
     this.onTranslated = options.onTranslated
     this.onStateChange = options.onStateChange
     this.onMachineTranslationsDropped = options.onMachineTranslationsDropped
-    this.onBuiltInAiRefused = options.onBuiltInAiRefused
   }
 
   start(videoContext?: SubtitlesVideoContext) {
@@ -522,15 +512,11 @@ export class TranslationCoordinator {
     this.onMachineTranslationsDropped?.()
     this.lastEmittedState = "error"
     this.lastEmittedMessage = errorMessage(error)
-    this.lastEmittedRequestId = getBuiltInAiRequestId(error)
+    this.lastEmittedRequestId = undefined
     this.onStateChange("error", {
       message: this.lastEmittedMessage,
-      requestId: this.lastEmittedRequestId,
       persistent: true,
     })
-    if (getBuiltInAiRefusalKind(error)) {
-      this.onBuiltInAiRefused?.(error)
-    }
   }
 
   /**
@@ -616,8 +602,7 @@ export class TranslationCoordinator {
       cue && !this.isCueResolved(cue.start) ? this.failedCues.get(cue.start) : undefined
     if (failure) {
       const message = errorMessage(failure.error)
-      // Each batch has an id of its own: the cue on screen shows its batch's.
-      const requestId = getBuiltInAiRequestId(failure.error)
+      const requestId = undefined
       if (
         this.lastEmittedState === "error" &&
         this.lastEmittedMessage === message &&

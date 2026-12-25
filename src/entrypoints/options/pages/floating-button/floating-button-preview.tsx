@@ -1,6 +1,6 @@
 import { IconCheck, IconLock, IconLockOpen, IconSettings, IconX } from "@tabler/icons-react"
 import { useAtomValue } from "jotai"
-import readFrogLogo from "@/assets/icons/read-frog.png"
+import readYuriLogo from "@/assets/icons/read-yuri.png"
 import { TranslateIcon } from "@/components/icons/translate-icon"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { i18n } from "@/utils/i18n"
@@ -56,7 +56,7 @@ export function FloatingButtonPreview() {
                 )}
               >
                 <img
-                  src={readFrogLogo}
+                  src={readYuriLogo}
                   alt=""
                   className={cn("h-8 w-8 rounded-full", onRight ? "ml-1" : "mr-1")}
                 />

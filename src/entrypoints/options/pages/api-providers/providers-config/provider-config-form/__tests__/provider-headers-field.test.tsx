@@ -218,7 +218,7 @@ describe("providerHeadersField", () => {
     render(<ProviderHeadersFieldSwitchHarness />)
 
     fireEvent.change(screen.getByLabelText("provider-headers-editor"), {
-      target: { value: JSON.stringify({ "X-Title": "Read Frog" }) },
+      target: { value: JSON.stringify({ "X-Title": "Read Yuri" }) },
     })
 
     fireEvent.click(screen.getByRole("button", { name: "switch-provider" }))

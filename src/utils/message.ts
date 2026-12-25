@@ -1,13 +1,4 @@
-import type { VocabEvent, VocabJudgeBlock, VocabLang } from "@read-frog/api-contract"
 import type { LanguageTag } from "@read-frog/definitions"
-import type { DifficultWordsFrameCommand, DifficultWordsFrameEvent } from "./difficult-words/frames"
-import type {
-  DifficultWordLemmaChange,
-  DifficultWordSeen,
-  DifficultWordsJudgeResponse,
-  DifficultWordsTabState,
-  DifficultWordsThresholdChange,
-} from "./difficult-words/types"
 import type { GuideDictionaryNotebaseCompletionInput } from "./guide/dictionary-notebase"
 import type { PanelTarget } from "@/entrypoints/sidepanel/host/types"
 import type { SidePanelToolId, SidePanelToolRequest } from "@/entrypoints/sidepanel/tools"
@@ -24,7 +15,6 @@ import type {
   BackgroundGenerateTextResponse,
 } from "@/types/background-generate-text"
 import type { Config } from "@/types/config/config"
-import type { ConfigMeta } from "@/types/config/meta"
 import type { TranslationTextFormat } from "@/types/config/translate"
 import type { EdgeTTSHealthStatus } from "@/types/edge-tts"
 import type { ProviderRequestRouting } from "@/types/hosted-request"
@@ -45,25 +35,19 @@ import type {
   ChatToolCatalog,
   PageHighlight,
 } from "@/utils/chat/types"
-import type { ConfigSyncPlan } from "@/utils/config-sync/scheduler"
-import type { ConfigSyncRequestOutcome } from "@/utils/config-sync/service"
 import type { FreeTranslateProviderId } from "@/utils/config/free-translate-provider"
 import type {
-  ConnectedAppDisconnectResult,
   ConnectedAppProbeRequest,
   ConnectedAppProbeResult,
   ConnectedAppQueryRequest,
   ConnectedAppQueryResult,
   ConnectedAppSavePayload,
   ConnectedAppSaveResult,
-  MaimemoNotepadCreateResult,
-  MaimemoNotepadsResult,
 } from "@/utils/connected-apps/types"
 import type { SelectionMenuAction } from "@/utils/context-menu"
 import type { DiagnosticsReport } from "@/utils/diagnostics/report"
 import type { GlossarySnapshot } from "@/utils/glossary/active-matcher"
 import type { MatchedTerm } from "@/utils/glossary/types"
-import type { HostedAiStatus } from "@/utils/hosted-ai/types"
 import type { ReadablePage } from "@/utils/html-to-markdown"
 import type { InPagePanelHostInfo, InPagePanelPush } from "@/utils/in-page-panel"
 import type { InPagePopupHostInfo } from "@/utils/in-page-popup"
@@ -176,21 +160,10 @@ interface ProtocolMap {
   inPagePopupClosed: (data: { token: string }) => void
   /** From the popup in a page: the tab it is open in; null for a tab with no popup open. */
   getInPagePopupHost: () => InPagePopupHostInfo | null
-  /**
-   * From the popup in a page, which can't message its own tab in Firefox and Safari: the
-   * background asks the top frame of the sender's tab for it.
-   */
-  getOwnTabDifficultWordsState: () => DifficultWordsTabState
-  setOwnTabDifficultWordsEnabled: (data: { enabled: boolean }) => DifficultWordsTabState
   toggleOwnTabPageTranslationDiagnostics: () => void
   // config
   getInitialConfig: () => Config | null
-  // The machine translator a guest can use instead of Built-in AI: Google where this
-  // network reaches it, Microsoft otherwise. Probed in the background, once a session.
   getFreeTranslateProviderId: () => FreeTranslateProviderId
-  // Automatic page translation may ask to upgrade in a dialog once a browser session; the
-  // first ask gets true. Kept in the background: content scripts can't read session storage.
-  claimBuiltInAiAutoPrompt: () => boolean
   // Site intro cards (background/site-intro.ts). A card asks right before it would show and
   // shows only on true: the background keeps every intro's record, across tabs.
   claimSiteIntro: (data: { introId: SiteIntroId }) => boolean
@@ -361,81 +334,8 @@ interface ProtocolMap {
     providerRef: PromptableProviderRef
     recut?: boolean
   }) => Promise<string>
-  // Hosted AI availability. Owned by the background because one response covers
-  // every feature and tier — so it can be cached and shared across tabs — and
-  // because content scripts cannot read the session storage that cache lives in.
-  // Null means "no verdict" (fetch failed); callers fail open on it.
-  getHostedAiStatus: () => Promise<HostedAiStatus | null>
-  // difficult words. The background owns the server traffic: whether
-  // the reader is signed in, answered without a request, and the queue of what
-  // they did with marked words, which must outlive the page it happened on.
-  getDifficultWordsSignedIn: () => boolean
-  // `events` are queued first, so the blocks are judged with them counted. An
-  // undo among them waits for the request carrying the record it takes back.
-  // `ask`: the page may still ask the reader about words, so the server picks some.
-  judgeDifficultWords: (data: {
-    own?: LanguageTag
-    blocks: VocabJudgeBlock[]
-    events?: VocabEvent[]
-    ask?: boolean
-  }) => DifficultWordsJudgeResponse
-  recordDifficultWordEvents: (data: { events: VocabEvent[] }) => void
-  // Marked words the reader saw: each lemma goes once a UTC day, with the next request.
-  recordDifficultWordsSeen: (data: { seen: DifficultWordSeen[] }) => void
-  broadcastDifficultWordLemma: (data: DifficultWordLemmaChange) => void
-  // The reader picked a level, in a page or the settings: every tab judges the language again.
-  broadcastDifficultWordsLevel: (data: { lang: VocabLang; v: number }) => void
-  // to a tab's top frame
-  difficultWordLemmaChanged: (data: DifficultWordLemmaChange) => void
-  difficultWordsThresholdChanged: (data: DifficultWordsThresholdChange) => void
-  getDifficultWordsState: () => DifficultWordsTabState
-  setDifficultWordsEnabled: (data: { enabled: boolean }) => DifficultWordsTabState
-  // Marking stays on in a tab, as the page translation does, while it stays on
-  // the site it was switched on for: the top frame of each page it loads asks.
-  getDifficultWordsTabMarking: () => boolean
-  setDifficultWordsTabMarking: (data: { enabled: boolean }) => void
-  // A book section of the readfrog.app ebook reader, a frame, marks its own
-  // words for the page's marking in the top frame (utils/difficult-words/frames.ts).
-  // The background passes on what each says, naming the frame to the page.
-  sendDifficultWordsFrameEvent: (data: {
-    instance: string
-    event: DifficultWordsFrameEvent
-  }) => void
-  difficultWordsFrameEvent: (data: {
-    frameId: number
-    instance: string
-    event: DifficultWordsFrameEvent
-  }) => void
-  // `target` null: to every frame of the tab.
-  sendDifficultWordsFrameCommand: (data: {
-    target: { frameId: number; instance: string } | null
-    command: DifficultWordsFrameCommand
-  }) => void
-  difficultWordsFrameCommand: (data: {
-    instance?: string
-    command: DifficultWordsFrameCommand
-  }) => void
-  // cloud sync of the config. The background does all of it; the popup and the
-  // options page pass the plan they just read, when they have one.
-  configSyncOpened: (data: { plan?: ConfigSyncPlan | null }) => void
-  configSyncNow: (data: { plan?: ConfigSyncPlan | null }) => ConfigSyncRequestOutcome
-  configSyncSetEnabled: (data: {
-    enabled: boolean
-    plan?: ConfigSyncPlan | null
-  }) => ConfigSyncRequestOutcome | null
-  configSyncDismissNotice: (data: { notice: "accountSwitched" }) => void
-  // The recovery page's reset: this browser starts over, as on a fresh
-  // install, and sends nothing to the cloud for it.
-  resetConfigForReinstall: (data: { config: Config }) => void
-  // What Google Drive sync brings: the background writes it, as no change the
-  // user made (`writeConfigFromDrive`).
-  writeConfigFromGoogleDrive: (data: { config: Config; meta: Partial<ConfigMeta> }) => void
   // network proxy
   backgroundFetch: (data: ProxyRequest) => Promise<ProxyResponse>
-  // Anki and Maimemo, which only the background calls (background/connected-apps.ts). A save's
-  // payload and a query each come in an object of their own: TypeScript reduces the union of
-  // every message's data here, and past a size this map is close to it gives up (TS2590, "too
-  // complex to represent"). Their unions as they are put it over (2026-12-17).
   saveToConnectedApp: (data: {
     payload: ConnectedAppSavePayload
   }) => Promise<ConnectedAppSaveResult>
@@ -443,11 +343,6 @@ interface ProtocolMap {
   queryConnectedApp: (data: {
     request: ConnectedAppQueryRequest
   }) => Promise<ConnectedAppQueryResult>
-  disconnectMaimemo: () => Promise<ConnectedAppDisconnectResult>
-  listMaimemoNotepads: () => Promise<MaimemoNotepadsResult>
-  createMaimemoNotepad: (data: {
-    notepad: { title: string; brief: string }
-  }) => Promise<MaimemoNotepadCreateResult>
   // local log — the background owns it; every other context hands it its
   // records (utils/logging/sinks/forward.ts)
   storeLogRecords: (data: { context: ForwardingLogContext; records: LogRecord[] }) => void
@@ -455,11 +350,6 @@ interface ProtocolMap {
   // cache management
   clearAllTranslationRelatedCache: () => Promise<void>
   clearAiSegmentationCache: () => Promise<void>
-  // Drops the cached session verdict. Granting a host permission changes no
-  // cookie, so the background's cookie listener never fires — without this the
-  // "signed out" entry cached while the permission was missing would outlive
-  // the grant. Awaiting it before refetching keeps the two ordered.
-  invalidateAuthCache: () => Promise<void>
   // PDF handoff from the browser's own PDF viewer to the website's reader or PDF
   // translation (background/pdf-reader-handoff.ts). Bytes travel as base64 chunks: Chrome
   // messages are JSON only. The PDF's tab uploads it...
@@ -475,7 +365,7 @@ interface ProtocolMap {
     handoffId: string
   }) => { ok: true; fileName: string; size: number } | { ok: false }
   readPdfReaderHandoff: (data: { handoffId: string; offset: number }) => { base64: string }
-  // tts: Edge TTS, or Read Frog's own speech for a paid account that turned it on
+  // tts: Edge TTS, or Read Yuri's own speech for a paid account that turned it on
   ttsSynthesize: (data: TTSSynthesizeRequest) => Promise<TTSSynthesizeWireResponse>
   // edge tts
   edgeTtsListVoices: () => Promise<EdgeTTSVoice[]>

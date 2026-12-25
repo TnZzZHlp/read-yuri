@@ -15,19 +15,15 @@ import { useCallback, useRef, useState } from "react"
 import { isAbortError } from "@/components/ui/selection-popover/inline-error"
 import { classifyResolvedProvider } from "@/utils/analytics-provider"
 import { configAtom } from "@/utils/atoms/config"
-import { configSyncLockedAtom, isLockedAction } from "@/utils/config-sync/locked"
 import { streamBackgroundNoteSuggestion } from "@/utils/content-script/background-stream-client"
 import { STREAM_PORT_DISCONNECTED_MESSAGE } from "@/utils/content-script/port-streaming"
-import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { resolveNoteSuggestionAction } from "@/utils/custom-actions"
 import { isFeatureOn } from "@/utils/features"
-import { getHostedAiModelVerdict } from "@/utils/hosted-ai/status"
 import { createLogger } from "@/utils/logging/logger"
 import { noteSuggestionEnvelopeSchema } from "@/utils/note-suggestion/types"
 import { validateNoteSuggestion } from "@/utils/note-suggestion/validate"
 import { readPageSource } from "@/utils/page-source"
 import { lacksItsKey } from "@/utils/providers/provider-availability"
-import { fetchHostedAiStatus } from "@/utils/providers/provider-ref"
 import { buildNoteSuggestionPrompts } from "./prompt"
 
 const log = createLogger("components/note-suggestion/use-note-suggestion")
@@ -106,10 +102,6 @@ export function useNoteSuggestion(feature: NoteSuggestionFeature) {
   const latestRef = useRef(config)
   // oxlint-disable-next-line react/refs -- latest-value ref: writing it during render is what keeps callbacks in sync
   latestRef.current = config
-  const lockedRecords = useAtomValue(configSyncLockedAtom)
-  const latestLockedRef = useRef(lockedRecords)
-  // oxlint-disable-next-line react/refs -- latest-value ref, as above
-  latestLockedRef.current = lockedRecords
 
   const cancel = useCallback(() => {
     abortControllerRef.current?.abort()
@@ -153,14 +145,8 @@ export function useNoteSuggestion(feature: NoteSuggestionFeature) {
         return
       }
 
-      // The picked action may be gone (deleted here or on a synced device),
-      // unable to run (its parts disagree), or changed by a newer build, which
-      // this one does not run (`locked.ts`): the suggestion stays quiet, like its
-      // other failures, until the action is fixed, another is picked on the
-      // options page, or the extension updates. Never run, it saves no Notebase
-      // connection that no sync would carry.
       const resolvedAction = resolveNoteSuggestionAction(currentConfig.selectionToolbar)
-      if (!resolvedAction || isLockedAction(latestLockedRef.current, resolvedAction.id)) {
+      if (!resolvedAction) {
         return
       }
       const actionSnapshot = structuredClone(resolvedAction)
@@ -176,42 +162,12 @@ export function useNoteSuggestion(feature: NoteSuggestionFeature) {
           return
         }
 
-        if (provider.kind === "system") {
-          // A background auto-fire feature must not hammer a model the account
-          // cannot use: skip silently on any explicit verdict against it —
-          // durable facts (sign-in, plan) and reported runtime state (quota
-          // exhausted, the model unable to run) alike, since nobody is watching
-          // to act on the error and status is far cheaper than a doomed stream
-          // call. Fail open when status itself is unreachable — the run surfaces
-          // any real error, which `fetchHostedAiStatus` already does; going
-          // through it also shares the request with whatever else resolves a
-          // hosted ref at the same moment, since one status response covers
-          // every feature.
-          const status = await fetchHostedAiStatus()
-          if (signal.aborted) {
-            return
-          }
-          const verdict = getHostedAiModelVerdict(status, "noteSuggestion", provider.model)
-          if (verdict.kind === "blocked" || verdict.kind === "unavailable") {
-            log.debug("Skipped: model unavailable", {
-              model: provider.model,
-              verdict: verdict.kind,
-              unavailableReason:
-                verdict.kind === "blocked" ? verdict.tierStatus.unavailableReason : null,
-            })
-            completedSessionKeysRef.current.add(input.sessionKey)
-            return
-          }
-        }
-
         const webPageContext = await readPageSource(input.page)
         if (signal.aborted) {
           return
         }
 
-        // Prompt construction and semantic validation share the exact action
-        // snapshot captured synchronously when this request fired.
-        const { systemPrompt, prompt, diagnostics } = buildNoteSuggestionPrompts({
+        const { systemPrompt, prompt } = buildNoteSuggestionPrompts({
           selection: input.selectionText,
           paragraphs: input.paragraphsText,
           targetLanguage: input.targetLangName,
@@ -219,31 +175,22 @@ export function useNoteSuggestion(feature: NoteSuggestionFeature) {
           webUrl: webPageContext?.url ?? window.location.href,
           webContent: webPageContext?.webContent ?? "",
           action: actionSnapshot,
-          envelopeContract: provider.kind === "system" ? "hosted" : "local",
+          envelopeContract: "local",
         })
 
-        const payload: BackgroundStreamNoteSuggestionSerializablePayload =
-          provider.kind === "system"
-            ? {
-                providerId: provider.id,
-                requestId: getRandomUUID(),
-                instructions: systemPrompt,
-                prompt,
-                builtInAiDiagnostics: { ...diagnostics, meta: { v: 1 } },
-              }
-            : {
-                providerId: provider.id,
-                instructions: systemPrompt,
-                prompt,
-                providerOptions: getProviderOptionsWithOverride(
-                  resolveModelId(provider.config.model) ?? "",
-                  provider.config.provider,
-                  provider.config.providerOptions,
-                  getTopLevelReasoning(provider.config),
-                ),
-                reasoning: getTopLevelReasoning(provider.config),
-                temperature: provider.config.temperature,
-              }
+        const payload: BackgroundStreamNoteSuggestionSerializablePayload = {
+          providerId: provider.id,
+          instructions: systemPrompt,
+          prompt,
+          providerOptions: getProviderOptionsWithOverride(
+            resolveModelId(provider.config.model) ?? "",
+            provider.config.provider,
+            provider.config.providerOptions,
+            getTopLevelReasoning(provider.config),
+          ),
+          reasoning: getTopLevelReasoning(provider.config),
+          temperature: provider.config.temperature,
+        }
 
         const snapshot = await streamBackgroundNoteSuggestion(payload, { signal })
         if (signal.aborted) {

@@ -1,6 +1,5 @@
 import { useAtomValue } from "jotai"
 import { useEffect } from "react"
-import { SaveToNotebaseDialogHost } from "@/components/custom-action/save-to-notebase-dialog-host"
 import { ToastProvider } from "@/components/ui/base-ui/toast"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import {
@@ -11,8 +10,6 @@ import { useCornerToastSurface } from "@/utils/content-runtime/corner-toasts"
 import { CLEAR_OF_IN_PAGE_PANEL } from "@/utils/in-page-panel"
 import { AnnotationModePill } from "./annotation/mode-pill"
 import { AnnotationProvider } from "./annotation/provider"
-import { BuiltInAiPromptDialog } from "./built-in-ai-prompt-dialog"
-import { DifficultWords } from "./difficult-words"
 import { useInputTranslation } from "./input-translation"
 import { SelectionToolbar } from "./selection-toolbar"
 import { SelectionCustomActionProvider } from "./selection-toolbar/custom-action-button/provider"
@@ -68,9 +65,6 @@ export default function App({
             <AnnotationProvider>
               <SelectionToolbar />
               <AnnotationModePill />
-              <DifficultWords />
-              <BuiltInAiPromptDialog />
-              <SaveToNotebaseDialogHost />
             </AnnotationProvider>
           </SelectionSpeechProvider>
         </SelectionCustomActionProvider>

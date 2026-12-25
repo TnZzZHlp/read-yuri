@@ -5,7 +5,7 @@ import { getPageTranslationEnabled } from "@/utils/page-translation-state"
 
 const TOP_FRAME = { frameId: 0 } as const
 
-/** The popup the browser opens from Read Frog's toolbar button, for the window's active tab. */
+/** The popup the browser opens from Read Yuri's toolbar button, for the window's active tab. */
 export const toolbarPopupHost: PopupHost = {
   kind: "toolbar",
   readTab: async () => {
@@ -20,10 +20,6 @@ export const toolbarPopupHost: PopupHost = {
   reloadTab: async (tabId) => {
     await browser.tabs.reload(tabId)
   },
-  getDifficultWordsState: (tabId) =>
-    sendMessage("getDifficultWordsState", undefined, { tabId, ...TOP_FRAME }),
-  setDifficultWordsEnabled: (tabId, enabled) =>
-    sendMessage("setDifficultWordsEnabled", { enabled }, { tabId, ...TOP_FRAME }),
   togglePageTranslationDiagnostics: (tabId) =>
     sendMessage("togglePageTranslationDiagnostics", undefined, { tabId, ...TOP_FRAME }),
   canScriptTab: async (tabId) => {

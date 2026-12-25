@@ -24,8 +24,10 @@ export interface StoredSyncBase {
   snapshot: GlossarySnapshot
 }
 
-export async function readSyncBase(): Promise<StoredSyncBase | null> {
-  const row = await db.glossarySyncSnapshot.get(GLOSSARY_SYNC_BASE_ID)
+export async function readSyncBase(
+  baseId: string = GLOSSARY_SYNC_BASE_ID,
+): Promise<StoredSyncBase | null> {
+  const row = await db.glossarySyncSnapshot.get(baseId)
   if (!row) return null
   return { email: row.email, snapshot: { glossaries: row.glossaries, terms: row.terms } }
 }
@@ -90,17 +92,28 @@ export class GlossaryChangedDuringSyncError extends Error {
  * that holds both — and by then the user's conflict answers are already in the
  * payload, which the merge's own stats predate.
  */
+export interface AppliedGlossaryResult extends GlossaryChangeCounts {
+  undoId: string
+}
+
 export async function applyMergedGlossary({
   glossaries,
   terms,
   email,
   expectedFingerprint,
+  baseId = GLOSSARY_SYNC_BASE_ID,
 }: {
   glossaries: readonly SyncedGlossary[]
   terms: readonly SyncedTerm[]
   email: string
   expectedFingerprint: string
-}): Promise<GlossaryChangeCounts> {
+  baseId?: string
+}): Promise<AppliedGlossaryResult> {
+  const undoId =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+
   const counts = await db.transaction(
     "rw",
     db.glossary,
@@ -117,6 +130,8 @@ export async function applyMergedGlossary({
         id: GLOSSARY_SYNC_UNDO_ID,
         email: "",
         source: "sync",
+        undoId,
+        baseId,
         // What the tables will hold once this transaction commits, so `undo`
         // can tell later edits from the state it is entitled to replace.
         fingerprintAfter: fingerprint({ glossaries, terms }),
@@ -131,7 +146,7 @@ export async function applyMergedGlossary({
       await db.glossaryTerm.bulkPut(terms.map(toStoredTerm))
 
       await db.glossarySyncSnapshot.put({
-        id: GLOSSARY_SYNC_BASE_ID,
+        id: baseId,
         email,
         capturedAt: now,
         glossaries: glossaries.map((glossary) => ({ ...glossary })),
@@ -145,7 +160,7 @@ export async function applyMergedGlossary({
   // Once, after the whole write, so every open page recompiles its matcher
   // instead of waiting for its next navigation.
   await bumpGlossaryRevision()
-  return counts
+  return { ...counts, undoId }
 }
 
 /**
@@ -162,9 +177,13 @@ export async function applyMergedGlossary({
 export async function restoreUndoSnapshot({
   source,
   clearBase,
+  baseId = GLOSSARY_SYNC_BASE_ID,
+  undoId,
 }: {
   source: UndoSource
   clearBase: boolean
+  baseId?: string
+  undoId?: string
 }): Promise<boolean> {
   const restored = await db.transaction(
     "rw",
@@ -178,6 +197,7 @@ export async function restoreUndoSnapshot({
       // snapshot is not the one this toast promised to put back, and
       // `clearBase` is only right for the operation that wrote it.
       if (undo.source !== source) return false
+      if (undoId !== undefined && undo.undoId !== undoId) return false
       // The user has edited the glossary since. This replaces both tables
       // wholesale, so going ahead would silently delete every one of those
       // edits — an undo that destroys newer work is not an undo.
@@ -195,7 +215,7 @@ export async function restoreUndoSnapshot({
       // term under both spellings.
       await db.glossaryTerm.bulkPut(withStoredTargetLangs(undo.terms).map(toStoredTerm))
 
-      if (clearBase) await db.glossarySyncSnapshot.delete(GLOSSARY_SYNC_BASE_ID)
+      if (clearBase) await db.glossarySyncSnapshot.delete(undo.baseId ?? baseId)
       await db.glossarySyncSnapshot.delete(GLOSSARY_SYNC_UNDO_ID)
       return true
     },
@@ -206,8 +226,8 @@ export async function restoreUndoSnapshot({
 }
 
 /** Drops the base, which turns the next sync into a first sync. */
-export async function clearSyncBase(): Promise<void> {
-  await db.glossarySyncSnapshot.delete(GLOSSARY_SYNC_BASE_ID)
+export async function clearSyncBase(baseId: string = GLOSSARY_SYNC_BASE_ID): Promise<void> {
+  await db.glossarySyncSnapshot.delete(baseId)
 }
 
 /**

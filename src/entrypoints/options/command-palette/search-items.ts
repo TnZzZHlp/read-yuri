@@ -6,7 +6,6 @@ import { BETA_FEATURES } from "@/utils/beta-features"
 import {
   CONNECTED_APPS_SECTION_ID,
   CUSTOM_ACTION_LAYOUT_SECTION_ID,
-  CUSTOM_ACTION_NOTEBASE_SECTION_ID,
   getConnectedAppCardId,
   SIMPLE_MODE_SECTION_ID,
   SITE_INTROS_SECTION_ID,
@@ -87,29 +86,6 @@ const SETTING_ITEMS = [
     descriptionKey: "options.advanced.glossary.library.description",
     pageKey: "options.advanced.glossary.title",
   },
-  {
-    sectionId: "analytics",
-    route: "/advanced/other-settings",
-    titleKey: "options.advanced.otherSettings.userExperience.analytics.title",
-    descriptionKey: "options.advanced.otherSettings.userExperience.analytics.description",
-    pageKey: "options.advanced.otherSettings.title",
-    sectionKey: "options.advanced.otherSettings.userExperience.title",
-  },
-  // Usage page
-  {
-    sectionId: "built-in-ai-usage",
-    route: "/usage",
-    titleKey: "options.apiProviders.builtInAiUsage.title",
-    pageKey: "options.usage.title",
-  },
-  {
-    sectionId: "subtitles-ai-quota",
-    route: "/usage",
-    feature: "videoSubtitles",
-    titleKey: "options.videoSubtitles.aiQuota.title",
-    descriptionKey: "options.videoSubtitles.aiQuota.description",
-    pageKey: "options.usage.title",
-  },
   // Preference page
   {
     // Titled with the section, so "appearance" still finds a row that reads "Theme".
@@ -152,14 +128,6 @@ const SETTING_ITEMS = [
     sectionKey: "options.preference.extensionActivation.title",
   },
   {
-    sectionId: "cloud-sync",
-    route: "/preference",
-    titleKey: "options.preference.config.cloudSync.title",
-    descriptionKey: "options.preference.config.cloudSync.description",
-    pageKey: "options.preference.title",
-    sectionKey: "options.preference.config.title",
-  },
-  {
     // Its own page, drilled into from the Preference page's Config section.
     sectionId: "manual-sync",
     route: "/preference/manual-sync",
@@ -173,6 +141,14 @@ const SETTING_ITEMS = [
     route: "/preference/manual-sync",
     titleKey: "options.preference.config.googleDrive.title",
     descriptionKey: "options.preference.config.googleDrive.description",
+    pageKey: "options.preference.title",
+    sectionKey: "options.preference.config.manualSyncPage.title",
+  },
+  {
+    sectionId: "webdav-sync",
+    route: "/preference/manual-sync",
+    titleKey: "options.preference.config.webdav.title",
+    descriptionKey: "options.preference.config.webdav.description",
     pageKey: "options.preference.title",
     sectionKey: "options.preference.config.manualSyncPage.title",
   },
@@ -231,14 +207,6 @@ const SETTING_ITEMS = [
     titleKey: "options.shortcuts.translationMode.title",
     descriptionKey: "options.shortcuts.translationMode.description",
     pageKey: "options.shortcuts.title",
-  },
-  {
-    sectionId: "difficult-words-shortcut",
-    route: "/preference/shortcuts",
-    titleKey: "options.shortcuts.difficultWords.title",
-    descriptionKey: "options.shortcuts.difficultWords.description",
-    pageKey: "options.shortcuts.title",
-    feature: "difficultWords",
   },
   {
     sectionId: "selection-translation-shortcut",
@@ -371,14 +339,6 @@ const SETTING_ITEMS = [
     pageKey: "options.selectionToolbar.customActions.title",
   },
   {
-    // The "Save to" tab trigger, where the Notebase settings are; the scroll activates it.
-    sectionId: CUSTOM_ACTION_NOTEBASE_SECTION_ID,
-    route: "/custom-actions",
-    titleKey: "options.selectionToolbar.customActions.form.notebase.title",
-    descriptionKey: "options.selectionToolbar.customActions.form.notebase.description",
-    pageKey: "options.selectionToolbar.customActions.title",
-  },
-  {
     sectionId: CONNECTED_APPS_SECTION_ID,
     route: "/custom-actions",
     titleKey: "connectedApps.settings.title",
@@ -389,13 +349,6 @@ const SETTING_ITEMS = [
     sectionId: getConnectedAppCardId("anki"),
     route: "/custom-actions",
     titleKey: "connectedApps.names.anki",
-    pageKey: "options.selectionToolbar.customActions.title",
-    sectionKey: "connectedApps.settings.title",
-  },
-  {
-    sectionId: getConnectedAppCardId("maimemo"),
-    route: "/custom-actions",
-    titleKey: "connectedApps.names.maimemo",
     pageKey: "options.selectionToolbar.customActions.title",
     sectionKey: "connectedApps.settings.title",
   },
@@ -588,61 +541,6 @@ const SETTING_ITEMS = [
     descriptionKey: "options.ebooks.translation.description",
     pageKey: "options.fileTranslation.title",
     sectionKey: "options.fileTranslation.settings",
-  },
-
-  // Notebase page
-  {
-    sectionId: "notebase-review",
-    route: "/notebase",
-    titleKey: "options.notebase.review.title",
-    descriptionKey: "options.notebase.pageDescription",
-    pageKey: "options.notebase.title",
-    sectionKey: "options.notebase.yours.title",
-  },
-  {
-    sectionId: "notebase-manage",
-    route: "/notebase",
-    titleKey: "options.notebase.manage.title",
-    descriptionKey: "options.notebase.manage.description",
-    pageKey: "options.notebase.title",
-    sectionKey: "options.notebase.yours.title",
-  },
-  {
-    sectionId: "notebase-save",
-    route: "/notebase",
-    titleKey: "options.notebase.save.title",
-    descriptionKey: "options.notebase.save.selection.description",
-    pageKey: "options.notebase.title",
-  },
-
-  // Connect AI assistants page: its description names MCP, ChatGPT and Claude, so a search for
-  // any of them finds it.
-  {
-    sectionId: "mcp-connect",
-    route: "/mcp",
-    titleKey: "options.mcp.connect.title",
-    descriptionKey: "options.mcp.pageDescription",
-    pageKey: "options.mcp.title",
-  },
-  {
-    sectionId: "mcp-other-clients",
-    route: "/mcp",
-    titleKey: "options.mcp.connect.other.title",
-    descriptionKey: "options.mcp.connect.other.description",
-    pageKey: "options.mcp.title",
-  },
-  {
-    sectionId: "mcp-prompts",
-    route: "/mcp",
-    titleKey: "options.mcp.prompts.title",
-    pageKey: "options.mcp.title",
-  },
-  {
-    sectionId: "mcp-manage",
-    route: "/mcp",
-    titleKey: "options.mcp.manage.title",
-    descriptionKey: "options.mcp.manage.description",
-    pageKey: "options.mcp.title",
   },
 
   // Floating Button page
@@ -868,31 +766,7 @@ const SETTING_ITEMS = [
     sectionKey: "options.videoSubtitles.cache.title",
   },
 
-  // Difficult words page
-  {
-    sectionId: "difficult-words-lookup-action",
-    route: "/difficult-words",
-    titleKey: "options.difficultWords.lookupAction.title",
-    descriptionKey: "options.difficultWords.lookupAction.description",
-    pageKey: "options.difficultWords.title",
-    sectionKey: "options.difficultWords.usage.title",
-  },
-  {
-    sectionId: "difficult-words-levels",
-    route: "/difficult-words",
-    titleKey: "options.difficultWords.levels.title",
-    descriptionKey: "options.difficultWords.levels.description",
-    pageKey: "options.difficultWords.title",
-  },
-
   // Text to Speech page
-  {
-    sectionId: "tts-read-frog-voice",
-    route: "/tts",
-    titleKey: "options.tts.voice.readFrog.title",
-    pageKey: "options.tts.title",
-    sectionKey: "options.tts.voice.title",
-  },
   {
     sectionId: "language-voice",
     route: "/tts",

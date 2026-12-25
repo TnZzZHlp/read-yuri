@@ -37,11 +37,6 @@ const mocks = vi.hoisted(() => {
   }
 })
 
-vi.mock(
-  "@/hooks/use-maimemo-connected",
-  () => import("@/hooks/__tests__/use-maimemo-connected-stub"),
-)
-
 vi.mock("@/components/ui/selection-popover", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/components/ui/selection-popover")>()
   return {
@@ -74,12 +69,6 @@ vi.mock("@/components/ui/selection-popover/selection-toolbar-footer-content", ()
     </div>
   ),
   SelectionToolbarProviderSelect: () => null,
-}))
-vi.mock("@/components/llm-providers/use-hosted-ai-provider-options", () => ({
-  useHostedAiProviderOptions: (_capability: string, providers: unknown[]) => providers,
-}))
-vi.mock("@/components/llm-providers/use-built-in-ai-models", () => ({
-  useBuiltInAiModels: () => ({ models: [], isLive: false }),
 }))
 vi.mock("../use-custom-action-execution", () => ({
   buildCustomActionExecutionPlan: () => ({ executionContext: {}, error: null }),
@@ -121,18 +110,15 @@ vi.mock("../custom-action-content", () => ({
     </>
   ),
 }))
-vi.mock("../use-save-to-notebase", () => ({
-  useSaveToNotebase: () => ({
+vi.mock("../use-save-note", () => ({
+  useSaveNote: () => ({
     save: mocks.save,
     isSaving: mocks.saving.value,
-    isAuthenticated: true,
-    hasCurrentAccount: true,
+    savingApp: mocks.saving.value ? "anki" : null,
+    savingTo: mocks.saving.value ? "anki" : null,
+    isAuthenticated: false,
+    hasCurrentAccount: false,
   }),
-}))
-vi.mock("@/utils/auth/auth-client", () => ({
-  authClient: {
-    useSession: () => ({ isPending: false, data: { user: { id: "user" } } }),
-  },
 }))
 
 const action: SelectionToolbarCustomAction = {
@@ -148,6 +134,12 @@ const action: SelectionToolbarCustomAction = {
     { id: "sentence", name: "Sentence", type: "string", description: "" },
     { id: "term-in-sentence", name: "Term in Sentence", type: "string", description: "" },
   ],
+  anki: {
+    enabled: true,
+    deckName: "Japanese",
+    modelName: "Basic",
+    mappings: [{ fieldId: "term", ankiField: "Front" }],
+  },
 }
 
 const request: CustomActionRequest = {
@@ -166,6 +158,7 @@ const request: CustomActionRequest = {
 async function renderPanel(panelAction: SelectionToolbarCustomAction = action) {
   const config: Config = structuredClone(DEFAULT_CONFIG)
   config.selectionToolbar.customActions = [panelAction]
+  config.connectedApps.anki.connected = true
   await fakeBrowser.storage.local.set({ [CONFIG_STORAGE_KEY]: config })
   const store = createStore()
   store.set(configAtom, config)
@@ -211,7 +204,7 @@ describe("editing an action's answer before saving it", () => {
   it("saves the answer as it is with one press", async () => {
     await renderPanel()
 
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("action.saveToNotebase") }))
+    fireEvent.click(screen.getByRole("button", { name: i18n.t("connectedApps.saveTo.anki") }))
 
     await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
     expect(mocks.save.mock.calls[0]?.[0]).toMatchObject({ results: [ANSWER], editedNoteCount: 0 })
@@ -224,7 +217,7 @@ describe("editing an action's answer before saving it", () => {
     expect(screen.getByTestId("card")).toBeInTheDocument()
     fireEvent.change(textbox("Sentence"), { target: { value: "桜が咲いた。" } })
     expect(shownCard()).toEqual({ ...ANSWER, Sentence: "桜が咲いた。" })
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("action.saveToNotebase") }))
+    fireEvent.click(screen.getByRole("button", { name: i18n.t("connectedApps.saveTo.anki") }))
 
     await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
     expect(mocks.save.mock.calls[0]?.[0]).toMatchObject({
@@ -248,7 +241,7 @@ describe("editing an action's answer before saving it", () => {
     expect(mocks.save).not.toHaveBeenCalled()
 
     // Save is its own press, and takes the edits.
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("action.saveToNotebase") }))
+    fireEvent.click(screen.getByRole("button", { name: i18n.t("connectedApps.saveTo.anki") }))
     await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
     expect(mocks.save.mock.calls[0]?.[0]?.results).toEqual([{ ...ANSWER, Term: "さくら" }])
   })
@@ -275,7 +268,7 @@ describe("editing an action's answer before saving it", () => {
     await renderPanel()
 
     fireEvent.click(editButton()!)
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("action.saveToNotebase") }))
+    fireEvent.click(screen.getByRole("button", { name: i18n.t("connectedApps.saveTo.anki") }))
 
     await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
     expect(textbox("Term")).toBeInTheDocument()
@@ -290,7 +283,8 @@ describe("editing an action's answer before saving it", () => {
         { id: "difficulty", name: "Difficulty", type: "number", description: "" },
       ],
     })
-    const saveButton = () => screen.getByRole("button", { name: i18n.t("action.saveToNotebase") })
+    const saveButton = () =>
+      screen.getByRole("button", { name: i18n.t("connectedApps.saveTo.anki") })
     fireEvent.click(editButton()!)
     fireEvent.change(textbox("Sentence"), { target: { value: "桜が咲いた。" } })
     fireEvent.change(textbox("Difficulty"), { target: { value: "hard" } })

@@ -300,7 +300,7 @@ describe("buildContextSnapshot", () => {
     document.body.innerHTML = `
       <span id="selection">Alpha beta</span>
       <style>.inline { color: red; }</style>
-      <script>window.readFrogFixture = true</script>
+      <script>window.readYuriFixture = true</script>
       <noscript>Enable JavaScript</noscript>
     `
 
@@ -318,10 +318,10 @@ describe("buildContextSnapshot", () => {
       paragraphs: ["Alpha beta"],
     })
   })
-  it("leaves Read Frog's own overlays out when the context falls back to body", () => {
+  it("leaves Read Yuri's own overlays out when the context falls back to body", () => {
     document.body.innerHTML = `
       <span id="selection">Alpha beta</span>
-      <div class="notranslate read-frog-react-shadow-host" id="panel"></div>
+      <div class="notranslate read-yuri-react-shadow-host" id="panel"></div>
       <div class="notranslate" ${ANNOTATION_HOST_ATTRIBUTE} id="layer"></div>
     `
     attachShadowTrees(document, {
@@ -360,14 +360,14 @@ describe("buildContextSnapshot", () => {
   })
 })
 
-describe("context around Read Frog and quotes", () => {
-  it("leaves Read Frog's own UI out of a paragraph's context", () => {
+describe("context around Read Yuri and quotes", () => {
+  it("leaves Read Yuri's own UI out of a paragraph's context", () => {
     // A failed translation's retry button, and the toolbar and annotation layer
     // as they sit in a page's modal dialog.
-    document.body.innerHTML = `<div id="dialog">Dialog text <span id="selected">here</span><span class="${REACT_SHADOW_HOST_CLASS}"></span><read-frog-selection ${PROTECTED_HOST_ATTRIBUTE}></read-frog-selection><div ${ANNOTATION_HOST_ATTRIBUTE}></div></div>`
+    document.body.innerHTML = `<div id="dialog">Dialog text <span id="selected">here</span><span class="${REACT_SHADOW_HOST_CLASS}"></span><read-yuri-selection ${PROTECTED_HOST_ATTRIBUTE}></read-yuri-selection><div ${ANNOTATION_HOST_ATTRIBUTE}></div></div>`
     attachShadowTrees(document, {
       [`.${REACT_SHADOW_HOST_CLASS}`]: { html: `Translation failed. Retry` },
-      "read-frog-selection": { html: `<div>Translate Speak</div>` },
+      "read-yuri-selection": { html: `<div>Translate Speak</div>` },
       [`[${ANNOTATION_HOST_ATTRIBUTE}]`]: { html: `<div>gloss</div>` },
     })
 
@@ -828,16 +828,16 @@ describe("readSelectionSnapshot", () => {
     ])
   })
 
-  // https://github.com/mengxi-ream/read-frog/pull/1771
-  it("finds the shadow root of Read Frog's own subtitles", () => {
+  // https://github.com/TnZzZHlp/read-yuri/pull/1771
+  it("finds the shadow root of Read Yuri's own subtitles", () => {
     const subtitle =
       "fears that anti-immigration protests could descend into widespread violence against foreigners."
-    document.body.innerHTML = `<div id="read-frog-subtitles-ui-host"></div>`
+    document.body.innerHTML = `<div id="read-yuri-subtitles-ui-host"></div>`
     attachShadowTrees(document, {
-      "#read-frog-subtitles-ui-host": { html: `<div class="subtitles-main">${subtitle}</div>` },
+      "#read-yuri-subtitles-ui-host": { html: `<div class="subtitles-main">${subtitle}</div>` },
     })
 
-    const subtitlesShadowRoot = getShadowRoot("#read-frog-subtitles-ui-host")
+    const subtitlesShadowRoot = getShadowRoot("#read-yuri-subtitles-ui-host")
     const subtitleNode = subtitlesShadowRoot.querySelector(".subtitles-main")?.firstChild
     if (!subtitleNode) {
       throw new Error("Subtitle text node not found")
@@ -911,7 +911,7 @@ describe("readSelectionSnapshot", () => {
     expect(getRangeAt).toHaveBeenCalledWith(0)
   })
 
-  // https://github.com/mengxi-ream/read-frog/issues/2385
+  // https://github.com/TnZzZHlp/read-yuri/issues/2385
   it("reads a triple-clicked Bilibili reply, which the browser's own text leaves blank", () => {
     renderBilibiliComments()
 
@@ -1462,7 +1462,7 @@ describe("readRangeClientRects", () => {
   })
 })
 
-// https://github.com/mengxi-ream/read-frog/issues/2371
+// https://github.com/TnZzZHlp/read-yuri/issues/2371
 describe("ruby annotations", () => {
   // Like the browser's selection text, Range.toString() keeps the furigana.
   function createRangeSelection(range: Range, { composed = true } = {}): Selection {

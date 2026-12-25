@@ -7,7 +7,7 @@ import { useHasCornerToastSurface } from "@/utils/content-runtime/corner-toasts"
 import { ShadowHostBuilder } from "@/utils/react-shadow-host/shadow-host-builder"
 import { applyTheme } from "@/utils/theme"
 
-const SUBTITLES_TOAST_HOST_ID = "read-frog-subtitles-toast-host"
+const SUBTITLES_TOAST_HOST_ID = "read-yuri-subtitles-toast-host"
 
 let mountedCleanup: (() => void) | null = null
 

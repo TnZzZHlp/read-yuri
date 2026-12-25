@@ -15,16 +15,13 @@ import { SessionCacheGroupRegistry } from "@/utils/session-cache/session-cache-g
 import { isSidePanelEnabled } from "@/utils/side-panel"
 import { ensureRemoteSiteRulesLoaded } from "@/utils/site-rules/active"
 import { runAiSegmentSubtitles } from "./ai-segmentation"
-import { captureSidePanelEventInBackground } from "./analytics"
 import { dispatchBackgroundStreamPort } from "./background-stream"
 import { initializeActionIcons, registerActionIconListeners } from "./browser-action-icon"
-import { claimBuiltInAiAutoPrompt } from "./built-in-ai-auto-prompt"
 import { dispatchChatPort, setupChatMessageHandlers } from "./chat"
 import { refreshChatBadge } from "./chat/badge"
 import { startChatFollowUp } from "./chat/follow-up"
 import { ensureInitializedConfig, isFreshInstalledConfig } from "./config"
 import { setUpConfigBackup } from "./config-backup"
-import { setupConfigSync, syncConfigAfterUpdate } from "./config-sync"
 import { setupConnectedAppsHandlers } from "./connected-apps"
 import { initializeContextMenu, registerContextMenuListeners } from "./context-menu"
 import {
@@ -34,18 +31,15 @@ import {
   setUpDatabaseCleanup,
 } from "./db-cleanup"
 import { setupDiagnosticsHandlers } from "./diagnostics"
-import { setupDifficultWordsHandlers } from "./difficult-words"
 import { setupEdgeTTSMessageHandlers } from "./edge-tts"
 import { setupFeatureUsedEventHandlers } from "./feature-used-event"
 import { setupGlossaryMessageHandlers } from "./glossary"
-import { setupHostedAiStatusHandler } from "./hosted-ai-status"
 import { setupIframeInjection } from "./iframe-injection"
 import { createInPagePanels, setupInPagePanelMessageHandler } from "./in-page-panel"
 import { setupInPagePopupMessageHandler } from "./in-page-popup"
 import { setupLLMGenerateTextMessageHandlers } from "./llm-generate-text"
 import { initMockData } from "./mock-data"
 import { newUserGuide } from "./new-user-guide"
-import { setupNotebasePendingSaveProcessor } from "./notebase-pending-save"
 import { setupPageTranslationHandlers } from "./page-translation"
 import { setupPdfReaderHandoff } from "./pdf-reader-handoff"
 import { proxyFetch } from "./proxy-fetch"
@@ -58,6 +52,7 @@ import { translationMessage } from "./translation-signal"
 import { setupTTSPlaybackMessageHandlers } from "./tts-playback"
 import { setupUninstallSurvey } from "./uninstall-survey"
 import { setupVideoSummaryHandlers } from "./video-summary"
+import { setupWebDavAutoSync } from "./webdav-sync"
 
 const log = createLogger("background")
 
@@ -99,13 +94,10 @@ export default defineBackground({
       if (details.reason === "update") {
         log.info("Extension updated, clearing blog cache")
         await SessionCacheGroupRegistry.removeCacheGroup("blog-fetch")
-        // A new version may read what an older one could not: one cloud sync.
-        syncConfigAfterUpdate()
       }
     })
 
     onMessage("getFreeTranslateProviderId", () => getFreeTranslateProviderId())
-    onMessage("claimBuiltInAiAutoPrompt", () => claimBuiltInAiAutoPrompt())
 
     onMessage("openPage", async (message) => {
       const { url, active } = message.data
@@ -138,22 +130,6 @@ export default defineBackground({
         void sendMessage("sidePanelToolRequested", undefined).catch(() => {})
       },
       startFollowUp: startChatFollowUp,
-      onFollowUpSent: ({ card }, shown) => {
-        void captureSidePanelEventInBackground({
-          event: "chat_follow_up_sent",
-          properties: {
-            card: card.source.kind,
-            ...(card.source.kind === "action" && { action_id: card.source.actionId }),
-            shown,
-          },
-        })
-      },
-      onHighlightsChatOpened: (count, shown) => {
-        void captureSidePanelEventInBackground({
-          event: "chat_highlights_opened",
-          properties: { count, shown },
-        })
-      },
     })
 
     onMessage("aiSegmentSubtitles", async (message) => {
@@ -194,6 +170,7 @@ export default defineBackground({
     setupVideoSummaryHandlers()
     void setUpDatabaseCleanup()
     setUpConfigBackup()
+    setupWebDavAutoSync()
     setUpSiteRulesUpdate()
     void ensureRemoteSiteRulesLoaded()
 
@@ -217,14 +194,9 @@ export default defineBackground({
     // Register context menu listeners synchronously
     // This ensures listeners are registered before Chrome completes initialization
     registerContextMenuListeners(() => backgroundReady, inPagePanels)
-    // Synchronously too; it syncs nothing before the config is initialized.
-    setupConfigSync(() => backgroundReady)
 
     proxyFetch()
-    setupHostedAiStatusHandler()
-    setupDifficultWordsHandlers()
     setupGlossaryMessageHandlers()
-    setupNotebasePendingSaveProcessor(() => backgroundReady)
     setupConnectedAppsHandlers()
     setupEdgeTTSMessageHandlers()
     setupLLMGenerateTextMessageHandlers()

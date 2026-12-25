@@ -234,7 +234,7 @@ describe("isRenderableInlineAtom", () => {
 describe("sanitizeInlineAtomClone", () => {
   it("strips ids, walk marks, handlers and unsafe URLs but keeps renderer attributes", () => {
     const p = paragraph(
-      `<p><span class="katex" id="f1" tabindex="0" onclick="evil()" data-read-frog-walked="w" aria-labelledby="f1-label" style="color:red"><span class="katex-mathml"><math><mi>x</mi></math></span><span class="katex-html"><a href="javascript:alert(1)">x</a><img src="glyph.svg" onerror="evil()"><span class="mord">x</span></span><script>evil()</script></span></p>`,
+      `<p><span class="katex" id="f1" tabindex="0" onclick="evil()" data-read-yuri-walked="w" aria-labelledby="f1-label" style="color:red"><span class="katex-mathml"><math><mi>x</mi></math></span><span class="katex-html"><a href="javascript:alert(1)">x</a><img src="glyph.svg" onerror="evil()"><span class="mord">x</span></span><script>evil()</script></span></p>`,
     )
     const source = p.firstElementChild as HTMLElement
     const before = source.outerHTML

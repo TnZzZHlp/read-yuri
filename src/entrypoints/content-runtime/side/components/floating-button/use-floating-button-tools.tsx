@@ -1,16 +1,10 @@
 import type { ComponentType } from "react"
 import type { FloatingButtonToolId } from "@/types/config/floating-button"
-import { IconHighlight, IconLayoutSidebarRight } from "@tabler/icons-react"
+import { IconLayoutSidebarRight } from "@tabler/icons-react"
 import { useAtomValue } from "jotai"
 import { TranslateIcon } from "@/components/icons/translate-icon"
-import { ANALYTICS_SURFACE } from "@/types/analytics"
 import { configAtom } from "@/utils/atoms/config"
 import { getSidePanelShortcuts } from "@/utils/constants/side-panel-shortcuts"
-import {
-  difficultWordsTab,
-  useDifficultWordsSignedIn,
-  useDifficultWordsTabState,
-} from "@/utils/difficult-words/tab-state"
 import { getFloatingButtonTools } from "@/utils/floating-button-tools"
 import { i18n } from "@/utils/i18n"
 import { sendMessage } from "@/utils/message"
@@ -42,10 +36,6 @@ export function useFloatingButtonTools({
   const config = useAtomValue(configAtom)
   const sidePanelShortcut = getSidePanelShortcuts(config.sidePanel).panel
   const translationState = useAtomValue(enablePageTranslationAtom)
-  // Asked when the floating button mounts, not when it expands: the answer adds
-  // a button above the frog, which must not move under the pointer.
-  const signedIn = useDifficultWordsSignedIn(config.difficultWords.enabled)
-  const difficultWords = useDifficultWordsTabState()
 
   return getFloatingButtonTools(config).flatMap((tool): FloatingButtonToolView[] => {
     if (tool.id === "sidePanel") {
@@ -64,22 +54,7 @@ export function useFloatingButtonTools({
       ]
     }
     if (tool.id === "difficultWords") {
-      // On, it can always be switched off, whatever became of the account.
-      if (!difficultWords.enabled && signedIn.data !== true) return []
-      return [
-        {
-          ...tool,
-          name: i18n.t("options.floatingButton.toolkit.tools.difficultWords"),
-          label: difficultWords.enabled
-            ? i18n.t("difficultWords.clearCount", [String(difficultWords.count)])
-            : i18n.t("difficultWords.scanTooltip"),
-          Icon: IconHighlight,
-          on: difficultWords.enabled,
-          run: () => {
-            difficultWordsTab.setEnabled(!difficultWords.enabled, ANALYTICS_SURFACE.FLOATING_BUTTON)
-          },
-        },
-      ]
+      return []
     }
     return [
       {

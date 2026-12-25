@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import { DEFAULT_BUILT_IN_AI_PROVIDER_ID } from "@read-frog/providers"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { GIANT_SPLIT_STRANDED_TEXT_MAX_UNITS } from "@/utils/constants/translate"
@@ -22,7 +21,6 @@ import {
   type BilingualTranslationState,
   type VirtualParagraphGroup,
 } from "@/utils/host/translate/core/translation-state"
-import { reportPageTranslationRequestFailed } from "@/utils/host/translate/translation-session"
 import { PageTranslationManager } from "../page-translation"
 
 const {
@@ -34,7 +32,6 @@ const {
   mockHasNoWalkAncestor,
   mockIsDontWalkIntoAndDontTranslateAsChildElement,
   mockIsDontWalkIntoButTranslateAsChildElement,
-  mockPromptForBuiltInAiRefusal,
   mockRemoveAllTranslatedWrapperNodes,
   mockSendMessage,
   mockTranslateTextForPageTitle,
@@ -45,7 +42,6 @@ const {
   mockWalkAndLabelElement,
   mockWalkAndLabelElementChunked,
 } = vi.hoisted(() => ({
-  mockPromptForBuiltInAiRefusal: vi.fn<(...args: any[]) => any>(),
   mockGetDetectedCodeFromStorage: vi.fn<(...args: any[]) => any>(),
   mockGetRandomUUID: vi.fn<(...args: any[]) => any>(),
   mockGetLocalConfig: vi.fn<(...args: any[]) => any>(),
@@ -73,11 +69,6 @@ vi.mock("@/utils/config/storage", () => ({
   getLocalConfig: mockGetLocalConfig,
 }))
 
-vi.mock("@/utils/content-runtime/built-in-ai-prompt", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/utils/content-runtime/built-in-ai-prompt")>()),
-  promptForBuiltInAiRefusal: mockPromptForBuiltInAiRefusal,
-}))
-
 vi.mock("@/utils/crypto-polyfill", () => ({
   getRandomUUID: mockGetRandomUUID,
 }))
@@ -92,7 +83,7 @@ vi.mock("@/utils/host/dom/filter", () => ({
   isHTMLElement: (node: unknown) => node instanceof HTMLElement,
   isTextNode: (node: unknown) => node instanceof Text,
   isTranslatedWrapperNode: (node: unknown) =>
-    node instanceof HTMLElement && node.classList.contains("read-frog-translated-content-wrapper"),
+    node instanceof HTMLElement && node.classList.contains("read-yuri-translated-content-wrapper"),
 }))
 
 vi.mock("@/utils/host/dom/find", async (importOriginal) => ({
@@ -130,23 +121,6 @@ vi.mock("@/utils/host/translate/webpage-context", () => ({
 vi.mock("@/utils/message", () => ({
   sendMessage: mockSendMessage,
 }))
-
-// So a session can start on Built-in AI without its status.
-vi.mock("@/utils/providers/provider-ref", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/utils/providers/provider-ref")>()),
-  checkProviderAvailability: vi.fn<(...args: any[]) => any>(async (provider: unknown) => ({
-    available: true,
-    providerRef: { kind: "local", config: provider },
-  })),
-}))
-
-/** A refusal holds changed paragraphs only while the page is on Built-in AI. */
-function onBuiltInAi(config: typeof DEFAULT_CONFIG = DEFAULT_CONFIG): typeof DEFAULT_CONFIG {
-  return {
-    ...config,
-    pageTranslation: { ...config.pageTranslation, providerId: DEFAULT_BUILT_IN_AI_PROVIDER_ID },
-  }
-}
 
 const intersectionObservers: MockIntersectionObserver[] = []
 
@@ -263,7 +237,7 @@ function walkAndLabelVisibleParagraphs(
     }
   }
 
-  element.setAttribute("data-read-frog-walked", walkId)
+  element.setAttribute("data-read-yuri-walked", walkId)
 
   // Like the real labeling walk, one call traverses nested shadow trees too.
   for (const child of [...element.children, ...(element.shadowRoot?.children ?? [])]) {
@@ -280,7 +254,7 @@ function walkAndLabelVisibleParagraphs(
     (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
   )
   if ((element.tagName === "P" || hasDirectText) && element.textContent?.trim()) {
-    element.setAttribute("data-read-frog-paragraph", "")
+    element.setAttribute("data-read-yuri-paragraph", "")
   }
 
   // The real walker labels block-level elements too, and the stranded-text
@@ -288,7 +262,7 @@ function walkAndLabelVisibleParagraphs(
   // would collapse into a single request. Without this the guard could never
   // fire under the mock.
   if (MOCK_BLOCK_TAGS.has(element.tagName)) {
-    element.setAttribute("data-read-frog-block-node", "")
+    element.setAttribute("data-read-yuri-block-node", "")
   }
 
   return {
@@ -342,7 +316,6 @@ describe("pageTranslationManager mutation re-walk", () => {
     mockTranslateNodesBilingualMode.mockReset().mockResolvedValue(undefined)
     mockValidateTranslationConfigAndToast.mockReturnValue(true)
     mockSendMessage.mockResolvedValue(undefined)
-    mockPromptForBuiltInAiRefusal.mockResolvedValue(true)
   })
 
   it("observes pre-existing reader content mounted beside the body", async () => {
@@ -749,7 +722,7 @@ describe("pageTranslationManager mutation re-walk", () => {
     const first = document.getElementById("first") as HTMLElement
     const last = document.getElementById("last") as HTMLElement
     // The mock walk labels by direct text only; the real one labels this too.
-    wrapper.setAttribute("data-read-frog-paragraph", "")
+    wrapper.setAttribute("data-read-yuri-paragraph", "")
     giveBox(list, { bottom: 300, height: 300 })
     Object.defineProperty(list, "scrollHeight", { value: 20_000 })
     giveBox(first)
@@ -877,7 +850,7 @@ describe("pageTranslationManager mutation re-walk", () => {
     const top = document.getElementById("top") as HTMLElement
     const bottom = document.getElementById("bottom") as HTMLElement
     // The mock walk labels by direct text only; the real one labels this too.
-    wrapper.setAttribute("data-read-frog-paragraph", "")
+    wrapper.setAttribute("data-read-yuri-paragraph", "")
     giveBox(top, { top: 0, bottom: 20 })
     giveBox(bottom, { top: 5000, bottom: 5020 })
 
@@ -1057,8 +1030,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const tweet = document.getElementById("tweet") as HTMLElement
     const source = document.getElementById("source")!.firstChild as Text
     const wrapper = document.createElement("span")
-    wrapper.className = "read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
       layoutSource: tweet,
@@ -1098,8 +1071,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const source = document.getElementById("source")!.firstChild as Text
     const createState = (): BilingualTranslationState => {
       const wrapper = document.createElement("span")
-      wrapper.className = "read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       const state: BilingualTranslationState = {
         layoutSource: tweet,
         sourceTextContent: source.data,
@@ -1159,8 +1132,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const source = document.getElementById("source")!.firstChild as Text
     const createState = (walkId: string): BilingualTranslationState => {
       const wrapper = document.createElement("span")
-      wrapper.className = "read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       const state: BilingualTranslationState = {
         layoutSource: tweet,
         sourceTextContent: source.data,
@@ -1253,8 +1226,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
       layoutSource: tweet,
@@ -1273,10 +1246,10 @@ describe("pageTranslationManager mutation re-walk", () => {
     // text inside the wrapper, an error shadow host, and a sibling wrapper.
     wrapper.append("译文文本")
     const errorHost = document.createElement("div")
-    errorHost.className = "read-frog-react-shadow-host"
+    errorHost.className = "read-yuri-react-shadow-host"
     wrapper.append(errorHost)
     const siblingWrapper = document.createElement("span")
-    siblingWrapper.className = "notranslate read-frog-translated-content-wrapper"
+    siblingWrapper.className = "notranslate read-yuri-translated-content-wrapper"
     tweet.append(siblingWrapper)
     await flushDomUpdates()
 
@@ -1298,8 +1271,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const summary = document.getElementById("summary") as HTMLElement
     const source = summary.firstChild as Text
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("译文")
     summary.append(wrapper)
     const state: BilingualTranslationState = {
@@ -1333,7 +1306,7 @@ describe("pageTranslationManager mutation re-walk", () => {
     expect(observer.observe).not.toHaveBeenCalled()
     expect(mockWalkAndLabelElement).not.toHaveBeenCalled()
     expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-    expect(summary.querySelectorAll(".read-frog-translated-content-wrapper")).toHaveLength(1)
+    expect(summary.querySelectorAll(".read-yuri-translated-content-wrapper")).toHaveLength(1)
 
     unregisterBilingualTranslationState(state)
     manager.stop()
@@ -1353,8 +1326,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const observer = intersectionObservers[0]!
     const summary = document.getElementById("summary") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("译文")
     summary.append(wrapper)
     const state: BilingualTranslationState = {
@@ -1411,8 +1384,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const feed = document.getElementById("feed") as HTMLElement
     const first = document.getElementById("first") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("译文")
     first.append(wrapper)
     const state: BilingualTranslationState = {
@@ -1511,8 +1484,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     }
     for (const span of [...summary.children]) {
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.textContent = "译文"
       span.after(wrapper)
       group.wrappers.add(wrapper)
@@ -1541,7 +1514,7 @@ describe("pageTranslationManager mutation re-walk", () => {
       expect(observer.observe).not.toHaveBeenCalled()
       expect(mockWalkAndLabelElement).not.toHaveBeenCalled()
       expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-      expect(summary.querySelectorAll(".read-frog-translated-content-wrapper")).toHaveLength(2)
+      expect(summary.querySelectorAll(".read-yuri-translated-content-wrapper")).toHaveLength(2)
 
       source.data = "Updated first paragraph"
       await flushDomUpdates()
@@ -1578,7 +1551,7 @@ describe("pageTranslationManager mutation re-walk", () => {
 
       const summary = document.getElementById("summary") as HTMLElement
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
       wrapper.textContent = "译文"
       summary.append(wrapper)
       const state: BilingualTranslationState = {
@@ -1660,7 +1633,7 @@ describe("pageTranslationManager mutation re-walk", () => {
         )
 
         const shadowWrapper = document.createElement("span")
-        shadowWrapper.className = "notranslate read-frog-translated-content-wrapper"
+        shadowWrapper.className = "notranslate read-yuri-translated-content-wrapper"
         shadowWrapper.textContent = "新译文"
         changedParagraph.append(shadowWrapper)
         shadowState = {
@@ -1721,7 +1694,7 @@ describe("pageTranslationManager mutation re-walk", () => {
       const paragraph = container.firstElementChild as HTMLElement
       const source = paragraph.firstChild as Text
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
       wrapper.textContent = "译文"
       paragraph.append(wrapper)
       const state: BilingualTranslationState = {
@@ -1813,8 +1786,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       const observer = intersectionObservers[0]!
       const summary = document.getElementById("summary") as HTMLElement
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.append("译文")
       summary.append(wrapper)
       const state: BilingualTranslationState = {
@@ -1912,8 +1885,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       const observer = intersectionObservers[0]!
       const summary = document.getElementById("summary") as HTMLElement
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.append("译文")
       summary.append(wrapper)
       const state: BilingualTranslationState = {
@@ -2034,8 +2007,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
       // Text edits must also reach the stale-source retranslation path.
       const shadowWrapper = document.createElement("span")
-      shadowWrapper.className = "notranslate read-frog-translated-content-wrapper"
-      shadowWrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      shadowWrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      shadowWrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       shadowWrapper.textContent = "后续译文"
       laterParagraph.append(shadowWrapper)
       const shadowState: BilingualTranslationState = {
@@ -2076,8 +2049,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const tweet = document.getElementById("tweet") as HTMLElement
     const createState = (sourceText: string): BilingualTranslationState => {
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.append(`${sourceText} 的译文`)
       tweet.append(wrapper)
       const state: BilingualTranslationState = {
@@ -2117,7 +2090,7 @@ describe("pageTranslationManager mutation re-walk", () => {
     await flushDomUpdates()
 
     expect(mockTranslateNodesBilingualMode).toHaveBeenCalledTimes(1)
-    expect(document.querySelectorAll(".read-frog-translated-content-wrapper").length).toBe(1)
+    expect(document.querySelectorAll(".read-yuri-translated-content-wrapper").length).toBe(1)
 
     unregisterBilingualTranslationState(activeState)
     manager.stop()
@@ -2134,8 +2107,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("译文文本")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
@@ -2174,8 +2147,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("中文译文")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
@@ -2217,8 +2190,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("中文译文")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
@@ -2259,8 +2232,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+    wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
     wrapper.append("中文译文")
     tweet.append(wrapper)
     const state: BilingualTranslationState = {
@@ -2309,8 +2282,8 @@ describe("pageTranslationManager mutation re-walk", () => {
 
       const tweet = document.getElementById("tweet") as HTMLElement
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.append("译文 0")
       tweet.append(wrapper)
       const translatedTextNode = wrapper.firstChild as Text
@@ -2378,8 +2351,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       const tweet = document.getElementById("tweet") as HTMLElement
       const source = document.getElementById("source")!.firstChild as Text
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       tweet.append(wrapper)
       // Snapshot never matches, so every mutation marks the source stale —
       // the pathological ticker page. Its words change, so only the budget
@@ -2457,8 +2430,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       const words = ticker.firstChild as Text
       const price = document.getElementById("price")!.firstChild as Text
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       wrapper.textContent = "比特币以 97,123.45 美元交易"
       ticker.append(wrapper)
       // Snapshot never matches, so every change marks the source stale.
@@ -2590,8 +2563,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       swap()
       // An earlier pass failed and left its error wrapper, which later swaps leave in place.
       const leftover = document.createElement("span")
-      leftover.className = "notranslate read-frog-translated-content-wrapper"
-      leftover.innerHTML = `<div class="read-frog-translation-error-container"></div>`
+      leftover.className = "notranslate read-yuri-translated-content-wrapper"
+      leftover.innerHTML = `<div class="read-yuri-translation-error-container"></div>`
       ticker.append(leftover)
       await flushWithFakeTimers()
       mockTranslateNodes.mockReset().mockImplementation(async () => swap())
@@ -2730,169 +2703,6 @@ describe("pageTranslationManager mutation re-walk", () => {
       vi.useRealTimers()
     }
   })
-
-  // React renders `{name} said: {message}` as adjacent text nodes, and translationOnly puts
-  // the whole translation in the first and blanks the rest.
-  const buildMergedRow = (anchor: HTMLElement) => {
-    const speaker = document.createTextNode("Alice")
-    const said = document.createTextNode(" said: ")
-    const message = document.createTextNode("the meeting moved to Friday")
-    anchor.append(speaker, said, message)
-    return {
-      message,
-      nodes: [speaker, said, message],
-      translations: ["爱丽丝说：会议改到周五", "", ""],
-    }
-  }
-
-  for (const { name, build, shown } of [
-    {
-      // The translation shows the price as the site wrote it, so past the number cap the new
-      // price would be written into it. A refusal takes it down all the same.
-      name: "a number changes in a run the swap merged into its first node",
-      build: (anchor: HTMLElement) => {
-        const words = document.createTextNode("Bitcoin trades at ")
-        const price = document.createTextNode("97,123.45")
-        const unit = document.createTextNode(" dollars")
-        anchor.append(words, price, unit)
-        return {
-          runNodes: [words, price, unit] as ChildNode[],
-          textNodes: [words, price, unit],
-          translations: ["比特币交易价格为97,123.45美元", "", ""],
-          change: () => {
-            price.data = "92,105.05"
-          },
-        }
-      },
-      shown: "Bitcoin trades at 92,105.05 dollars",
-    },
-    {
-      name: "the site re-mounts a price the swap left as written",
-      build: (anchor: HTMLElement) => {
-        const words = document.createTextNode("Bitcoin trades at ")
-        const span = document.createElement("span")
-        span.textContent = "97,123.45"
-        const unit = document.createTextNode(" dollars")
-        anchor.append(words, span, unit)
-        return {
-          runNodes: [words, span, unit] as ChildNode[],
-          textNodes: [words, span.firstChild as Text, unit],
-          translations: ["比特币交易价格为", "97,123.45", " 美元"],
-          change: () => {
-            const next = document.createElement("span")
-            next.textContent = "98,000.00"
-            span.replaceWith(next)
-          },
-        }
-      },
-      shown: "Bitcoin trades at 98,000.00 dollars",
-    },
-    {
-      name: "the site replaces a node the swap blanked",
-      build: (anchor: HTMLElement) => {
-        const { message, nodes, translations } = buildMergedRow(anchor)
-        return {
-          runNodes: nodes as ChildNode[],
-          textNodes: nodes,
-          translations,
-          change: () => {
-            anchor.replaceChild(document.createTextNode("lunch is ready in the kitchen"), message)
-          },
-        }
-      },
-      shown: "Alice said: lunch is ready in the kitchen",
-    },
-    {
-      name: "the site rewrites the words of a node the swap blanked",
-      build: (anchor: HTMLElement) => {
-        const { message, nodes, translations } = buildMergedRow(anchor)
-        return {
-          runNodes: nodes as ChildNode[],
-          textNodes: nodes,
-          translations,
-          change: () => {
-            message.data = "lunch is ready in the kitchen"
-          },
-        }
-      },
-      shown: "Alice said: lunch is ready in the kitchen",
-    },
-  ]) {
-    it(`while Built-in AI refuses, shows the site's text and sends nothing when ${name}`, async () => {
-      vi.useFakeTimers()
-      const flushWithFakeTimers = async (rounds = 4) => {
-        for (let i = 0; i < rounds; i++) {
-          await Promise.resolve()
-          await vi.advanceTimersByTimeAsync(0)
-          await Promise.resolve()
-        }
-      }
-      mockGetLocalConfig.mockResolvedValue(
-        onBuiltInAi({
-          ...DEFAULT_CONFIG,
-          pageTranslation: { ...DEFAULT_CONFIG.pageTranslation, mode: "translationOnly" },
-        }),
-      )
-      document.body.innerHTML = `<p id="anchor"></p>`
-      const anchor = document.getElementById("anchor") as HTMLElement
-      const { runNodes, textNodes, translations, change } = build(anchor)
-      const visibilityState = vi.spyOn(document, "visibilityState", "get")
-      const manager = new PageTranslationManager()
-
-      try {
-        await manager.start()
-        await flushWithFakeTimers()
-
-        const items = textNodes.map((node, index) => ({
-          node,
-          originalValue: node.data,
-          translatedValue: translations[index]!,
-        }))
-        for (const item of items) {
-          markExtensionDrivenCharacterData(item.node, item.translatedValue)
-          item.node.data = item.translatedValue
-        }
-        registerTranslationOnlyAnchorState({
-          anchor,
-          attributeAdjustments: [],
-          swaps: [
-            {
-              walkId: "walk-id",
-              runNodes,
-              expectedRunText: collectTranslationOnlyRunText(runNodes),
-              items,
-              attributeItems: [],
-            },
-          ],
-        })
-        await flushWithFakeTimers()
-        mockTranslateNodes.mockReset().mockResolvedValue(undefined)
-
-        reportPageTranslationRequestFailed(
-          Object.assign(new Error("x"), { code: "HOSTED_AI_QUOTA_EXHAUSTED" }),
-        )
-        change()
-        await flushWithFakeTimers()
-
-        expect(mockTranslateNodes).not.toHaveBeenCalled()
-        expect(anchor.textContent).toBe(shown)
-
-        // Back in the tab, the paragraph goes once, whole.
-        for (const state of ["hidden", "visible"] as const) {
-          visibilityState.mockReturnValue(state)
-          document.dispatchEvent(new Event("visibilitychange"))
-          await flushWithFakeTimers()
-        }
-        expect(mockTranslateNodes).toHaveBeenCalledOnce()
-        expect(mockTranslateNodes.mock.calls[0]![0]).toEqual([anchor])
-      } finally {
-        visibilityState.mockRestore()
-        manager.stop()
-        unregisterTranslationOnlyAnchorState(anchor)
-        vi.useRealTimers()
-      }
-    })
-  }
 
   for (const { name, translate, shown, callsPastCap } of [
     {
@@ -3487,8 +3297,8 @@ describe("pageTranslationManager mutation re-walk", () => {
       const words = ticker.firstChild as Text
       const price = document.getElementById("price")!.firstChild as Text
       const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+      wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+      wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
       ticker.append(wrapper)
       const state: BilingualTranslationState = {
         layoutSource: ticker,
@@ -3596,8 +3406,8 @@ describe("pageTranslationManager mutation re-walk", () => {
         }
         const text = collectSourceTextExcludingWrappers(status)
         const wrapper = document.createElement("span")
-        wrapper.className = "notranslate read-frog-translated-content-wrapper"
-        wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
+        wrapper.className = "notranslate read-yuri-translated-content-wrapper"
+        wrapper.setAttribute("data-read-yuri-translation-mode", "bilingual")
         wrapper.textContent = `译:${text}`
         badge.append(wrapper)
         registerBilingualTranslationState({
@@ -3655,219 +3465,6 @@ describe("pageTranslationManager mutation re-walk", () => {
     }
   })
 
-  it("holds changed paragraphs once Built-in AI refuses, until the reader comes back to the tab", async () => {
-    vi.useFakeTimers()
-    const flushWithFakeTimers = async (rounds = 4) => {
-      for (let i = 0; i < rounds; i++) {
-        await Promise.resolve()
-        await vi.advanceTimersByTimeAsync(0)
-        await Promise.resolve()
-      }
-    }
-    const visibilityState = vi.spyOn(document, "visibilityState", "get")
-    const switchTab = async (state: DocumentVisibilityState) => {
-      visibilityState.mockReturnValue(state)
-      document.dispatchEvent(new Event("visibilitychange"))
-      await flushWithFakeTimers()
-    }
-    document.body.innerHTML = `
-      <p id="headline"><span id="words">Markets open higher at </span><span id="index">4,100</span></p>
-    `
-    const headline = document.getElementById("headline") as HTMLElement
-    const words = document.getElementById("words")!.firstChild as Text
-    const index = document.getElementById("index")!.firstChild as Text
-    // Stands in for a pass that landed: a wrapper for the text as it is now.
-    const translate = async () => {
-      const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
-      headline.append(wrapper)
-      registerBilingualTranslationState({
-        layoutSource: headline,
-        sourceTextContent: collectSourceTextExcludingWrappers(headline),
-        status: "active",
-        walkId: "walk-id",
-        wrapper,
-        wrapperTextContent: null,
-      })
-      await flushWithFakeTimers()
-      return wrapper
-    }
-    mockGetLocalConfig.mockResolvedValue(onBuiltInAi())
-    const manager = new PageTranslationManager()
-
-    try {
-      await manager.start()
-      await flushWithFakeTimers()
-      const wrapper = await translate()
-      mockTranslateNodesBilingualMode.mockClear()
-
-      // The credit runs out: another paragraph's request is refused.
-      reportPageTranslationRequestFailed(
-        Object.assign(new Error("x"), { code: "HOSTED_AI_QUOTA_EXHAUSTED" }),
-      )
-      expect(mockPromptForBuiltInAiRefusal).toHaveBeenCalledOnce()
-
-      // Any change takes the translation down and sends nothing, a new number included.
-      index.data = "4,120"
-      await flushWithFakeTimers()
-      await vi.advanceTimersByTimeAsync(30_000)
-      await flushWithFakeTimers()
-      expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-      expect(wrapper.isConnected).toBe(false)
-
-      // Back from upgrading in another tab, the held paragraph goes.
-      await switchTab("hidden")
-      expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-      await switchTab("visible")
-      expect(mockTranslateNodesBilingualMode).toHaveBeenCalledOnce()
-      expect(mockTranslateNodesBilingualMode.mock.calls[0]![0]).toEqual([headline])
-
-      // Refused again, it holds again; a new session starts without the hold.
-      reportPageTranslationRequestFailed(
-        Object.assign(new Error("x"), { code: "HOSTED_AI_QUOTA_EXHAUSTED" }),
-      )
-      await translate()
-      words.data = "Markets close flat at "
-      await flushWithFakeTimers()
-      expect(mockTranslateNodesBilingualMode).toHaveBeenCalledOnce()
-
-      manager.stop()
-      await manager.start()
-      await flushWithFakeTimers()
-      await translate()
-      words.data = "Markets reopen at "
-      await flushWithFakeTimers()
-      expect(mockTranslateNodesBilingualMode).toHaveBeenCalledTimes(2)
-    } finally {
-      visibilityState.mockRestore()
-      manager.stop()
-      const state = getBilingualTranslationStateForSource(headline)
-      if (state) unregisterBilingualTranslationState(state)
-      vi.useRealTimers()
-    }
-  })
-
-  it("takes down a virtual group's translations once it changes while Built-in AI refuses", async () => {
-    document.body.innerHTML = `<div id="post"><span>First paragraph</span><span>Second paragraph</span></div>`
-
-    mockGetLocalConfig.mockResolvedValue(onBuiltInAi())
-    const manager = new PageTranslationManager()
-    await manager.start()
-    await flushDomUpdates()
-
-    const post = document.getElementById("post") as HTMLElement
-    const group: VirtualParagraphGroup = {
-      id: "virtual-group",
-      walkId: "walk-id",
-      status: "active",
-      layoutSource: post,
-      wrappers: new Set(),
-      splitRecords: [],
-      sourceSnapshots: [...post.childNodes].map((node) => ({
-        source: node as Text | HTMLElement,
-        parent: post,
-        value: node.textContent ?? "",
-      })),
-      sourceTextContent: post.textContent ?? "",
-      wrapperPlacements: new Map(),
-    }
-    for (const span of [...post.children]) {
-      const wrapper = document.createElement("span")
-      wrapper.className = "notranslate read-frog-translated-content-wrapper"
-      wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
-      wrapper.textContent = "译文"
-      span.after(wrapper)
-      group.wrappers.add(wrapper)
-    }
-    registerVirtualParagraphGroup(group)
-    markVirtualParagraphGroupInserted(group)
-    await flushDomUpdates()
-    mockTranslateNodesBilingualMode.mockClear()
-
-    try {
-      reportPageTranslationRequestFailed(
-        Object.assign(new Error("x"), { code: "HOSTED_AI_QUOTA_EXHAUSTED" }),
-      )
-      ;(post.firstElementChild!.firstChild as Text).data = "Completely different words"
-      await flushDomUpdates()
-
-      expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-      expect(post.querySelectorAll(".read-frog-translated-content-wrapper")).toHaveLength(0)
-      expect(group.status).toBe("disposed")
-    } finally {
-      unregisterVirtualParagraphGroup(group)
-      manager.stop()
-    }
-  })
-
-  it("does not walk an addition inside a paragraph a refusal holds as its own unit (#2185)", async () => {
-    document.body.innerHTML = `<p id="row">Alice: hello</p>`
-
-    mockGetLocalConfig.mockResolvedValue(onBuiltInAi())
-    const manager = new PageTranslationManager()
-    await manager.start()
-    await flushDomUpdates()
-
-    const observer = intersectionObservers[0]!
-    const row = document.getElementById("row") as HTMLElement
-    const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
-    wrapper.setAttribute("data-read-frog-translation-mode", "bilingual")
-    wrapper.append("译文")
-    row.append(wrapper)
-    const state: BilingualTranslationState = {
-      layoutSource: row,
-      sourceTextContent: "Alice: hello",
-      status: "active",
-      walkId: "walk-id",
-      wrapper,
-      wrapperTextContent: "译文",
-    }
-    registerBilingualTranslationState(state)
-    await flushDomUpdates()
-    observer.observe.mockClear()
-    mockWalkAndLabelElement.mockClear()
-    mockTranslateNodesBilingualMode.mockClear()
-    const visibilityState = vi.spyOn(document, "visibilityState", "get")
-
-    try {
-      reportPageTranslationRequestFailed(
-        Object.assign(new Error("x"), { code: "HOSTED_AI_QUOTA_EXHAUSTED" }),
-      )
-      ;(row.firstChild as Text).data = "Bob: goodbye"
-      await flushDomUpdates()
-      expect(wrapper.isConnected).toBe(false)
-
-      const inserted = document.createElement("span")
-      inserted.textContent = " and see you soon"
-      row.append(inserted)
-      await flushDomUpdates()
-
-      expect(observer.observe).not.toHaveBeenCalledWith(inserted)
-      expect(mockWalkAndLabelElement.mock.calls.some(([element]) => element === inserted)).toBe(
-        false,
-      )
-      expect(mockTranslateNodesBilingualMode).not.toHaveBeenCalled()
-
-      // Back in the tab, the row goes as one unit.
-      visibilityState.mockReturnValue("hidden")
-      document.dispatchEvent(new Event("visibilitychange"))
-      visibilityState.mockReturnValue("visible")
-      document.dispatchEvent(new Event("visibilitychange"))
-      await flushDomUpdates()
-      expect(mockTranslateNodesBilingualMode).toHaveBeenCalledExactlyOnceWith(
-        [row],
-        "walk-id",
-        onBuiltInAi(),
-      )
-    } finally {
-      visibilityState.mockRestore()
-      unregisterBilingualTranslationState(state)
-      manager.stop()
-    }
-  })
-
   it("unmounts the error-UI React root when the site removes an ancestor of our wrapper (#1831)", async () => {
     document.body.innerHTML = `
       <div id="comment"><p id="tweet"><span id="source">Original content</span></p></div>
@@ -3880,9 +3477,9 @@ describe("pageTranslationManager mutation re-walk", () => {
     const comment = document.getElementById("comment") as HTMLElement
     const tweet = document.getElementById("tweet") as HTMLElement
     const wrapper = document.createElement("span")
-    wrapper.className = "notranslate read-frog-translated-content-wrapper"
+    wrapper.className = "notranslate read-yuri-translated-content-wrapper"
     const errorHost = document.createElement("div")
-    errorHost.className = "read-frog-react-shadow-host"
+    errorHost.className = "read-yuri-react-shadow-host"
     const cleanupSpy = vi.fn<() => void>()
     ;(errorHost as any).__reactShadowContainerCleanup = cleanupSpy
     wrapper.append(errorHost)
@@ -4170,8 +3767,8 @@ describe("pageTranslationManager mutation re-walk", () => {
     const inlinePara = document.createElement("span")
     inlinePara.id = "inlinePara"
     inlinePara.textContent = "an inline fragment"
-    inlinePara.setAttribute("data-read-frog-paragraph", "")
-    inlinePara.setAttribute("data-read-frog-inline-node", "")
+    inlinePara.setAttribute("data-read-yuri-paragraph", "")
+    inlinePara.setAttribute("data-read-yuri-inline-node", "")
     flow.append("bare sentence one", inlinePara, "bare sentence two")
     document.body.append(flow)
     flow.getBoundingClientRect = () => ({ height: 200_000 }) as DOMRect
@@ -4224,7 +3821,7 @@ describe("pageTranslationManager mutation re-walk", () => {
     real.id = "real"
     real.textContent = "Real paragraph"
     document.body.append("Loading…", real)
-    document.body.setAttribute("data-read-frog-paragraph", "")
+    document.body.setAttribute("data-read-yuri-paragraph", "")
     document.body.getBoundingClientRect = () => ({ height: 200_000 }) as DOMRect
 
     const manager = new PageTranslationManager()
@@ -4236,6 +3833,6 @@ describe("pageTranslationManager mutation re-walk", () => {
     expect(observed).toContain(real)
 
     manager.stop()
-    document.body.removeAttribute("data-read-frog-paragraph")
+    document.body.removeAttribute("data-read-yuri-paragraph")
   })
 })

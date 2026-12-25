@@ -1,7 +1,6 @@
 import type {
   AllProviderTypes,
   APIProviderTypes,
-  CustomModelOnlyProviderTypes,
   ProviderAttribution,
   ProviderInfo,
   ProvidersConfig,
@@ -11,7 +10,6 @@ import {
   API_PROVIDER_TYPES,
   DEFAULT_PROVIDER_CONFIG_LIST,
   isAPIProviderConfig,
-  isCustomModelOnlyProvider,
   NON_API_TRANSLATE_PROVIDERS,
   PROVIDER_INFO,
   PURE_TRANSLATE_PROVIDERS,
@@ -80,15 +78,51 @@ export const PROVIDER_ITEMS = Object.fromEntries(
     type,
     {
       ...info,
-      // Jalapeno Cloud's sponsorship has ended; @read-frog/providers still marks it as a sponsor.
-      sponsor: type === "jalapenocloud" ? undefined : info.sponsor,
+      sponsor: undefined,
       logo: PROVIDER_LOGOS[type as AllProviderTypes],
     },
   ]),
 ) as Record<AllProviderTypes, ProviderItem>
 
+/** Protocol-level AI API interfaces offered when adding a provider (no commercial vendor presets). */
+export const AI_API_PROTOCOL_TYPES = [
+  "openai-compatible",
+  "open-responses",
+  "anthropic",
+  "google",
+  "ollama",
+] as const satisfies readonly APIProviderTypes[]
+
+export type AIApiProtocolType = (typeof AI_API_PROTOCOL_TYPES)[number]
+
+export const AI_API_PROTOCOL_INFO: Record<AIApiProtocolType, { name: string; endpoint: string }> = {
+  "openai-compatible": {
+    name: "OpenAI Chat Completions",
+    endpoint: "/v1/chat/completions",
+  },
+  "open-responses": {
+    name: "OpenAI Responses",
+    endpoint: "/v1/responses",
+  },
+  anthropic: {
+    name: "Anthropic Messages",
+    endpoint: "/v1/messages",
+  },
+  google: {
+    name: "Google Gemini",
+    endpoint: "generateContent",
+  },
+  ollama: {
+    name: "Ollama",
+    endpoint: "/api",
+  },
+}
+
 /** Resolve a provider's default description in the active interface language. */
 export function getDefaultProviderDescription(providerType: APIProviderTypes): string | undefined {
+  if (providerType in AI_API_PROTOCOL_INFO) {
+    return undefined
+  }
   const descriptionKey = camelCase(providerType)
   const description = i18n.t(
     `options.apiProviders.providers.description.${descriptionKey}` as never,
@@ -120,15 +154,10 @@ export const LLM_PROVIDER_ITEMS = omit(TRANSLATE_PROVIDER_ITEMS, PURE_TRANSLATE_
 
 export const API_PROVIDER_ITEMS = pick(PROVIDER_ITEMS, API_PROVIDER_TYPES)
 
-const PROVIDER_NAME_I18N_KEYS = {
-  "openai-compatible": "options.apiProviders.providers.name.customChatComplete",
-  "open-responses": "options.apiProviders.providers.name.customResponses",
-} as const satisfies Record<CustomModelOnlyProviderTypes, string>
-
 export function getProviderItemName(providerType: APIProviderTypes): string {
-  if (!isCustomModelOnlyProvider(providerType)) {
-    return PROVIDER_ITEMS[providerType].name
+  if (providerType in AI_API_PROTOCOL_INFO) {
+    return AI_API_PROTOCOL_INFO[providerType as AIApiProtocolType].name
   }
 
-  return i18n.t(PROVIDER_NAME_I18N_KEYS[providerType]) || PROVIDER_ITEMS[providerType].name
+  return PROVIDER_ITEMS[providerType].name
 }

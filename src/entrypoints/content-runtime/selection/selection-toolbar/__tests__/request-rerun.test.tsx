@@ -38,7 +38,10 @@ const onMessageMock = vi.fn<(...args: any[]) => any>()
 const maybeFireNoteSuggestionMock = vi.fn<(...args: any[]) => any>()
 const originalGetSelection = window.getSelection
 const { followUpCards } = vi.hoisted(() => ({ followUpCards: [] as unknown[] }))
-const DEFAULT_DICTIONARY_ACTION = getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar)
+const DEFAULT_DICTIONARY_ACTION = {
+  ...getBuiltInDictionaryAction(DEFAULT_CONFIG.selectionToolbar),
+  providerId: "openai-default",
+}
 
 // The slot follows its switch in the config, like the real hook.
 vi.mock("../../annotation/provider", async () => {
@@ -460,7 +463,13 @@ vi.mock("@/utils/message", () => ({
 }))
 
 function cloneConfig(config: Config): Config {
-  return JSON.parse(JSON.stringify(config)) as Config
+  const cloned = JSON.parse(JSON.stringify(config)) as Config
+  if (config === DEFAULT_CONFIG) {
+    cloned.selectionToolbar.builtInActions.dictionary.providerId = "openai-default"
+    cloned.selectionToolbar.builtInActions.sentenceAnalysis.providerId = "openai-default"
+    cloned.selectionToolbar.builtInActions.improveWriting.providerId = "openai-default"
+  }
+  return cloned
 }
 
 /**
@@ -727,9 +736,10 @@ async function openTooltip(trigger: HTMLElement) {
 }
 
 describe("selection toolbar requests", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     getOrCreateWebPageContextMock.mockResolvedValue(null)
     getOrGenerateWebPageSummaryMock.mockResolvedValue(undefined)
+    await fakeBrowser.storage.local.set({ [CONFIG_STORAGE_KEY]: cloneConfig(DEFAULT_CONFIG) })
   })
 
   afterEach(async () => {
@@ -878,37 +888,6 @@ describe("selection toolbar requests", () => {
     })
     // Speaking the translation uses the voice for the language it is in.
     expect(screen.getByTestId("translation-language").textContent).toBe("ja")
-  })
-
-  it("asks for the Built-in AI status only once the translation popover opens", async () => {
-    translateTextCoreMock.mockResolvedValue("translated once")
-    const { sendMessage } = await import("@/utils/message")
-    const statusRequests = () =>
-      vi
-        .mocked(sendMessage)
-        .mock.calls.filter(
-          ([name, data]) =>
-            name === "backgroundFetch" &&
-            String((data as { url?: unknown } | undefined)?.url).includes("hostedAi/status"),
-        )
-
-    const store = createStore()
-    store.set(configAtom, cloneConfig(DEFAULT_CONFIG))
-    setSelectionState(store, { text: "Selected text" })
-    renderWithProviders(<TranslateButton />, store)
-
-    // The selection app mounts on every page and in every frame: loading a
-    // page alone must not reach the server.
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 50))
-    })
-    expect(statusRequests()).toHaveLength(0)
-
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
-
-    await waitFor(() => {
-      expect(statusRequests().length).toBeGreaterThan(0)
-    })
   })
 
   it("renders the translation tooltip as non-interactive and closes it on hover leave", async () => {
@@ -2189,7 +2168,7 @@ describe("selection toolbar requests", () => {
       expect(streamBackgroundStructuredObjectMock).toHaveBeenCalledTimes(1)
     })
     expect(streamBackgroundStructuredObjectMock.mock.calls[0]?.[0]).toMatchObject({
-      providerId: "read-frog-ai:claude-haiku-5-5",
+      providerId: "openai-default",
       requestId: expect.stringMatching(/^[0-9a-f-]{36}$/i),
     })
 

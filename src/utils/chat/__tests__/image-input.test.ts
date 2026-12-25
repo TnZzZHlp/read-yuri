@@ -1,6 +1,5 @@
 import type { ChatImageFamily } from "../images"
 import type { Config } from "@/types/config/config"
-import { HOSTED_AI_CHAT_STEP_LIMITS } from "@read-frog/api-contract"
 import { isLLMProviderConfig, sanitizeHostedAiModels } from "@read-frog/providers"
 import { describe, expect, it } from "vitest"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
@@ -148,12 +147,12 @@ describe("chatImageAllowance", () => {
   it("gives a Built-in AI message what its plan's step may carry of images, and half its tokens", () => {
     const models = hostedModels("gpt-6-luna")
     expect(chatImageAllowance(DEFAULT_CONFIG, undefined, { models, plan: "free" })).toEqual({
-      bytes: HOSTED_AI_CHAT_STEP_LIMITS.free.imageBytes,
+      bytes: CHAT_STEP_IMAGE_BYTES,
       tokens: 15_000,
       family: "openai",
     })
     expect(chatImageAllowance(DEFAULT_CONFIG, undefined, { models, plan: "pro" })).toEqual({
-      bytes: HOSTED_AI_CHAT_STEP_LIMITS.pro.imageBytes,
+      bytes: CHAT_STEP_IMAGE_BYTES,
       tokens: 45_000,
       family: "openai",
     })

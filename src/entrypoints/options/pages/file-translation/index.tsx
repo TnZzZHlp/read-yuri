@@ -20,7 +20,6 @@ import { ConfigSection } from "../../components/config-section"
 import { PageLayout } from "../../components/page-layout"
 import { WebsiteLink } from "../../components/website-link"
 import { EbookPreview } from "./ebook-preview"
-import { LibraryActions } from "./library-section"
 import { PdfPreview } from "./pdf-preview"
 
 /**
@@ -105,7 +104,9 @@ export function FileTranslationPage() {
           title={i18n.t("options.ebooks.title")}
           description={i18n.t("options.ebooks.description")}
         >
-          <LibraryActions />
+          <WebsiteLink path="/ebooks" variant="default">
+            {i18n.t("options.ebooks.title")}
+          </WebsiteLink>
         </FileCard>
       </div>
       <ConfigSection

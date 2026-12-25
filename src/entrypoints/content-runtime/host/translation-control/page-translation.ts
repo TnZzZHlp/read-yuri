@@ -1,7 +1,6 @@
 import type { LanguageTag } from "@read-frog/definitions"
 import type { FeatureUsageContext } from "@/types/analytics"
 import type { Config } from "@/types/config/config"
-import type { BuiltInAiRefusalPromptOptions } from "@/utils/content-runtime/built-in-ai-prompt"
 import type {
   TranslationOnlySwapItem,
   TranslationOnlySwapRecord,
@@ -26,7 +25,6 @@ import {
   GIANT_PARAGRAPH_SPLIT_VIEWPORT_MULTIPLIER,
   GIANT_SPLIT_STRANDED_TEXT_MAX_UNITS,
 } from "@/utils/constants/translate"
-import { promptForBuiltInAiRefusal } from "@/utils/content-runtime/built-in-ai-prompt"
 import {
   clearAppliedDocumentTitleTranslation,
   setAppliedDocumentTitleTranslation,
@@ -85,17 +83,13 @@ import { validateTranslationConfigAndToast } from "@/utils/host/translate/transl
 import { translateTextForPageTitle } from "@/utils/host/translate/translate-variants"
 import {
   beginPageTranslationSession,
-  claimPageTranslationRequestFailure,
   endPageTranslationSession,
-  onPageTranslationRequestFailed,
   setPageTranslationSessionProviderRef,
 } from "@/utils/host/translate/translation-session"
 import { cleanupNodeSiteRuleCSSIfUnused } from "@/utils/host/translate/ui/node-site-rule-css"
 import { cancelSpinnerAnimation } from "@/utils/host/translate/ui/spinner"
 import { ensureSiteRuleCSS, removeSiteRuleCSS } from "@/utils/host/translate/ui/style-injector"
 import { getOrCreateWebPageContext } from "@/utils/host/translate/webpage-context"
-import { readHostedAiReasoningChoice } from "@/utils/hosted-ai/models"
-import { getBuiltInAiRefusalKind } from "@/utils/hosted-ai/refusal"
 import { createLogger } from "@/utils/logging/logger"
 import { sendMessage } from "@/utils/message"
 import {
@@ -118,38 +112,6 @@ type SimpleIntersectionOptions = Omit<IntersectionObserverInit, "threshold"> & {
 }
 
 type DebouncedRetry = (() => void) & { clear: () => void }
-
-/** Automatic translation starts on its own; any other start is someone asking for it. */
-function isUserStarted(
-  analyticsContext: FeatureUsageContext<"page_translation"> | undefined,
-): boolean {
-  return analyticsContext?.surface !== ANALYTICS_SURFACE.PAGE_AUTO
-}
-
-/**
- * How page translation asks someone Built-in AI refused to log in, upgrade or buy a credit
- * pack. A start someone made gets the dialog. Automatic translation runs on every page
- * someone opens, so it gets the dialog only for the first spent pool of a browser session,
- * which the background keeps track of, and a toast with the same button after that; a
- * guest's automatic translation keeps to the toast with its log-in button.
- */
-function getPagePromptOptions(
-  analyticsContext: FeatureUsageContext<"page_translation"> | undefined,
-): Pick<
-  BuiltInAiRefusalPromptOptions,
-  "feature" | "analyticsFeature" | "trigger" | "mayOpenDialog"
-> {
-  const userStarted = isUserStarted(analyticsContext)
-  return {
-    feature: "pageTranslation",
-    analyticsFeature: ANALYTICS_FEATURE.PAGE_TRANSLATION,
-    trigger: userStarted ? "user" : "auto",
-    ...(!userStarted && {
-      mayOpenDialog: async (kind) =>
-        kind === "upgrade" && (await sendMessage("claimBuiltInAiAutoPrompt")),
-    }),
-  }
-}
 
 interface RetranslationBudget {
   windowStart: number
@@ -743,12 +705,7 @@ export class PageTranslationManager implements IPageTranslationManager {
     // explicit guard for type-safety and for malformed storage snapshots.
     if (!requestedProviderConfig) return
 
-    // Read before the check below makes the session's ref; see
-    // setPageTranslationSessionProviderRef.
-    const reasoningChoice =
-      requestedProviderConfig.kind === "system"
-        ? await readHostedAiReasoningChoice(requestedProviderConfig.model, "pageTranslation")
-        : undefined
+    const reasoningChoice = undefined
     const availability = await checkProviderAvailability(requestedProviderConfig, "pageTranslation")
     if (this.pendingStart !== startToken) {
       return
@@ -763,26 +720,7 @@ export class PageTranslationManager implements IPageTranslationManager {
           failure_reason: "precheck",
         })
       }
-
-      // Someone Built-in AI refused is asked to log in (a guest) or to upgrade (a spent
-      // pool; Ultra, which has no plan above it, to buy a credit pack), or to switch to
-      // machine translation and go on; see getPagePromptOptions. Frames leave that to the
-      // top frame: one page, one prompt. Anything else, and Ultra when it may not buy a
-      // pack, keeps to a toast.
-      if (window !== window.top) {
-        if (!isUserStarted(analyticsContext) || !getBuiltInAiRefusalKind(availability.error)) {
-          toastManager.add({ type: "error", title: availability.message })
-        }
-        return
-      }
-      const prompted = await promptForBuiltInAiRefusal(availability.error, {
-        ...getPagePromptOptions(analyticsContext),
-        retry: () => void this.start(analyticsContext),
-        isCurrent: () => this.pendingStart === startToken,
-      })
-      if (!prompted) {
-        toastManager.add({ type: "error", title: availability.message })
-      }
+      toastManager.add({ type: "error", title: availability.message })
       return
     }
 
@@ -862,7 +800,7 @@ export class PageTranslationManager implements IPageTranslationManager {
 
       // Observe mutations BEFORE the chunked walk: page JS runs between walk
       // slices, and records emitted meanwhile must not be lost. The walk only
-      // writes data-read-frog-* attributes, which this observer's
+      // writes data-read-yuri-* attributes, which this observer's
       // attributeFilter never reports, so this creates no feedback loop.
       //
       // Root the observer at documentElement, NOT body: routers like Turbo
@@ -934,63 +872,10 @@ export class PageTranslationManager implements IPageTranslationManager {
    * to buy a credit pack instead, and keeps to the inline errors when it may not.
    */
   private listenForRefusals(
-    sessionVersion: number,
-    analyticsContext: FeatureUsageContext<"page_translation"> | undefined,
+    _sessionVersion: number,
+    _analyticsContext: FeatureUsageContext<"page_translation"> | undefined,
   ): void {
-    let asked = false
-    const stopListeningForFailures = onPageTranslationRequestFailed((error) => {
-      const refusal = getBuiltInAiRefusalKind(error)
-      if (refusal === null) {
-        return
-      }
-      this.builtInAiRefused = true
-      if (refusal !== "upgrade" || window !== window.top) {
-        return
-      }
-      claimPageTranslationRequestFailure(error)
-      if (asked) {
-        return
-      }
-      asked = true
-      void promptForBuiltInAiRefusal(error, {
-        ...getPagePromptOptions(analyticsContext),
-        kinds: ["upgrade"],
-        retry: () => {
-          this.stop()
-          void this.start(analyticsContext)
-        },
-        isCurrent: () => this.translationSessionVersion === sessionVersion,
-      })
-    })
-    const sendOnReturn = () => {
-      if (document.visibilityState === "visible") {
-        void this.sendSourcesHeldByRefusal(sessionVersion)
-      }
-    }
-    document.addEventListener("visibilitychange", sendOnReturn)
-    this.stopListeningForRefusals = () => {
-      stopListeningForFailures()
-      document.removeEventListener("visibilitychange", sendOnReturn)
-    }
-  }
-
-  /**
-   * Log in and Upgrade both open the website in another tab, and nothing tells this one
-   * when the reader is done there: coming back is the cue to send what the refusal held, as
-   * subtitles do.
-   */
-  private async sendSourcesHeldByRefusal(sessionVersion: number): Promise<void> {
-    if (!this.builtInAiRefused) return
-    const config = await getLocalConfig()
-    if (
-      !config ||
-      !this.builtInAiRefused ||
-      !this.isPageTranslating ||
-      this.translationSessionVersion !== sessionVersion
-    ) {
-      return
-    }
-    await this.endRefusalHold(config, sessionVersion)
+    this.stopListeningForRefusals = null
   }
 
   /**
@@ -1382,8 +1267,8 @@ export class PageTranslationManager implements IPageTranslationManager {
 
     // if container itself has paragraph and the id
     if (
-      container.hasAttribute("data-read-frog-paragraph") &&
-      container.getAttribute("data-read-frog-walked") === walkId
+      container.hasAttribute("data-read-yuri-paragraph") &&
+      container.getAttribute("data-read-yuri-walked") === walkId
     ) {
       this.observeParagraphUnit(container, walkId, config, 0)
       return
@@ -1391,7 +1276,7 @@ export class PageTranslationManager implements IPageTranslationManager {
 
     const paragraphs = this.collectParagraphElementsDeep(container, walkId)
     const topLevelParagraphs = paragraphs.filter((el) => {
-      const ancestor = el.parentElement?.closest("[data-read-frog-paragraph]")
+      const ancestor = el.parentElement?.closest("[data-read-yuri-paragraph]")
       // keep it if either:
       //  • no paragraph ancestor at all, or
       //  • the ancestor is *not* inside container
@@ -1438,7 +1323,7 @@ export class PageTranslationManager implements IPageTranslationManager {
     const innerTopLevelParagraphs = this.collectParagraphElementsDeep(element, walkId).filter(
       (paragraph) => {
         if (paragraph === element) return false
-        const ancestor = paragraph.parentElement?.closest("[data-read-frog-paragraph]")
+        const ancestor = paragraph.parentElement?.closest("[data-read-yuri-paragraph]")
         // Keep only paragraphs whose nearest paragraph ancestor is the giant
         // itself (or that have none inside it, e.g. across shadow roots).
         return !ancestor || ancestor === element || !containsAcrossShadow(element, ancestor)
@@ -1625,7 +1510,7 @@ export class PageTranslationManager implements IPageTranslationManager {
 
     const collectFromContainer = (root: HTMLElement | Document | ShadowRoot) => {
       const elements = root.querySelectorAll<HTMLElement>(
-        `[data-read-frog-paragraph][data-read-frog-walked="${CSS.escape(walkId)}"]`,
+        `[data-read-yuri-paragraph][data-read-yuri-walked="${CSS.escape(walkId)}"]`,
       )
       result.push(...[...elements])
     }
@@ -1790,7 +1675,7 @@ export class PageTranslationManager implements IPageTranslationManager {
    * past the number cap, go back in (`restoreWipedTranslation`).
    */
   private isSelfInflictedRecord(record: MutationRecord): boolean {
-    // Wrapper classes/styles are set before insertion and data-read-frog-*
+    // Wrapper classes/styles are set before insertion and data-read-yuri-*
     // labels are not observed, so attribute records are never self-caused.
     if (record.type === "attributes") return false
     // In-place swaps/restores write the site's own text nodes (no wrapper

@@ -13,7 +13,7 @@ const log = createLogger("in-page-frame")
  * to it, as long as the frame never posts to its parent: that would hand the page the frame's
  * window in `event.source`.
  */
-export const IN_PAGE_FRAME_HELLO = "read-frog:in-page-frame" as const
+export const IN_PAGE_FRAME_HELLO = "read-yuri:in-page-frame" as const
 
 export interface InPageFrameHello {
   type: typeof IN_PAGE_FRAME_HELLO

@@ -439,12 +439,10 @@ describe("ChatMessages", () => {
       failure: {
         message: "Quota used up",
         action: { label: "Upgrade", url: "https://readfrog.app/pricing" },
-        builtInAiRequestId: "6f1d1c1e-0000-4000-8000-000000000000",
       },
     })
     const alert = within(screen.getByRole("alert"))
     expect(alert.getByText("Quota used up")).toBeInTheDocument()
-    expect(alert.getByText(/6f1d1c1e/)).toBeInTheDocument()
 
     fireEvent.click(alert.getByRole("button", { name: "Upgrade" }))
     expect(mocks.sendMessage).toHaveBeenCalledWith("openPage", {
@@ -592,7 +590,7 @@ describe("ChatMessages", () => {
       expect(screen.getAllByText("sidePanel.chat.tools.readingWebPage")).toHaveLength(2)
     })
 
-    it("offers to allow a site the browser keeps Read Frog off, asking from the click itself", async () => {
+    it("offers to allow a site the browser keeps Read Yuri off, asking from the click itself", async () => {
       const request = answersPrompt(true)
       renderMessages({
         messages: [
@@ -602,7 +600,7 @@ describe("ChatMessages", () => {
               "w1",
               { url: "https://example.com/frogs" },
               {
-                text: "Read Frog may not read example.com.",
+                text: "Read Yuri may not read example.com.",
                 isError: true,
                 siteAccess: "https://example.com/*",
               },

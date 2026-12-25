@@ -223,30 +223,6 @@ describe("initializeConfig", () => {
     })
   })
 
-  it("writes only the meta when the migrations change nothing, and expects no write of the config", async () => {
-    const config = buildStableConfig()
-    getItemMock.mockResolvedValueOnce(config)
-    getMetaMock.mockResolvedValueOnce({
-      schemaVersion: CONFIG_SCHEMA_VERSION - 1,
-      lastModifiedAt: 888,
-    })
-
-    const { initializeConfig } = await import("../init")
-    const { takeExpectedConfigWrite } = await import("@/utils/config-sync/own-writes")
-    await initializeConfig()
-
-    expect(runMigrationMock).toHaveBeenCalledTimes(1)
-    expect(setItemMock).not.toHaveBeenCalled()
-    expect(setMetaMock).toHaveBeenCalledWith("local:config", {
-      schemaVersion: CONFIG_SCHEMA_VERSION,
-      lastModifiedAt: 888,
-      syncedPartsModifiedAt: 888,
-    })
-    // Storage fires no change for a value written as it was: expected, it
-    // would swallow the user's next write of that value.
-    expect(takeExpectedConfigWrite(config)).toBeNull()
-  })
-
   it("stores the migrated config as parsed, with the toolbar's order and pins in step", async () => {
     const config = buildStableConfig()
     const migrated = {
@@ -293,22 +269,19 @@ describe("initializeConfig", () => {
       getMetaMock.mockResolvedValueOnce({ ...META, schemaVersion: CONFIG_SCHEMA_VERSION - 1 })
 
       const { initializeConfig } = await import("../init")
-      const { takeExpectedConfigWrite } = await import("@/utils/config-sync/own-writes")
       await initializeConfig()
 
       expect(setItemMock).toHaveBeenCalledTimes(1)
       const stored = setItemMock.mock.calls[0]?.[1] as Config
       expect(stored.theme).toBe("dark")
       expect(stored.sidePanel).toEqual({ enabled: true, followSelection: true })
-      // Neither date moves: cloud sync dates what nothing noted by them.
+      // Neither date moves.
       expect(setMetaMock).toHaveBeenCalledWith("local:config", META)
       // The old items go, once the config that holds them is stored.
       expect(legacyItems.size).toBe(0)
       expect(setItemMock.mock.invocationCallOrder[0]).toBeLessThan(
         removeItemsMock.mock.invocationCallOrder[0]!,
       )
-      // Cloud sync is told the write is not the user's.
-      expect(takeExpectedConfigWrite(stored)).not.toBeNull()
     })
 
     it("come in at a later start too, when the one before was cut short before the old items went", async () => {

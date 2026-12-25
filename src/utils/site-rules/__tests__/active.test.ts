@@ -36,7 +36,7 @@ beforeEach(() => {
   fakeBrowser.reset()
   vi.spyOn(fakeBrowser.runtime, "getManifest").mockReturnValue({
     manifest_version: 3,
-    name: "Read Frog",
+    name: "Read Yuri",
     version: "1.58.1",
   })
 })

@@ -299,7 +299,7 @@ describe("built-in site rules", () => {
   // CNBC clamps card titles via an INLINE style (-webkit-line-clamp:3), which
   // only an !important declaration can override — without it the rule is a
   // no-op and the injected translation stays clipped.
-  // See https://github.com/mengxi-ream/read-frog/issues/1918
+  // See https://github.com/TnZzZHlp/read-yuri/issues/1918
   it("unclamps CNBC card titles with !important (issue #1918)", () => {
     const resolved = resolveSiteRule("https://www.cnbc.com/", BUILT_IN_SITE_RULES, [], [])
     expect(resolved.injectedCss).toContain("-webkit-line-clamp: unset !important")
@@ -316,7 +316,7 @@ describe("built-in site rules", () => {
       [],
     )
     expect(x.injectedCss).toContain(
-      "main [dir=auto].whitespace-pre-wrap[class*='line-clamp-']:has(.read-frog-translated-content-wrapper) {-webkit-line-clamp: unset!important;}",
+      "main [dir=auto].whitespace-pre-wrap[class*='line-clamp-']:has(.read-yuri-translated-content-wrapper) {-webkit-line-clamp: unset!important;}",
     )
 
     const github = resolveSiteRule(
@@ -326,7 +326,7 @@ describe("built-in site rules", () => {
       [],
     )
     expect(github.injectedCss).toContain(
-      ".repos-list-description:has(.read-frog-translated-content-wrapper) [class*='prc-Truncate-Truncate'] {white-space: normal!important;overflow: visible!important;}",
+      ".repos-list-description:has(.read-yuri-translated-content-wrapper) [class*='prc-Truncate-Truncate'] {white-space: normal!important;overflow: visible!important;}",
     )
   })
 
@@ -335,10 +335,10 @@ describe("built-in site rules", () => {
   it("lets translated X link-card headlines wrap inside their pill", () => {
     const x = resolveSiteRule("https://x.com/nytimes", BUILT_IN_SITE_RULES, [], [])
     expect(x.injectedCss).toContain(
-      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div[dir=ltr]:has(.read-frog-translated-content-wrapper) {white-space: normal!important;}",
+      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div[dir=ltr]:has(.read-yuri-translated-content-wrapper) {white-space: normal!important;}",
     )
     expect(x.injectedCss).toContain(
-      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div:has(> div[dir=ltr] .read-frog-translated-content-wrapper) {height: auto!important;}",
+      "[data-testid='card.layoutLarge.media'] a[role=link]:not([data-testid]) div:has(> div[dir=ltr] .read-yuri-translated-content-wrapper) {height: auto!important;}",
     )
   })
 
@@ -416,11 +416,11 @@ describe("built-in site rules", () => {
     fixture.className = "learnGuide"
     fixture.innerHTML = `
       <a href="/competitions/titanic">Titanic<span data-overlay></span></a>
-      <p>Source text<span class="read-frog-translated-content-wrapper">
+      <p>Source text<span class="read-yuri-translated-content-wrapper">
         <span data-spacer>&nbsp;&nbsp;</span>
-        <span class="read-frog-translated-inline-content">译文</span>
-        <span class="read-frog-translated-block-content">段落译文</span>
-        <span class="read-frog-inline-atom"><span data-formula>x</span></span>
+        <span class="read-yuri-translated-inline-content">译文</span>
+        <span class="read-yuri-translated-block-content">段落译文</span>
+        <span class="read-yuri-inline-atom"><span data-formula>x</span></span>
       </span></p>
     `
     document.head.append(style)
@@ -428,10 +428,10 @@ describe("built-in site rules", () => {
 
     try {
       for (const selector of [
-        ".read-frog-translated-content-wrapper",
+        ".read-yuri-translated-content-wrapper",
         "[data-spacer]",
-        ".read-frog-translated-inline-content",
-        ".read-frog-translated-block-content",
+        ".read-yuri-translated-inline-content",
+        ".read-yuri-translated-block-content",
       ]) {
         const computed = window.getComputedStyle(fixture.querySelector(selector)!)
         expect(computed.position).toBe("static")
@@ -440,7 +440,7 @@ describe("built-in site rules", () => {
         expect(computed.zIndex).toBe("auto")
       }
 
-      for (const selector of ["[data-overlay]", ".read-frog-inline-atom", "[data-formula]"]) {
+      for (const selector of ["[data-overlay]", ".read-yuri-inline-atom", "[data-formula]"]) {
         const computed = window.getComputedStyle(fixture.querySelector(selector)!)
         expect(computed.position).toBe("absolute")
         expect(computed.width).toBe("100%")
@@ -528,8 +528,8 @@ describe("built-in site rules", () => {
   })
 
   // Vercel `prose-vercel` docs hide `[data-docs-heading] a span`, which also
-  // hides Read Frog's injected wrapper once it lands inside the heading anchor.
-  // See https://github.com/mengxi-ream/read-frog/issues/1050
+  // hides Read Yuri's injected wrapper once it lands inside the heading anchor.
+  // See https://github.com/TnZzZHlp/read-yuri/issues/1050
   it("un-hides translations inside Vercel doc headings (issue #1050)", () => {
     for (const url of [
       "https://ai-sdk.dev/docs/foundations/providers-and-models",
@@ -537,7 +537,7 @@ describe("built-in site rules", () => {
     ]) {
       const resolved = resolveSiteRule(url, BUILT_IN_SITE_RULES, [], [])
       expect(resolved.injectedCss).toContain(
-        "[data-docs-heading] .read-frog-translated-content-wrapper",
+        "[data-docs-heading] .read-yuri-translated-content-wrapper",
       )
       expect(resolved.injectedCss).toContain("visibility:visible!important")
     }
@@ -546,7 +546,7 @@ describe("built-in site rules", () => {
   // raea.io draws [data-ink] lines as canvas ink and sets their text to
   // transparent, so a translation inside them is invisible. While a translation
   // is on the page the rule restores the text color and hides that canvas.
-  // See https://github.com/mengxi-ream/read-frog/issues/2515
+  // See https://github.com/TnZzZHlp/read-yuri/issues/2515
   it("shows raea.io inked letter lines as plain text while translated (issue #2515)", () => {
     const resolved = resolveSiteRule("https://raea.io/why/", BUILT_IN_SITE_RULES, [], [])
 
@@ -564,8 +564,8 @@ describe("built-in site rules", () => {
     fixture.className = "letter ink-on"
     fixture.innerHTML = `
       <canvas aria-hidden="true"></canvas>
-      <p data-ink id="bilingual">English<span class="read-frog-translated-content-wrapper">译文</span></p>
-      <p data-ink data-read-frog-translation-only id="only">译文</p>
+      <p data-ink id="bilingual">English<span class="read-yuri-translated-content-wrapper">译文</span></p>
+      <p data-ink data-read-yuri-translation-only id="only">译文</p>
     `
     document.head.append(style)
     document.body.append(fixture)
@@ -826,7 +826,7 @@ describe("built-in site rules", () => {
   // translation unit while its text was already included whenever any sibling
   // text existed. SillyTavern is self-hosted, so the rule keys on localhost;
   // LAN-IP/reverse-proxy users add a user rule with the same field.
-  // See https://github.com/mengxi-ream/read-frog/issues/1951
+  // See https://github.com/TnZzZHlp/read-yuri/issues/1951
   it("un-blocks CODE on localhost for SillyTavern narration (issue #1951)", () => {
     for (const url of ["http://localhost:8000/", "http://127.0.0.1:8000/chat"]) {
       const resolved = resolveSiteRule(url, BUILT_IN_SITE_RULES, [], [])

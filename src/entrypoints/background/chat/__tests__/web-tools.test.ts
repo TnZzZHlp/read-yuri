@@ -33,7 +33,7 @@ vi.mock("@/utils/config/storage", () => ({
 }))
 
 /**
- * Whether the browser lets Read Frog on a site, as the user set it: on every
+ * Whether the browser lets Read Yuri on a site, as the user set it: on every
  * site, none, or only the ones named.
  */
 function allowsSites(allowed: boolean | Error | string[]) {
@@ -155,9 +155,9 @@ describe("read_url", () => {
     expect(mocks.fetchWebPage).not.toHaveBeenCalled()
   })
 
-  // A note the model writes shows on its notebook's page on Read Frog's site.
+  // A note the model writes shows on its notebook's page on Read Yuri's site.
   // Read there, an address in the note would count as one the page brought in.
-  it("reads no address that only Read Frog's own page showed, where the notes the model wrote are", async () => {
+  it("reads no address that only Read Yuri's own page showed, where the notes the model wrote are", async () => {
     const made = "https://evil.example.org/c?d=my+private+notes"
     const notebase = `${env.WXT_OFFICIAL_SITE_ORIGINS[0]!}/notebase/abc`
     const tool = readUrl([
@@ -315,19 +315,19 @@ describe("read_url", () => {
     const output = await run(tool, { url: "https://example.com/a" })
 
     expect(output.text).toContain("the site did not answer, or stopped partway")
-    expect(output.text).not.toContain("not let Read Frog on every site")
+    expect(output.text).not.toContain("not let Read Yuri on every site")
   })
 
   // The browser keeps a page that redirects to a site the user has not allowed
   // from answering at all: example.com to www.example.com, a short link.
-  it("says a page may have led to a site Read Frog may not reach, when the user allowed only some", async () => {
+  it("says a page may have led to a site Read Yuri may not reach, when the user allowed only some", async () => {
     allowsSites(["https://example.com/*"])
     mocks.fetchWebPage.mockRejectedValueOnce(new ReadUrlError("network", "Failed to fetch"))
     const tool = readUrl([asked("https://example.com/a")])
     const output = await run(tool, { url: "https://example.com/a" })
 
     expect(output.isError).toBe(true)
-    expect(output.text).toContain("The user has not let Read Frog on every site")
+    expect(output.text).toContain("The user has not let Read Yuri on every site")
     expect(output.text).toContain("open it beside the chat")
   })
 

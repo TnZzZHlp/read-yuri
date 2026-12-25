@@ -49,7 +49,7 @@ async function runPart(config: Config) {
 describe("the subtitles part", () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    delete window.__READ_FROG_SUBTITLES_INJECTED__
+    delete window.__READ_YURI_SUBTITLES_INJECTED__
     // The top frame, unless a test embeds the player
     mocks.getTopPageUrl.mockResolvedValue(window.location.href)
   })
@@ -58,21 +58,21 @@ describe("the subtitles part", () => {
     await runPart(configWith({ mode: "blacklist", blacklistPatterns: ["*.example.com"] }))
 
     expect(mocks.bootstrapSubtitlesRuntime).toHaveBeenCalledTimes(1)
-    expect(window.__READ_FROG_SUBTITLES_INJECTED__).toBe(true)
+    expect(window.__READ_YURI_SUBTITLES_INJECTED__).toBe(true)
   })
 
   it("does not start subtitles on a site disabled from the popup", async () => {
     await runPart(configWith({ mode: "blacklist", blacklistPatterns: [THIS_SITE] }))
 
     expect(mocks.bootstrapSubtitlesRuntime).not.toHaveBeenCalled()
-    expect(window.__READ_FROG_SUBTITLES_INJECTED__).toBe(false)
+    expect(window.__READ_YURI_SUBTITLES_INJECTED__).toBe(false)
   })
 
   it("does not start subtitles in whitelist mode on a site not in the list", async () => {
     await runPart(configWith({ mode: "whitelist", whitelistPatterns: ["*.example.com"] }))
 
     expect(mocks.bootstrapSubtitlesRuntime).not.toHaveBeenCalled()
-    expect(window.__READ_FROG_SUBTITLES_INJECTED__).toBe(false)
+    expect(window.__READ_YURI_SUBTITLES_INJECTED__).toBe(false)
   })
 
   it("starts subtitles in whitelist mode on a site in the list", async () => {
@@ -85,7 +85,7 @@ describe("the subtitles part", () => {
     await runPart(configWith({}, { subtitles: false }))
 
     expect(mocks.bootstrapSubtitlesRuntime).not.toHaveBeenCalled()
-    expect(window.__READ_FROG_SUBTITLES_INJECTED__).toBe(false)
+    expect(window.__READ_YURI_SUBTITLES_INJECTED__).toBe(false)
   })
 
   it("starts subtitles on Bilibili while another platform is off", async () => {
@@ -111,7 +111,7 @@ describe("the subtitles part", () => {
       await runPart(configWith({ mode: "whitelist", whitelistPatterns: [THIS_SITE] }))
 
       expect(mocks.bootstrapSubtitlesRuntime).not.toHaveBeenCalled()
-      expect(window.__READ_FROG_SUBTITLES_INJECTED__).toBe(false)
+      expect(window.__READ_YURI_SUBTITLES_INJECTED__).toBe(false)
     })
 
     it("does not start subtitles in a page disabled from the popup", async () => {

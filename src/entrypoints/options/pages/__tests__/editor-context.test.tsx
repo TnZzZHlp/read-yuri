@@ -1,21 +1,17 @@
 import type { APIProviderConfig } from "@read-frog/providers"
 import type { Config as SeedConfig } from "@/types/config/config"
-import { DEFAULT_BUILT_IN_AI_PROVIDER_ID, isAPIProviderConfig } from "@read-frog/providers"
+import { isAPIProviderConfig } from "@read-frog/providers"
 // @vitest-environment jsdom
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { createStore, Provider } from "jotai"
 import { describe, expect, it } from "vitest"
 import { fakeBrowser } from "wxt/testing/fake-browser"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { configAtom } from "@/utils/atoms/config"
-import { CONFIG_SYNC_LOCKED_STORAGE_KEY } from "@/utils/config-sync/constants"
-import { configSyncLockedAtom } from "@/utils/config-sync/locked"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { BUILT_IN_DICTIONARY_ACTION_ID } from "@/utils/constants/custom-action"
-import { getBuiltInDictionaryAction, getSelectionToolbarActions } from "@/utils/custom-actions"
+import { getBuiltInDictionaryAction } from "@/utils/custom-actions"
 import {
-  BuiltInProviderEditor,
   CustomProviderEditor,
   ProviderEditor,
   useProviderForm,
@@ -107,23 +103,6 @@ describe("editor compound component contexts", () => {
     ).toThrow("ActionEditor.delete is unavailable in this composition")
   })
 
-  it("fails fast when Duplicate is composed for the built-in provider", () => {
-    const store = createConfigStore()
-
-    expect(() =>
-      render(
-        // The built-in editor names its model from the model list, which status serves.
-        <QueryClientProvider client={new QueryClient()}>
-          <Provider store={store}>
-            <BuiltInProviderEditor.Provider providerId={DEFAULT_BUILT_IN_AI_PROVIDER_ID}>
-              <ProviderEditor.DuplicateButton />
-            </BuiltInProviderEditor.Provider>
-          </Provider>
-        </QueryClientProvider>,
-      ),
-    ).toThrow("ProviderEditor.duplicate is unavailable in this composition")
-  })
-
   it("resets Note suggestions to Dictionary when deleting its selected custom action", async () => {
     const store = createConfigStore()
     const config = structuredClone(store.get(configAtom))
@@ -205,34 +184,5 @@ describe("editor compound component contexts", () => {
         providerConfig.id,
       )
     })
-  })
-
-  // A newer build changed it: this build does not change it (`locked.ts`).
-  it("leaves out of a provider's assignments an action that needs an update", async () => {
-    const store = createConfigStore()
-    const config = store.get(configAtom)
-    const providerConfig = config.providersConfig.find(
-      (provider) => provider.id === "openai-default",
-    )
-    if (!providerConfig || !isAPIProviderConfig(providerConfig)) {
-      throw new Error("Expected the default OpenAI provider")
-    }
-    const locked = [`builtin_action/${BUILT_IN_DICTIONARY_ACTION_ID}`]
-    // What the locked list reads once mounted.
-    await fakeBrowser.storage.local.set({ [CONFIG_SYNC_LOCKED_STORAGE_KEY]: locked })
-    store.set(configSyncLockedAtom, new Set(locked))
-
-    render(
-      <Provider store={store}>
-        <ThemeProvider forcedTheme="light">
-          <CustomProviderAssignments providerConfig={providerConfig} />
-        </ThemeProvider>
-      </Provider>,
-    )
-
-    const [dictionary, ...others] = getSelectionToolbarActions(config.selectionToolbar)
-    expect(dictionary!.id).toBe(BUILT_IN_DICTIONARY_ACTION_ID)
-    expect(screen.queryByText(dictionary!.name)).not.toBeInTheDocument()
-    for (const action of others) expect(screen.getByText(action.name)).toBeInTheDocument()
   })
 })

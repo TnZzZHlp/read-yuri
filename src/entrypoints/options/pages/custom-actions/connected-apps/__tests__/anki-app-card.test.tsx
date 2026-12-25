@@ -299,8 +299,8 @@ describe("the Anki card", () => {
       config.selectionToolbar.builtInActions.dictionary.saveDestination = "anki"
       config.selectionToolbar.builtInActions.dictionary.anki = {
         enabled: true,
-        deckName: "Read Frog",
-        modelName: "Read Frog · Dictionary",
+        deckName: "Read Yuri",
+        modelName: "Read Yuri · Dictionary",
         mappings: [],
       }
     })

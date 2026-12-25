@@ -19,7 +19,7 @@ const CONTENT_RUNTIME_NAME = "content-runtime"
 // Unicode noncharacter in it (see escape-noncharacters); only the content
 // runtime's, which are imported, could have one.
 const IN_PAGE_ENTRYPOINT_TYPES = new Set(["content-script", "unlisted-script"])
-const ALLOWED_BUNDLED_API_KEYS = new Set(["WXT_POSTHOG_API_KEY"])
+const ALLOWED_BUNDLED_API_KEYS = new Set<string>()
 const useLocalPackages = isLocalPackagesEnabled(process.env)
 const shouldSkipEnvValidation = process.env.WXT_SKIP_ENV_VALIDATION === "true"
 // Root of the read-frog monorepo whose source is aliased in when developing
@@ -39,7 +39,6 @@ export default defineConfig({
   alias: useLocalPackages
     ? {
         "@read-frog/definitions": path.resolve(monorepoRoot, "packages/definitions/src"),
-        "@read-frog/api-contract": path.resolve(monorepoRoot, "packages/api-contract/src"),
         "@read-frog/layout-engine": path.resolve(monorepoRoot, "packages/layout-engine/src"),
         "@read-frog/providers": path.resolve(monorepoRoot, "packages/providers/src"),
       }

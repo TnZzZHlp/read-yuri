@@ -2,15 +2,13 @@ import type { NoteOriginInput } from "@read-frog/definitions"
 import type { PrimitiveAtom } from "jotai"
 import type { ReactNode } from "react"
 import type { CustomActionRequest } from "./atoms"
-import type { SaveToNotebaseOutcome } from "./use-save-to-notebase"
+import type { SaveToNotebaseOutcome } from "./use-save-note"
 import type { SurfaceByFeature } from "@/types/analytics"
-import type { NoteEdits } from "@/utils/notebase/note-edit"
+import type { NoteEdits } from "@/utils/note-edit"
 import type { ProviderSelectorOption } from "@/utils/providers/provider-display"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { createContext, use, useEffect, useMemo, useRef, useState } from "react"
 import { Icon } from "@/components/icon"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
-import { useHostedAiProviderOptions } from "@/components/llm-providers/use-hosted-ai-provider-options"
 import { ReadAloudSourceContext } from "@/components/read-aloud-language/use-read-aloud-selection"
 import { SelectionPopover } from "@/components/ui/selection-popover"
 import { SelectionToolbarErrorAlert } from "@/components/ui/selection-popover/selection-toolbar-error-alert"
@@ -27,14 +25,9 @@ import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureUsed } from "@/utils/analytics"
 import { classifyResolvedProvider } from "@/utils/analytics-provider"
 import { configFieldsAtomMap, writeConfigAtom } from "@/utils/atoms/config"
-import { configSyncLockedAtom, isLockedAction } from "@/utils/config-sync/locked"
 import { getSourceDocumentTitle } from "@/utils/content/document-title"
 import { findSelectionToolbarAction, patchSelectionToolbarAction } from "@/utils/custom-actions"
-import {
-  applyNoteEdits,
-  getEditableNoteFields,
-  getSavedNoteFields,
-} from "@/utils/notebase/note-edit"
+import { applyNoteEdits, getEditableNoteFields, getSavedNoteFields } from "@/utils/note-edit"
 import {
   getSelectableProvidersForCapability,
   resolveProviderRefForCapability,
@@ -96,7 +89,6 @@ function useCustomActionPanelState(
   const selectionToolbarConfig = useAtomValue(configFieldsAtomMap.selectionToolbar)
   const providersConfig = useAtomValue(configFieldsAtomMap.providersConfig)
   const setConfig = useSetAtom(writeConfigAtom)
-  const lockedRecords = useAtomValue(configSyncLockedAtom)
   const trackedFailureKeyRef = useRef<string | null>(null)
   const open = request !== null
   const actionId = request?.actionId ?? null
@@ -106,7 +98,6 @@ function useCustomActionPanelState(
     const found = actionId && findSelectionToolbarAction(selectionToolbarConfig, actionId)
     return found && found.enabled !== false ? found : null
   }, [actionId, selectionToolbarConfig])
-  const { models: builtInAiModels } = useBuiltInAiModels()
   const provider = useMemo(
     () =>
       action &&
@@ -114,19 +105,12 @@ function useCustomActionPanelState(
         "customAction",
         providersConfig,
         providerIdOverride ?? action.providerId,
-        builtInAiModels,
       ),
-    [action, providersConfig, builtInAiModels, providerIdOverride],
+    [action, providersConfig, providerIdOverride],
   )
   const providers = useMemo(
-    () =>
-      getSelectableProvidersForCapability(
-        "customAction",
-        providersConfig,
-        builtInAiModels,
-        action ? [action.providerId] : [],
-      ),
-    [providersConfig, builtInAiModels, action],
+    () => getSelectableProvidersForCapability("customAction", providersConfig),
+    [providersConfig],
   )
 
   const webPageContext = useCustomActionWebPageContext(
@@ -134,7 +118,7 @@ function useCustomActionPanelState(
     request?.sessionKey ?? 0,
     request?.page,
   )
-  const needsUpdate = !!action && isLockedAction(lockedRecords, action.id)
+  const needsUpdate = false
   const { executionContext, error: precheckError } = useMemo(
     () =>
       buildCustomActionExecutionPlan(
@@ -508,10 +492,7 @@ function Footer({
  */
 function ProviderSelect() {
   const { changeProvider, needsUpdate, providerId, providers } = useCustomActionPanel()
-  const options: ProviderSelectorOption[] = useHostedAiProviderOptions("customAction", providers)
-  // Not for an action a newer build changed: this build does not change it
-  // (`locked.ts`). No sync would note the change, and the update lands the
-  // cloud's copy over it.
+  const options: ProviderSelectorOption[] = providers
   if (needsUpdate) return null
   return (
     <SelectionToolbarProviderSelect

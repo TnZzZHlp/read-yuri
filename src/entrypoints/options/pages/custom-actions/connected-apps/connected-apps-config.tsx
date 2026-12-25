@@ -35,27 +35,19 @@ import {
 } from "@/components/ui/base-ui/dropdown-menu"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
-import { Skeleton } from "@/components/ui/base-ui/skeleton"
-import { useMaimemoConnected } from "@/hooks/use-maimemo-connected"
 import { DEFAULT_ANKI_CONNECT_URL, normalizeAnkiConnectUrl } from "@/types/config/connected-apps"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
-import { authClient } from "@/utils/auth/auth-client"
-import { getMaimemoConnectUrl } from "@/utils/connected-apps/maimemo/connection"
 import { findSelectionToolbarAction, getSelectionToolbarActions } from "@/utils/custom-actions"
 import { formatUiList, i18n } from "@/utils/i18n"
 import { sendMessage } from "@/utils/message"
-import { CONNECTED_APPS_SECTION_ID, getConnectedAppCardId, openInNewTab } from "@/utils/navigation"
+import { CONNECTED_APPS_SECTION_ID, getConnectedAppCardId } from "@/utils/navigation"
 import { cn } from "@/utils/styles/utils"
 import { ConfigItem } from "../../../components/config-item"
 import { connectedAppLinkAtom, justEnabledAppAtom } from "../atoms"
 import { ConnectedAppActionRows } from "./action-rows"
 import { StatusDot } from "./status-dot"
 import { ANKI_STATUS_QUERY_KEY, useAnkiStatus } from "./use-anki-status"
-import {
-  CONNECTED_APP_NAMES_QUERY_KEY,
-  useConnectedAppChanges,
-  useSetUpMaimemoNotepads,
-} from "./use-connected-apps"
+import { CONNECTED_APP_NAMES_QUERY_KEY, useConnectedAppChanges } from "./use-connected-apps"
 
 function t(key: string, substitutions?: string[]) {
   const translate = i18n.t as (key: string, substitutions?: string[]) => string
@@ -293,7 +285,7 @@ function isAnkiNotFound(error: ConnectedAppError): boolean {
   return error.kind === "unavailable" && error.reason !== "busy" && error.reason !== "timeout"
 }
 
-/** Why Anki couldn't be reached or didn't let Read Frog in, in the words its status line uses. */
+/** Why Anki couldn't be reached or didn't let Read Yuri in, in the words its status line uses. */
 function ankiProblemText(error: ConnectedAppError, { keyGiven }: { keyGiven: boolean }): string {
   switch (error.reason) {
     case "permission_denied":
@@ -597,78 +589,7 @@ function AnkiAppCard() {
   )
 }
 
-/**
- * Maimemo is connected on the website, once per Read Frog account: the button
- * opens the page that sends the reader to Maimemo's own authorization page.
- * The card reads the connection from the account, again whenever the reader
- * comes back to this page.
- */
-function MaimemoAppCard() {
-  const link = useCardLink("maimemo")
-  const { data: session } = authClient.useSession()
-  const userId = session?.user?.id
-  const connected = useMaimemoConnected({ refetchOnReturn: true })
-  const setUpNotepads = useSetUpMaimemoNotepads()
-
-  // The reader connected Maimemo while on this page: from not connected to
-  // connected, for the same account (a sign-in only reads a connection made
-  // before).
-  const seen = useRef<{ userId: string | undefined; connected: boolean | undefined } | null>(null)
-  useEffect(() => {
-    const before = seen.current
-    seen.current = { userId, connected }
-    if (connected === true && before?.connected === false && before.userId === userId) {
-      void setUpNotepads()
-    }
-  }, [connected, userId, setUpNotepads])
-
-  // A link that asked to turn Maimemo on for an action: done once Maimemo is
-  // connected, at once or when the reader comes back from Maimemo's page.
-  useEffect(() => {
-    if (connected !== true) return
-    void link.turnOnForSource()
-  }, [connected, link])
-
-  // A placeholder until the account answers, so a connected Maimemo never
-  // flashes "Not connected".
-  let status: React.ReactNode
-  if (connected === undefined) status = <Skeleton className="mt-1 h-3.5 w-20" />
-  else if (connected) status = <ConnectedStatus />
-  else status = session?.user ? t("maimemo.connectHelp") : t("maimemo.needsAccount")
-
-  let control: React.ReactNode = null
-  if (connected === true) control = <ConnectedAppMenu app="maimemo" />
-  else if (connected === false) {
-    control = (
-      <Button
-        type="button"
-        size="sm"
-        variant={link.targeted ? "default" : "outline"}
-        onClick={() => void openInNewTab(getMaimemoConnectUrl())}
-      >
-        {t("connect")}
-      </Button>
-    )
-  }
-
-  return (
-    <AppCard app="maimemo" targeted={link.targeted}>
-      <ConnectionRow
-        app="maimemo"
-        status={status}
-        control={control}
-        linkNote={
-          connected === false && link.sourceAction
-            ? t("connectFor", [link.sourceAction.name, appName("maimemo")])
-            : undefined
-        }
-      />
-      {connected === true && <ConnectedAppActionRows app="maimemo" />}
-    </AppCard>
-  )
-}
-
-/** Apps outside Read Frog the actions can save to, each connected once for every action. */
+/** Apps outside Read Yuri the actions can save to, each connected once for every action. */
 export function ConnectedAppsConfig() {
   return (
     <ConfigItem
@@ -679,7 +600,6 @@ export function ConnectedAppsConfig() {
     >
       <div className="flex flex-col gap-3">
         <AnkiAppCard />
-        <MaimemoAppCard />
       </div>
     </ConfigItem>
   )

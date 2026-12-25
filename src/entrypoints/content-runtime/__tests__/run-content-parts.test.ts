@@ -40,7 +40,7 @@ describe("runContentParts", () => {
     vi.resetModules()
     vi.clearAllMocks()
     mocks.loaded.clear()
-    delete window.__READ_FROG_SUBTITLES_INJECTED__
+    delete window.__READ_YURI_SUBTITLES_INJECTED__
   })
 
   it("loads only the parts it is asked for", async () => {
@@ -65,7 +65,7 @@ describe("runContentParts", () => {
 
   it("does not start a part that is already running", async () => {
     const runtime = await loadRuntime()
-    window.__READ_FROG_SUBTITLES_INJECTED__ = true
+    window.__READ_YURI_SUBTITLES_INJECTED__ = true
 
     await runtime.runContentParts(["subtitles"])
 

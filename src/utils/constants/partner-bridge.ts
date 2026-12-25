@@ -20,9 +20,9 @@ export const PARTNER_BRIDGE_ORIGINS = [
 ] as const
 
 /** Marks a message as coming from a partner page rather than from the extension. */
-export const PARTNER_BRIDGE_REQUEST_SOURCE = "read-frog-partner-page"
+export const PARTNER_BRIDGE_REQUEST_SOURCE = "read-yuri-partner-page"
 
 /** Marks the extension's acknowledgement, so a partner page can tell whether we are installed. */
-export const PARTNER_BRIDGE_RESPONSE_SOURCE = "read-frog-partner-ext"
+export const PARTNER_BRIDGE_RESPONSE_SOURCE = "read-yuri-partner-ext"
 
 export const PARTNER_BRIDGE_OPEN_PROVIDER_CONFIG = "openProviderConfig"

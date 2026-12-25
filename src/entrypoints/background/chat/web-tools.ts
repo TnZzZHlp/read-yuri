@@ -13,7 +13,6 @@ import {
 import { createLogger } from "@/utils/logging/logger"
 import { parseFetchedHtml } from "./page-parser"
 import { WEB_ACCESS_OFF_NOTE, webAccessOn } from "./web-access"
-import { createWebSearchTool } from "./web-search"
 
 const log = createLogger("background/chat/web-tools")
 
@@ -110,7 +109,7 @@ export function createReadUrlTool({ conversation }: WebToolsContext): ChatToolEn
   const read = async (url: URL, signal: AbortSignal | undefined): Promise<PageRead> => {
     if (!(await hasSiteAccess(url))) {
       return failure(
-        `Read Frog may not read ${url.host}: the user has not allowed the extension on this site in the browser. Under this step, the panel shows the user a button that allows it: you do not see it, but it is there. Tell them to press it, and then to ask again.`,
+        `Read Yuri may not read ${url.host}: the user has not allowed the extension on this site in the browser. Under this step, the panel shows the user a button that allows it: you do not see it, but it is there. Tell them to press it, and then to ask again.`,
         { siteAccess: siteAccessPattern(url) },
       )
     }
@@ -129,7 +128,7 @@ export function createReadUrlTool({ conversation }: WebToolsContext): ChatToolEn
         !(await hasAllSitesAccess())
       ) {
         return failure(
-          `${url.href} could not be read. The user has not let Read Frog on every site, and the page may have sent the browser on to a site it is not allowed on; or the site may be down. If they can see the page, they can open it beside the chat and ask about it there.`,
+          `${url.href} could not be read. The user has not let Read Yuri on every site, and the page may have sent the browser on to a site it is not allowed on; or the site may be down. If they can see the page, they can open it beside the chat and ask about it there.`,
         )
       }
       if (error instanceof ReadUrlError) return failure(describeFailure(url, error))
@@ -211,5 +210,5 @@ export function createReadUrlTool({ conversation }: WebToolsContext): ChatToolEn
 
 /** Chat's tools that reach the web. They reach nothing while the user has web access off. */
 export function createWebTools(context: WebToolsContext): ChatToolEntry[] {
-  return [createWebSearchTool(), createReadUrlTool(context)]
+  return [createReadUrlTool(context)]
 }

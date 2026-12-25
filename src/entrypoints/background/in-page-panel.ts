@@ -37,7 +37,7 @@ async function isSidePanelOn(): Promise<boolean> {
  * The side panel in a tab's page (utils/in-page-panel.ts), which the background opens and closes
  * through the shell in the page's top frame. It belongs to the tab it opened in, so each tab
  * keeps its own conversation. Where the page has no shell to show it (pages the browser keeps
- * extensions out of, sites Read Frog is turned off on), where its shell can't show it (pages their
+ * extensions out of, sites Read Yuri is turned off on), where its shell can't show it (pages their
  * server sandboxes), and while simple mode has the side panel off, nothing opens.
  */
 export function createInPagePanels({

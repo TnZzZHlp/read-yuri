@@ -9,7 +9,6 @@ import { getSourceDocumentTitle } from "@/utils/content/document-title"
 import { getDocumentDescription } from "@/utils/content/metadata"
 import { resolveLanguageCodeFromLocale } from "@/utils/content/page-language"
 import { canProviderRefGenerateText } from "@/utils/providers/provider-ref"
-import { promptForSubtitlesRefusal } from "@/utils/subtitles/built-in-ai-refusal"
 import {
   buildSubtitlesSummaryContextHash,
   resolveSubtitlesProvider,
@@ -34,7 +33,6 @@ export function isAiSegmentationOn(config: Config | null): boolean {
 }
 
 export class SubtitlesSession {
-  private readonly config: SubtitlesSessionDeps["config"]
   private readonly lifecycle: SubtitlesSessionDeps["lifecycle"]
   private readonly getScheduler: SubtitlesSessionDeps["getScheduler"]
   private readonly getFetcher: SubtitlesSessionDeps["getFetcher"]
@@ -50,8 +48,7 @@ export class SubtitlesSession {
   translationTrigger: BuiltInAiPromptTrigger = "user"
   private subtitlesSummaryContextHash: string | null = null
 
-  constructor({ config, lifecycle, getScheduler, getFetcher, sourceCache }: SubtitlesSessionDeps) {
-    this.config = config
+  constructor({ lifecycle, getScheduler, getFetcher, sourceCache }: SubtitlesSessionDeps) {
     this.lifecycle = lifecycle
     this.getScheduler = getScheduler
     this.getFetcher = getFetcher
@@ -201,13 +198,6 @@ export class SubtitlesSession {
       batchLimits: config ? getSubtitlesPassLimits(config) : undefined,
       machinePlaceholder: !!config && shouldUseMachinePlaceholder(config),
       onMachineTranslationsDropped: () => scheduler.removeMachineTranslations(),
-      onBuiltInAiRefused: (error) => {
-        promptForSubtitlesRefusal(error, {
-          videoKey: this.config.getVideoId?.() ?? window.location.href,
-          trigger: this.translationTrigger,
-          retry: () => this.translationCoordinator?.retryFailed(),
-        })
-      },
     })
     this.translationCoordinator.start(videoContext)
     // The hash and the summary must share one ref — the promptable one — or

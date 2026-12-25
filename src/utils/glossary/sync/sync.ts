@@ -1,7 +1,16 @@
 import type { SyncedGlossary, SyncedTerm } from "./document"
 import type { GlossaryChangeCounts, GlossaryConflict, GlossaryMerge } from "./merge-document"
+import type { WebDavRemoteVersion } from "./webdav-store"
+import type { WebDavSettings } from "@/utils/webdav/settings"
+import { GLOSSARY_WEBDAV_SYNC_BASE_ID } from "@/utils/db/dexie/tables/glossary-sync-snapshot"
 import { getGoogleUserInfo, getValidAccessToken } from "@/utils/google-drive/auth"
 import { createLogger } from "@/utils/logging/logger"
+import {
+  getWebDavEndpointKey,
+  getWebDavSettings,
+  isWebDavConfigured,
+  withWebDavEndpointLock,
+} from "@/utils/webdav/settings"
 import { readRemoteGlossary, writeRemoteGlossary } from "./drive-store"
 import {
   applyMergedGlossary,
@@ -11,6 +20,7 @@ import {
   readSyncBase,
 } from "./local-store"
 import { mergeGlossaryDocuments, termIdentity, withDistinctIds } from "./merge-document"
+import { readRemoteWebDavGlossary, writeRemoteWebDavGlossary } from "./webdav-store"
 
 const log = createLogger("glossary/sync/sync")
 
@@ -27,7 +37,7 @@ const log = createLogger("glossary/sync/sync")
 const DESTRUCTIVE_ROW_COUNT = 50
 const DESTRUCTIVE_ROW_FRACTION = 0.2
 
-const LOCK_NAME = "read-frog:glossary-sync"
+const LOCK_NAME = "read-yuri:glossary-sync"
 
 /**
  * A mutex, because `isSyncing` is React state in one tab and the options page
@@ -48,11 +58,22 @@ const LOCK_NAME = "read-frog:glossary-sync"
  * `ifAvailable` so a second tab is told it is busy rather than queueing behind a
  * sync whose plan will be stale by the time it runs.
  */
+let fallbackGlossaryLocked = false
+
 async function withSyncLock<T>(run: () => Promise<T>, onBusy: () => T): Promise<T> {
-  return navigator.locks.request(LOCK_NAME, { ifAvailable: true }, async (lock) => {
-    if (!lock) return onBusy()
-    return run()
-  })
+  if (typeof navigator !== "undefined" && navigator.locks?.request) {
+    return navigator.locks.request(LOCK_NAME, { ifAvailable: true }, async (lock) => {
+      if (!lock) return onBusy()
+      return run()
+    })
+  }
+  if (fallbackGlossaryLocked) return onBusy()
+  fallbackGlossaryLocked = true
+  try {
+    return await run()
+  } finally {
+    fallbackGlossaryLocked = false
+  }
 }
 
 export type SyncPrompt =
@@ -83,6 +104,8 @@ export interface GlossarySyncPlan {
   fingerprint: string
   /** Null when the cloud has no file yet: upload, and delete nothing. */
   remote: { fileId: string; modifiedTime: string } | null
+  /** WebDAV optimistic-concurrency version token, set only for WebDAV plans. */
+  webDavRemote?: WebDavRemoteVersion | null
   merge: GlossaryMerge
   prompts: SyncPrompt[]
 }
@@ -265,7 +288,7 @@ export type ConflictResolutions = Map<string, "local" | "remote">
 
 export type CommitGlossarySyncResult =
   /** `counts` is what the write did to this device, measured against the rows it replaced. */
-  | { status: "applied"; merge: GlossaryMerge; counts: GlossaryChangeCounts }
+  | { status: "applied"; merge: GlossaryMerge; counts: GlossaryChangeCounts; undoId?: string }
   | { status: "retry"; reason: "changed-underneath" | "changed-locally" | "account-changed" }
   | { status: "blocked"; reason: "busy" }
 
@@ -307,13 +330,16 @@ export async function commitGlossarySync(
       if (!written.ok) return { status: "retry", reason: "changed-underneath" }
 
       let counts: GlossaryChangeCounts
+      let undoId: string | undefined
       try {
-        counts = await applyMergedGlossary({
+        const applied = await applyMergedGlossary({
           glossaries: payload.glossaries,
           terms: payload.terms,
           email: plan.email,
           expectedFingerprint: plan.fingerprint,
         })
+        counts = { added: applied.added, updated: applied.updated, removed: applied.removed }
+        undoId = applied.undoId
       } catch (error) {
         if (error instanceof GlossaryChangedDuringSyncError) {
           // The cloud now holds the merge, this device does not, and its base
@@ -325,7 +351,230 @@ export async function commitGlossarySync(
         throw error
       }
 
-      return { status: "applied", merge, counts }
+      return { status: "applied", merge, counts, undoId }
+    },
+    () => ({ status: "blocked", reason: "busy" }),
+  )
+}
+
+export async function planWebDavGlossarySync(
+  settings: WebDavSettings,
+  options: { expectedEndpointKey?: string } = {},
+): Promise<PlanGlossarySyncResult> {
+  const endpointKey = getWebDavEndpointKey(settings)
+  if (options.expectedEndpointKey !== undefined && endpointKey !== options.expectedEndpointKey) {
+    log.warn("WebDAV endpoint changed before the glossary sync could start")
+    return { status: "blocked", reason: "account-changed" }
+  }
+
+  const currentSettings = await getWebDavSettings()
+  if (
+    !currentSettings ||
+    !isWebDavConfigured(currentSettings) ||
+    getWebDavEndpointKey(currentSettings) !== endpointKey
+  ) {
+    log.warn("WebDAV settings were cleared or replaced before glossary sync could plan")
+    return { status: "blocked", reason: "account-changed" }
+  }
+
+  const [local, storedBase, remote] = await Promise.all([
+    readLocalGlossary(),
+    readSyncBase(GLOSSARY_WEBDAV_SYNC_BASE_ID),
+    readRemoteWebDavGlossary(currentSettings),
+  ])
+
+  if (remote.status === "unreadable") {
+    return { status: "blocked", reason: remote.reason }
+  }
+
+  const localFingerprint = fingerprint(local)
+  const accountChanged = storedBase !== null && storedBase.email !== endpointKey
+  const isFirstSync = storedBase === null || accountChanged
+
+  if (remote.status === "absent") {
+    if (local.glossaries.length === 0 && local.terms.length === 0) {
+      return { status: "no-change" }
+    }
+    const outgoing = local.glossaries.length + local.terms.length
+    return {
+      status: "ready",
+      plan: {
+        email: endpointKey,
+        fingerprint: localFingerprint,
+        remote: null,
+        webDavRemote: null,
+        prompts: accountChanged
+          ? [
+              {
+                kind: "first-sync",
+                incoming: 0,
+                outgoing,
+                conflicts: 0,
+                accountChanged,
+                email: endpointKey,
+              },
+            ]
+          : [],
+        merge: {
+          glossaries: [...local.glossaries],
+          terms: [...local.terms],
+          conflicts: [],
+          stats: {
+            glossaries: { ...EMPTY_STATS, outgoing: local.glossaries.length },
+            terms: { ...EMPTY_STATS, outgoing: local.terms.length },
+            localRowsRemoved: 0,
+            localRowsTotal: local.glossaries.length + local.terms.length,
+          },
+        },
+      },
+    }
+  }
+
+  const usableBase = isFirstSync ? { glossaries: [], terms: [] } : storedBase.snapshot
+  const merged = mergeGlossaryDocuments({
+    base: usableBase,
+    local,
+    remote: remote.document,
+  })
+
+  if (!merged.ok) {
+    return { status: "blocked", reason: "cap-exceeded", overflowBy: merged.overflowBy }
+  }
+
+  const { stats } = merged.merge
+  const nothingMoved =
+    stats.glossaries.incoming === 0 &&
+    stats.glossaries.outgoing === 0 &&
+    stats.glossaries.removed === 0 &&
+    stats.terms.incoming === 0 &&
+    stats.terms.outgoing === 0 &&
+    stats.terms.removed === 0
+  const baseMatchesAgreed = !isFirstSync && fingerprint(merged.merge) === fingerprint(usableBase)
+  if (nothingMoved && baseMatchesAgreed) return { status: "no-change" }
+
+  const prompts: SyncPrompt[] = []
+  if (isFirstSync && !nothingMoved) {
+    prompts.push({
+      kind: "first-sync",
+      incoming: stats.glossaries.incoming + stats.terms.incoming,
+      outgoing: stats.glossaries.outgoing + stats.terms.outgoing,
+      conflicts: merged.merge.conflicts.length,
+      accountChanged,
+      email: endpointKey,
+    })
+  }
+  if (isDestructive(stats.localRowsRemoved, stats.localRowsTotal)) {
+    prompts.push({
+      kind: "destructive",
+      removing: stats.localRowsRemoved,
+      total: stats.localRowsTotal,
+    })
+  }
+  if (merged.merge.conflicts.length > 0) {
+    prompts.push({ kind: "conflicts", conflicts: merged.merge.conflicts })
+  }
+
+  return {
+    status: "ready",
+    plan: {
+      email: endpointKey,
+      fingerprint: localFingerprint,
+      remote: null,
+      webDavRemote: remote.version,
+      merge: merged.merge,
+      prompts,
+    },
+  }
+}
+
+export async function commitWebDavGlossarySync(
+  _settings: WebDavSettings,
+  plan: GlossarySyncPlan,
+  resolutions?: ConflictResolutions,
+  options: { requireStrongValidator?: boolean } = {},
+): Promise<CommitGlossarySyncResult> {
+  return withSyncLock<CommitGlossarySyncResult>(
+    async () => {
+      const currentSettings = await getWebDavSettings()
+      if (!currentSettings || !isWebDavConfigured(currentSettings)) {
+        log.warn("WebDAV settings were cleared before committing the glossary sync")
+        return { status: "retry", reason: "account-changed" }
+      }
+      const currentEndpointKey = getWebDavEndpointKey(currentSettings)
+      if (currentEndpointKey !== plan.email) {
+        log.warn("WebDAV endpoint changed between planning and committing the glossary sync")
+        return { status: "retry", reason: "account-changed" }
+      }
+
+      // Check local fingerprint before uploading so a plan known to be stale never
+      // mutates the remote glossary file.
+      const currentLocal = await readLocalGlossary()
+      if (fingerprint(currentLocal) !== plan.fingerprint) {
+        log.warn("Glossary changed before WebDAV upload; aborting stale commit")
+        return { status: "retry", reason: "changed-locally" }
+      }
+
+      const merge = resolutions?.size ? applyResolutions(plan.merge, resolutions) : plan.merge
+      const payload = { glossaries: merge.glossaries, terms: merge.terms }
+
+      const written = await writeRemoteWebDavGlossary(
+        currentSettings,
+        payload,
+        plan.webDavRemote ?? null,
+        options,
+      )
+      if (!written.ok) return { status: "retry", reason: "changed-underneath" }
+
+      // Serialize the post-upload endpoint revalidation and local Dexie commit
+      // against concurrent endpoint disconnects or switches.
+      const commitOutcome = await withWebDavEndpointLock<
+        | { ok: true; counts: GlossaryChangeCounts; undoId?: string }
+        | { ok: false; reason: "account-changed" | "changed-locally" }
+      >(async () => {
+        const afterUploadSettings = await getWebDavSettings()
+        if (
+          !afterUploadSettings ||
+          !isWebDavConfigured(afterUploadSettings) ||
+          getWebDavEndpointKey(afterUploadSettings) !== plan.email
+        ) {
+          log.warn(
+            "WebDAV endpoint changed during glossary upload; leaving local glossary unchanged",
+          )
+          return { ok: false, reason: "account-changed" }
+        }
+
+        try {
+          const applied = await applyMergedGlossary({
+            glossaries: payload.glossaries,
+            terms: payload.terms,
+            email: plan.email,
+            expectedFingerprint: plan.fingerprint,
+            baseId: GLOSSARY_WEBDAV_SYNC_BASE_ID,
+          })
+          return {
+            ok: true,
+            counts: { added: applied.added, updated: applied.updated, removed: applied.removed },
+            undoId: applied.undoId,
+          }
+        } catch (error) {
+          if (error instanceof GlossaryChangedDuringSyncError) {
+            log.warn("Glossary changed during WebDAV sync; leaving the local rows alone")
+            return { ok: false, reason: "changed-locally" }
+          }
+          throw error
+        }
+      })
+
+      if (!commitOutcome.ok) {
+        return { status: "retry", reason: commitOutcome.reason }
+      }
+
+      return {
+        status: "applied",
+        merge,
+        counts: commitOutcome.counts,
+        undoId: commitOutcome.undoId,
+      }
     },
     () => ({ status: "blocked", reason: "busy" }),
   )

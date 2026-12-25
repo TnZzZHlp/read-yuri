@@ -1,9 +1,9 @@
 import { isBodyRendered } from "@/utils/shadow-root"
 
 // 选区工具栏和悬浮按钮各在一个 content script 里注册自己的 host，监听器互不相通。
-// 所以每个监听器都只看 DOM：用这个属性找到所有 Read Frog 组件，用 :hover 判断鼠标在哪个组件上，
+// 所以每个监听器都只看 DOM：用这个属性找到所有 Read Yuri 组件，用 :hover 判断鼠标在哪个组件上，
 // 这样不管哪个监听器先跑，结果都一样。
-export const PROTECTED_HOST_ATTRIBUTE = "data-read-frog-select-all-protected"
+export const PROTECTED_HOST_ATTRIBUTE = "data-read-yuri-select-all-protected"
 
 // 页内侧边栏的 host 用这个值：里面是 iframe，焦点在面板里时它自己的文档自己全选。
 // Firefox 把鼠标在 iframe 上算作 hover 它的 host，按 D 处理会吞掉网页的全选。

@@ -11,7 +11,7 @@ import { getEbookReaderBookId } from "@/utils/ebook-section"
 interface NoteOriginPage {
   href: string
   title: string
-  /** The open PDF's file name, when the page is Read Frog's PDF reader. */
+  /** The open PDF's file name, when the page is Read Yuri's PDF reader. */
   pdfTitle?: string
 }
 
@@ -36,7 +36,7 @@ function readCurrentPage(): NoteOriginPage {
 
 /**
  * The file name the website's PDF reader sets on the page while a PDF is open.
- * Read on Read Frog's own site only: any other site could set the attribute.
+ * Read on Read Yuri's own site only: any other site could set the attribute.
  */
 function readPdfReaderTitle(): string | null {
   if (!env.WXT_OFFICIAL_SITE_ORIGINS.includes(globalThis.location?.origin ?? "")) {
@@ -58,7 +58,7 @@ function getTitle(title: string) {
 /**
  * The page a selection was made on, read when the selection is made: a save can
  * finish later in the background, where `location` is no longer the page.
- * A PDF open in Read Frog's PDF reader is recorded as that PDF, by its file
+ * A PDF open in Read Yuri's PDF reader is recorded as that PDF, by its file
  * name, since the reader's URL opens it only in the browser that keeps it.
  * Null for pages a note cannot link back to (extension pages, file://, about:).
  */

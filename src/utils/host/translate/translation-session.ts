@@ -12,7 +12,6 @@
  * ids. The random component keeps ids unique across frames of the same tab
  * (the background scopes by tab id + session id only).
  */
-import type { HostedAiReasoning } from "@/utils/hosted-ai/types"
 import type { SerializableProviderRef } from "@/utils/providers/provider-ref"
 
 let currentPageTranslationSessionId: string | null = null
@@ -32,7 +31,7 @@ let currentSessionProviderRef: SerializableProviderRef | null = null
  * can't be compared directly, because its level already falls back to page
  * translation's default when the choice is unset or not one the model offers.
  */
-let currentSessionReasoningChoice: HostedAiReasoning | undefined
+let currentSessionReasoningChoice: unknown = undefined
 
 export function beginPageTranslationSession(): string {
   sessionCounter += 1
@@ -63,7 +62,7 @@ export function getPageTranslationSessionId(): string | null {
  */
 export function setPageTranslationSessionProviderRef(
   providerRef: SerializableProviderRef,
-  reasoningChoice: HostedAiReasoning | undefined,
+  reasoningChoice?: unknown,
 ): void {
   currentSessionProviderRef = providerRef
   currentSessionReasoningChoice = reasoningChoice
@@ -71,7 +70,7 @@ export function setPageTranslationSessionProviderRef(
 
 export function getPageTranslationSessionProviderRef(): {
   providerRef: SerializableProviderRef
-  reasoningChoice: HostedAiReasoning | undefined
+  reasoningChoice: unknown
 } | null {
   return currentSessionProviderRef
     ? { providerRef: currentSessionProviderRef, reasoningChoice: currentSessionReasoningChoice }

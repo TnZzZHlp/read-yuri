@@ -10,9 +10,6 @@ import { getRouteFeature, ROUTE_DEFS } from "./app-sidebar/nav-items"
 import { getSectionIdFromSearch } from "./command-palette/section-scroll"
 import { buildSimpleModeRowLink } from "./pages/advanced/simple-mode/links"
 
-const UsagePage = lazy(() =>
-  import("./pages/usage").then((module) => ({ default: module.UsagePage })),
-)
 const PreferencePage = lazy(() =>
   import("./pages/preference").then((module) => ({ default: module.PreferencePage })),
 )
@@ -49,14 +46,7 @@ const InputTranslationPage = lazy(() =>
 const TextToSpeechPage = lazy(() =>
   import("./pages/text-to-speech").then((module) => ({ default: module.TextToSpeechPage })),
 )
-const NotebasePage = lazy(() =>
-  import("./pages/notebase").then((module) => ({ default: module.NotebasePage })),
-)
 const ChatPage = lazy(() => import("./pages/chat").then((module) => ({ default: module.ChatPage })))
-const McpPage = lazy(() => import("./pages/mcp").then((module) => ({ default: module.McpPage })))
-const DifficultWordsPage = lazy(() =>
-  import("./pages/difficult-words").then((module) => ({ default: module.DifficultWordsPage })),
-)
 const GlossaryPage = lazy(() =>
   import("./pages/advanced/glossary").then((module) => ({ default: module.GlossaryPage })),
 )
@@ -67,11 +57,6 @@ const GlossaryEditorPage = lazy(() =>
 )
 const SimpleModePage = lazy(() =>
   import("./pages/advanced/simple-mode").then((module) => ({ default: module.SimpleModePage })),
-)
-const OtherSettingsPage = lazy(() =>
-  import("./pages/advanced/other-settings").then((module) => ({
-    default: module.OtherSettingsPage,
-  })),
 )
 
 /**
@@ -93,7 +78,6 @@ function FileTranslationRedirect() {
 }
 /** Sections that moved off Preferences, and the page each lives on now. */
 const MOVED_PREFERENCE_SECTIONS = new Map<string, RoutePath>([
-  ["analytics", "/advanced/other-settings"],
   ["google-drive-sync", "/preference/manual-sync"],
   ["manual-config-sync", "/preference/manual-sync"],
 ])
@@ -108,7 +92,6 @@ function PreferenceRoute() {
   }
   return <PreferencePage />
 }
-const GiftPage = lazy(() => import("./pages/gift").then((module) => ({ default: module.GiftPage })))
 const HelpAndCommunityPage = lazy(() =>
   import("./pages/help-and-community").then((module) => ({ default: module.HelpAndCommunityPage })),
 )
@@ -190,7 +173,6 @@ const SubtitlesQueuePage = lazy(() =>
 
 const ROUTE_COMPONENTS: Record<RoutePath, ComponentType> = {
   "/": PreferenceRoute,
-  "/usage": UsagePage,
   "/preference": PreferenceRoute,
   "/shortcuts": ShortcutsRedirect,
   "/api-providers": ApiProvidersPage,
@@ -206,16 +188,11 @@ const ROUTE_COMPONENTS: Record<RoutePath, ComponentType> = {
   "/ebooks": FileTranslationRedirect,
   "/tts": TextToSpeechPage,
   "/chat": ChatPage,
-  "/notebase": NotebasePage,
-  "/mcp": McpPage,
-  "/difficult-words": DifficultWordsPage,
   "/advanced": AdvancedRedirect,
   "/help-and-community": HelpAndCommunityPage,
-  "/gift": GiftPage,
   "/advanced/glossary": GlossaryPage,
   "/advanced/glossary/:glossaryId": GlossaryEditorPage,
   "/advanced/simple-mode": SimpleModePage,
-  "/advanced/other-settings": OtherSettingsPage,
   "/preference/config-backup": ConfigBackupPage,
   "/preference/manual-sync": ManualSyncPage,
   "/preference/extension-activation": ExtensionActivationPage,

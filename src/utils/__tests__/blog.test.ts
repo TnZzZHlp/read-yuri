@@ -247,28 +247,27 @@ describe("getLatestBlogDate", () => {
     return new URL(sendMessageMock.mock.calls[0]![1].url)
   }
 
-  it.each(["guest", "free", "pro", "ultra"] as const)("names the %s audience", async (audience) => {
-    const url = await requestedUrl("https://readfrog.app/api/blog/latest", "ja", "1.70.1", audience)
+  it("includes locale and extensionVersion query parameters", async () => {
+    const url = await requestedUrl("https://readfrog.app/api/blog/latest", "ja", "1.70.1")
 
     expect(url.searchParams.get("locale")).toBe("ja")
     expect(url.searchParams.get("extensionVersion")).toBe("1.70.1")
-    expect(url.searchParams.get("audience")).toBe(audience)
   })
 
-  it("leaves the audience out when it is unknown", async () => {
-    const url = await requestedUrl("https://readfrog.app/api/blog/latest", "en", "1.70.1")
+  it("omits extensionVersion when not provided", async () => {
+    const url = await requestedUrl("https://readfrog.app/api/blog/latest", "en")
 
-    expect(url.searchParams.has("audience")).toBe(false)
+    expect(url.searchParams.get("locale")).toBe("en")
+    expect(url.searchParams.has("extensionVersion")).toBe(false)
   })
 
-  it("caches each audience's answer under its own URL", async () => {
-    await getLatestBlogDate("https://readfrog.app/api/blog/latest", "en", "1.70.1", "free")
-    await getLatestBlogDate("https://readfrog.app/api/blog/latest", "en", "1.70.1", "pro")
+  it("enables cache by default and disables it when useCache is false", async () => {
+    await getLatestBlogDate("https://readfrog.app/api/blog/latest", "en", "1.70.1")
+    await getLatestBlogDate("https://readfrog.app/api/blog/latest", "en", "1.70.1", false)
 
-    const [free, pro] = sendMessageMock.mock.calls.map(([, data]) => data)
-    expect(free).toMatchObject({ cacheConfig: { enabled: true } })
-    expect(pro).toMatchObject({ cacheConfig: { enabled: true } })
-    expect(free!.url).not.toBe(pro!.url)
+    const [cached, uncached] = sendMessageMock.mock.calls.map(([, data]) => data)
+    expect(cached).toMatchObject({ cacheConfig: { enabled: true } })
+    expect(uncached).toMatchObject({ cacheConfig: undefined })
   })
 })
 

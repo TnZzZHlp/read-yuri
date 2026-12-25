@@ -185,14 +185,14 @@ describe("the current page's title", () => {
   })
 })
 
-describe("in Read Frog's PDF reader", () => {
+describe("in Read Yuri's PDF reader", () => {
   const PDF_NAME = "Attention Is All You Need.pdf"
   let reader: HTMLElement
 
   beforeEach(() => {
     // jsdom's page stands in for the website's reader page.
     mockOfficialOrigins.value = [window.location.origin]
-    document.title = "PDF Reader - Read Frog"
+    document.title = "PDF Reader - Read Yuri"
     reader = document.createElement("div")
     document.body.append(reader)
   })
@@ -219,18 +219,18 @@ describe("in Read Frog's PDF reader", () => {
     expect(getPageNoteOrigin()).toEqual({
       kind: "webpage",
       url: window.location.href,
-      title: "PDF Reader - Read Frog",
+      title: "PDF Reader - Read Yuri",
     })
   })
 
-  it("ignores the attribute on a site that is not Read Frog's", () => {
+  it("ignores the attribute on a site that is not Read Yuri's", () => {
     mockOfficialOrigins.value = ["https://www.readfrog.app"]
     reader.setAttribute(PDF_READER_TITLE_ATTRIBUTE, PDF_NAME)
 
     expect(getPageNoteOrigin()).toEqual({
       kind: "webpage",
       url: window.location.href,
-      title: "PDF Reader - Read Frog",
+      title: "PDF Reader - Read Yuri",
     })
   })
 
@@ -241,7 +241,7 @@ describe("in Read Frog's PDF reader", () => {
     expect(getVideoNoteOrigin({ seconds: 4 })).toEqual({
       kind: "video",
       url: window.location.href,
-      title: "PDF Reader - Read Frog",
+      title: "PDF Reader - Read Yuri",
       seconds: 4,
     })
   })

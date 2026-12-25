@@ -1,7 +1,7 @@
 import { defineContentScript } from "#imports"
 import { env } from "@/env"
 import { runContentLoader } from "@/utils/content-runtime/loader"
-import { isReadFrogEbookSection } from "@/utils/ebook-section"
+import { isReadYuriEbookSection } from "@/utils/ebook-section"
 import { SITE_CONTROL_URL_WINDOW_KEY } from "@/utils/site-control"
 
 /**
@@ -21,7 +21,7 @@ export default defineContentScript({
   matchAboutBlank: true,
   matchOriginAsFallback: true,
   async main() {
-    if (window === window.top || !isReadFrogEbookSection(document)) return
+    if (window === window.top || !isReadYuriEbookSection(document)) return
 
     // Site control follows the reader page, as it does for the frames the
     // background injects: a blob: URL matches no site pattern of its own.
@@ -31,7 +31,7 @@ export default defineContentScript({
         ;(globalThis as Record<string, unknown>)[SITE_CONTROL_URL_WINDOW_KEY] = pageUrl
       }
     } catch {
-      // A cross-origin top frame cannot be a Read Frog reader page.
+      // A cross-origin top frame cannot be a Read Yuri reader page.
       return
     }
 

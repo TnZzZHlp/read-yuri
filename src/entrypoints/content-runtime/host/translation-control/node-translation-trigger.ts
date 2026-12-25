@@ -78,7 +78,7 @@ function matchesCustomShortcut(event: KeyboardEvent, config: Config | null): boo
  * translates what the ring shows. Another key, a click or a lost focus in
  * between cancels it. Keys and clicks are heard on the window before the page
  * gets them, since a page can keep one to itself. The custom combination is
- * kept from the page, as Read Frog's other shortcuts are.
+ * kept from the page, as Read Yuri's other shortcuts are.
  */
 export function registerNodeTranslationTriggerListeners({
   getConfig,
@@ -385,7 +385,7 @@ export function registerNodeTranslationTriggerListeners({
   )
 
   // Heard on the window first, so another key counts even when something stops it on
-  // the way, as Read Frog's own select-all does with Ctrl+A.
+  // the way, as Read Yuri's own select-all does with Ctrl+A.
   window.addEventListener(
     "keydown",
     (event) => {

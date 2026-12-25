@@ -103,10 +103,10 @@ function findYoutubePlayer(expectedVideoId?: string): YouTubePlayer | null {
 }
 
 export function injectPlayerApi(): void {
-  if ((window as any).__READ_FROG_INTERCEPTOR_INJECTED__) {
+  if ((window as any).__READ_YURI_INTERCEPTOR_INJECTED__) {
     return
   }
-  ;(window as any).__READ_FROG_INTERCEPTOR_INJECTED__ = true
+  ;(window as any).__READ_YURI_INTERCEPTOR_INJECTED__ = true
 
   setupTimedtextObserver()
   window.addEventListener("message", handleMessage)

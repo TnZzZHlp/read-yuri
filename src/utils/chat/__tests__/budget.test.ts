@@ -1,9 +1,4 @@
 import type { ModelMessage } from "ai"
-import {
-  HOSTED_AI_CHAT_STEP_LIMITS,
-  HOSTED_AI_CHAT_STEP_MAX_LIMITS,
-  HostedAiChatStepInputSchema,
-} from "@read-frog/api-contract"
 import { describe, expect, it } from "vitest"
 import { bytesToBase64 } from "@/utils/base64"
 import {
@@ -18,6 +13,24 @@ import {
   withTokenScale,
 } from "../budget"
 import { base64Length, CHAT_STEP_IMAGE_BYTES } from "../images"
+
+const FREE_STEP_LIMITS = {
+  messages: 200,
+  chars: 96_000,
+  providerOptionsChars: 64_000,
+  jsonBytes: 512_000,
+  jsonValues: 16_384,
+  imageBytes: 4 * 1024 * 1024,
+}
+
+const MAX_STEP_LIMITS = {
+  messages: 2_000,
+  chars: 600_000,
+  providerOptionsChars: 320_000,
+  jsonBytes: 2_097_152,
+  jsonValues: 65_536,
+  imageBytes: 4 * 1024 * 1024,
+}
 
 const user = (text: string): ModelMessage => ({ role: "user", content: [{ type: "text", text }] })
 
@@ -67,35 +80,11 @@ describe("measureContext", () => {
       JSON.stringify({ anthropic: { signature: "s".repeat(1_200) } }).length,
     )
   })
-
-  // The numbers Built-in AI refuses a step by are the contract's; a count that
-  // ran under them would send steps the server then refuses.
-  it("never counts fewer characters than the contract's own check allows", () => {
-    const system = "s".repeat(1_000)
-    const most = HOSTED_AI_CHAT_STEP_MAX_LIMITS.chars
-    const fill = most - 1_000
-    const fits = [user("u".repeat(fill))]
-    const over = [user("u".repeat(fill + 1))]
-    const toStep = (messages: ModelMessage[]) => ({
-      model: "claude-haiku-5-5",
-      modelTier: "normal",
-      requestId: "00000000-0000-4000-8000-000000000000",
-      conversationId: "c1",
-      messages: [{ role: "system", content: system }, ...messages],
-    })
-
-    expect(measureContext(system, fits).chars).toBe(most)
-    expect(HostedAiChatStepInputSchema.safeParse(toStep(fits)).success).toBe(true)
-    expect(measureContext(system, over).chars).toBe(most + 1)
-    expect(HostedAiChatStepInputSchema.safeParse(toStep(over)).success).toBe(false)
-  })
 })
 
 describe("usedFraction", () => {
   it("is the fullest of the limits", () => {
-    const messages = Array.from({ length: HOSTED_AI_CHAT_STEP_LIMITS.free.messages / 2 - 1 }, () =>
-      user("hi"),
-    )
+    const messages = Array.from({ length: FREE_STEP_LIMITS.messages / 2 - 1 }, () => user("hi"))
     // Half the messages a step may carry, and next to none of its characters.
     expect(usedFraction(measureContext("s", messages), hostedChatLimits("free"))).toBeCloseTo(
       0.5,
@@ -158,13 +147,11 @@ describe("roomLeft", () => {
 
 describe("hostedStepLimits", () => {
   it("takes the images a step may carry as the server names them", () => {
-    expect(hostedStepLimits(HOSTED_AI_CHAT_STEP_LIMITS.free).imageBytes).toBe(
-      HOSTED_AI_CHAT_STEP_LIMITS.free.imageBytes,
-    )
+    expect(hostedStepLimits(FREE_STEP_LIMITS).imageBytes).toBe(FREE_STEP_LIMITS.imageBytes)
   })
 
   it("leaves out the 0 of a server from before images, which serves no model that reads them", () => {
-    expect(hostedStepLimits({ ...HOSTED_AI_CHAT_STEP_LIMITS.free, imageBytes: 0 })).toEqual({
+    expect(hostedStepLimits({ ...FREE_STEP_LIMITS, imageBytes: 0 })).toEqual({
       messages: 200,
       chars: 96_000,
       optionChars: 64_000,
@@ -195,7 +182,7 @@ describe("hostedChatLimits", () => {
     })
     for (const plan of ["pro", "ultra"] as const) {
       const { tokens: _paid, ...paid } = hostedChatLimits(plan)
-      expect(paid).toEqual(hostedStepLimits(HOSTED_AI_CHAT_STEP_LIMITS[plan]))
+      expect(paid).toEqual(hostedStepLimits(MAX_STEP_LIMITS))
       expect(paid.chars).toBeGreaterThan(free.chars!)
       // Images weigh the same on every plan, and on the user's own providers.
       expect(paid.imageBytes).toBe(free.imageBytes)

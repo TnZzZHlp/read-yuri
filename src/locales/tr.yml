@@ -1,5 +1,5 @@
-name: Read Frog
-extName: "Read Frog - Yapay Zekâ Çeviri ve Kartlar"
+name: Read Yuri
+extName: "Read Yuri - Yapay Zekâ Çeviri ve Kartlar"
 extDescription: "Web sayfaları ve YouTube, Netflix, X altyazıları için yapay zekâ ile iki dilli çeviri. Yeni kelimeleri kaydedip kartlarla çalışın."
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
 account:
@@ -63,7 +63,7 @@ sidePanel:
     nothingDueTitle: "Bugün tekrar edilecek kart yok"
     signedOut:
       title: "Tekrarlarını görmek için giriş yap"
-      description: "Kaydettiğin kelimeler ve tekrar geçmişin Read Frog hesabında. Giriş yapınca bugün kaç kartın tekrar beklediği burada görünür."
+      description: "Kaydettiğin kelimeler ve tekrar geçmişin Read Yuri hesabında. Giriş yapınca bugün kaç kartın tekrar beklediği burada görünür."
       logIn: "Giriş yap"
     noNotebase:
       title: "Henüz tekrar edilecek kart yok"
@@ -157,7 +157,7 @@ sidePanel:
       readingWebPage: "Bir web sayfası okunuyor"
       allowSite: "$1 sitesine erişime izin ver"
       siteAllowed: "Erişime izin verildi. Sayfayı okumak için yeniden sorun."
-      allowSiteInBrowser: "Read Frog'un $1 sitesini okuyabilmesi için tarayıcınızın uzantı ayarlarından bu siteye erişime izin verin, ardından yeniden sorun."
+      allowSiteInBrowser: "Read Yuri'un $1 sitesini okuyabilmesi için tarayıcınızın uzantı ayarlarından bu siteye erişime izin verin, ardından yeniden sorun."
       searchedWeb: "Web'de arandı"
       searchingWeb: "Web'de aranıyor"
       searchedWebFor: "Web'de “$1” arandı"
@@ -243,7 +243,7 @@ sidePanel:
       tooLong: "Bu sohbet model için çok uzun. Yeni bir sohbet başlat."
       cutOff: "Modelin yanıtı tamamlanmadan kesildi. Tekrar dene veya bir seferde daha azını iste."
       tooManySteps: "Yanıt çok fazla adım gerektirdi ve durduruldu. Devam etmesi için tekrar dene veya tek seferde daha azını iste."
-      disconnected: "Read Frog ile bağlantı koptu. Tekrar dene."
+      disconnected: "Read Yuri ile bağlantı koptu. Tekrar dene."
       imagesDropped: "Model görselleri almadı. Görseller olmadan tekrar dene veya görselleri okuyabilen bir model seç."
   tooNarrow:
     title: "Panel çok dar"
@@ -285,7 +285,7 @@ popup:
     unavailable: Kullanılamıyor
     openUsagePage: Kullanım sayfasını aç
   blog:
-    notification: Read Frog'da yenilikler
+    notification: Read Yuri'da yenilikler
   aiSmartContext: AI Akıllı Bağlam
   aiSmartContextDescription: Çeviri kalitesini artırmak için web sayfası bağlamını kullanır. LLM sağlayıcısı gerektirir.
   aiSmartContextNotice:
@@ -302,7 +302,7 @@ popup:
     tooltip: "Bu site ve Sayfa Çevirisi için anahtarlar"
     thisSite: "Bu site"
   storeReview:
-    title: Read Frog'u beğendiniz mi?
+    title: Read Yuri'u beğendiniz mi?
     description: Mağazaya bırakacağınız kısa bir değerlendirme, diğer okurların onu bulmasına yardımcı olur.
     action: Değerlendirme yaz
     dismiss: Kapat
@@ -366,23 +366,23 @@ options:
     product: Ürün
   fileTranslation:
     title: "Dosya çevirisi"
-    pageDescription: "PDF'leri ve EPUB e-kitapları Read Frog web sitesinde çevirin ve okuyun."
+    pageDescription: "PDF'leri ve EPUB e-kitapları Read Yuri web sitesinde çevirin ve okuyun."
     settings: "Ayarlar"
   pdf:
     title: "PDF'ler"
     description: "Formülleri, tabloları ve görselleri yerinde tutarak PDF'nin tamamını çevirin ve orijinalle yan yana okuyun. Ya da bilgisayarınızdaki bir PDF'yi açın, seçtiğiniz metni çevirin."
-    demoImageAlt: "Read Frog web sitesinde yan yana bir PDF ve çevirisi, seçilen bir kelime Sözlük'te açık"
+    demoImageAlt: "Read Yuri web sitesinde yan yana bir PDF ve çevirisi, seçilen bir kelime Sözlük'te açık"
     translate:
       title: "PDF çevir"
     read:
       title: "PDF oku"
       viewerButton:
         title: 'Tarayıcının PDF görüntüleyicisinde "Çevir | Oku" düğmesini göster'
-        description: 'Uzantı, tarayıcının yerleşik PDF görüntüleyicisinde çalışamaz. "Çevir" aynı PDF''yi Read Frog PDF çeviriye gönderir, "Oku" ise Read Frog PDF okuyucuda açar.'
+        description: 'Uzantı, tarayıcının yerleşik PDF görüntüleyicisinde çalışamaz. "Çevir" aynı PDF''yi Read Yuri PDF çeviriye gönderir, "Oku" ise Read Yuri PDF okuyucuda açar.'
   ebooks:
     title: "E-kitaplar"
     description: "EPUB kitapları her paragrafın altında çevirisiyle okuyun. Kaldığınız yer okurken kaydedilir."
-    demoImageAlt: "Read Frog okuyucusunda açılmış bir e-kitap, her paragrafın altında çevirisi var"
+    demoImageAlt: "Read Yuri okuyucusunda açılmış bir e-kitap, her paragrafın altında çevirisi var"
     library:
       progress: "%$1 okundu"
       continue: "Okumaya devam et"
@@ -394,8 +394,8 @@ options:
       description: "Okuyucudaki paragraf çevirisi ve seçili metin çevirisi, web sayfalarıyla aynı ayarları kullanır."
   notebase:
     title: "Notebase"
-    pageDescription: "Okurken kaydettiğiniz kelimeler ve açıklamalar Notebase'e gider. Read Frog bunları kartlara dönüştürür ve unutmadan önce tekrar etmeniz için planlar."
-    demoImageAlt: "Read Frog web sitesinde bir makaleden kaydedilen kelimelerin bulunduğu Notebase ve yanında bunlardan birinin tekrar kartı"
+    pageDescription: "Okurken kaydettiğiniz kelimeler ve açıklamalar Notebase'e gider. Read Yuri bunları kartlara dönüştürür ve unutmadan önce tekrar etmeniz için planlar."
+    demoImageAlt: "Read Yuri web sitesinde bir makaleden kaydedilen kelimelerin bulunduğu Notebase ve yanında bunlardan birinin tekrar kartı"
     yours:
       title: "Notebase'leriniz"
     review:
@@ -418,15 +418,15 @@ options:
         description: "ChatGPT'yi veya Claude'u bağlayın, ona bir makale gönderin ve zor kelimeleri kaydetmesini isteyin."
   mcp:
     title: "AI Asistanlarını Bağla"
-    pageDescription: "ChatGPT, Claude ve diğer AI asistanları Read Frog Notebase'lerinizi okuyup yazabilsin: kelime kaydetsin, sizi sınasın, tekrarlarınızı planlasın. Bu özellik MCP ile çalışır ve tüm planlarda kullanılabilir."
-    demoImageAlt: "Bir AI asistanı, bir makaledeki zor kelimeleri Read Frog Notebase'ine kaydediyor"
+    pageDescription: "ChatGPT, Claude ve diğer AI asistanları Read Yuri Notebase'lerinizi okuyup yazabilsin: kelime kaydetsin, sizi sınasın, tekrarlarınızı planlasın. Bu özellik MCP ile çalışır ve tüm planlarda kullanılabilir."
+    demoImageAlt: "Bir AI asistanı, bir makaledeki zor kelimeleri Read Yuri Notebase'ine kaydediyor"
     connect:
       title: "Bağla"
       chatgpt:
-        description: "Read Frog, ChatGPT uygulama dizininde yer alıyor. Oradan ekleyin ve istendiğinde Read Frog hesabınızla giriş yapın."
+        description: "Read Yuri, ChatGPT uygulama dizininde yer alıyor. Oradan ekleyin ve istendiğinde Read Yuri hesabınızla giriş yapın."
         action: "ChatGPT'de bağla"
       claude:
-        description: "Read Frog, Claude bağlayıcı dizininde yer alıyor. Oradan ekleyin ve istendiğinde Read Frog hesabınızla giriş yapın."
+        description: "Read Yuri, Claude bağlayıcı dizininde yer alıyor. Oradan ekleyin ve istendiğinde Read Yuri hesabınızla giriş yapın."
         action: "Claude'da bağla"
       other:
         title: "Diğer istemciler"
@@ -435,7 +435,7 @@ options:
         guide: "Kurulum rehberi"
     prompts:
       title: "Şunları sorabilirsiniz"
-      saveWords: "Bu makaledeki zor kelimeleri Read Frog'a kaydet"
+      saveWords: "Bu makaledeki zor kelimeleri Read Yuri'a kaydet"
       quiz: "Bu hafta kaydettiğim kelimelerden 5 çoktan seçmeli soru sor"
       dueToday: "Bugün kaç kart tekrar etmem gerekiyor, ne kadar sürer?"
       needs: "Gereken izin: $1"
@@ -454,12 +454,12 @@ options:
     translationHub: Çeviri Merkezi
   helpAndCommunity:
     title: Yardım ve topluluk
-    pageDescription: Read Frog'u nasıl kullanacağınızı öğrenin, ekipten yardım alın ya da toplulukta diğer kullanıcılara katılın.
+    pageDescription: Read Yuri'u nasıl kullanacağınızı öğrenin, ekipten yardım alın ya da toplulukta diğer kullanıcılara katılın.
     help:
       title: Yardım
     tutorial:
       title: Rehber
-      description: Belgeleri okuyun ve Read Frog'u nasıl kullanacağınızı öğrenin
+      description: Belgeleri okuyun ve Read Yuri'u nasıl kullanacağınızı öğrenin
     email:
       title: Bize e-posta gönderin
       description: Ekibe doğrudan support@readfrog.app adresinden ulaşın
@@ -515,8 +515,8 @@ options:
       loadError: Oturum açık tarayıcılar yüklenemedi.
   apiProviders:
     title: API Sağlayıcıları
-    pageDescription: Read Frog'un yerleşik modellerini kullanın veya üçüncü taraf yapay zekâ servislerini bağlayın, ardından her özellik için hangisinin kullanılacağını seçin.
-    description: Read Frog'un yerleşik modellerini kullanın veya üçüncü taraf sağlayıcılar ekleyin. 20'den fazla sağlayıcı önceden yapılandırılmıştır; ayrıca Chat Completions uyumlu ve Open Responses API'lerini özel olarak ekleyebilirsiniz.
+    pageDescription: Read Yuri'un yerleşik modellerini kullanın veya üçüncü taraf yapay zekâ servislerini bağlayın, ardından her özellik için hangisinin kullanılacağını seçin.
+    description: Read Yuri'un yerleşik modellerini kullanın veya üçüncü taraf sağlayıcılar ekleyin. 20'den fazla sağlayıcı önceden yapılandırılmıştır; ayrıca Chat Completions uyumlu ve Open Responses API'lerini özel olarak ekleyebilirsiniz.
     configTitle: Sağlayıcı yapılandırması
     addProvider: Sağlayıcı ekle
     builtInProvider: Yerleşik modeller
@@ -643,8 +643,8 @@ options:
         customChatComplete: Özel Chat Complete
         customResponses: Özel Responses
       attribution:
-        builtInAi: Read Frog tarafından barındırılan standart model. Giriş yaptığınızda haftalık kotayla ücretsiz kullanabilirsiniz.
-        builtInAiAdvance: Read Frog tarafından barındırılan gelişmiş model, yalnızca Ultra üyelerine özeldir.
+        builtInAi: Read Yuri tarafından barındırılan standart model. Giriş yaptığınızda haftalık kotayla ücretsiz kullanabilirsiniz.
+        builtInAiAdvance: Read Yuri tarafından barındırılan gelişmiş model, yalnızca Ultra üyelerine özeldir.
       description:
         openai: GPT modelleri için OpenAI'ın resmi API'si
         azure: Azure dağıtımlarınız üzerinden OpenAI modelleri
@@ -729,15 +729,15 @@ options:
   patterns:
     duplicate: Bu desen zaten listede
     gluedWildcard: '"*" adresin bir bölümünün tamamının yerini almalıdır, örneğin *.example.com veya example.*'
-    unsupported: Read Frog bu adresi eşleştiremiyor. Bağlantı noktaları ile http ve https dışındaki şemalar desteklenmiyor.
+    unsupported: Read Yuri bu adresi eşleştiremiyor. Bağlantı noktaları ile http ve https dışındaki şemalar desteklenmiyor.
   preference:
     title: Tercihler
-    pageDescription: Read Frog'un görünümünü, nerede çalışacağını ve yapılandırmanızın nasıl eşitlenip yedekleneceğini ayarlayın.
+    pageDescription: Read Yuri'un görünümünü, nerede çalışacağını ve yapılandırmanızın nasıl eşitlenip yedekleneceğini ayarlayın.
     appearanceAndLanguage:
       title: Görünüm ve dil
       theme:
         title: Tema
-        description: Read Frog için bir tema seçin.
+        description: Read Yuri için bir tema seçin.
         system: Sistem
         light: Açık
         dark: Koyu
@@ -756,7 +756,7 @@ options:
         description: Sayfaların çevrileceği dil.
     extensionActivation:
       title: Uzantı etkinleştirme
-      description: Read Frog listelediğiniz siteler dışında her yerde mi, yoksa yalnızca listelediğiniz sitelerde mi çalışsın
+      description: Read Yuri listelediğiniz siteler dışında her yerde mi, yoksa yalnızca listelediğiniz sitelerde mi çalışsın
       manageSites: Siteleri yönet
       mode:
         title: Etkinleştirme modu
@@ -859,7 +859,7 @@ options:
           accountChangedRetry: İletişim kutusu açıkken oturum açılan Google hesabı değişti. Hiçbir şey yüklenmedi; yeniden eşitleyin.
           busy: Başka bir sekme şu anda sözlüklerinizi eşitliyor.
           malformed: Drive'daki sözlük dosyası okunamadı, bu yüzden hiçbir şey değişmedi.
-          versionTooNew: O sözlük dosyasını Read Frog'un daha yeni bir sürümü yazmış. Önce uzantıyı güncelleyin.
+          versionTooNew: O sözlük dosyasını Read Yuri'un daha yeni bir sürümü yazmış. Önce uzantıyı güncelleyin.
           duplicateFiles: Drive'ınızda birden fazla sözlük dosyası var. Hiçbir şey değişmedi - lütfen fazla olanı silin.
           capExceeded: "Birleştirme sözlük sınırını $1 aşardı. Hiçbir şey değişmedi."
           failed: Sözlük eşitleme başarısız
@@ -872,9 +872,67 @@ options:
             moreConflicts: "Listelenmeyen $1 fark daha var. Her biri birleştirmenin kendi seçimini korur."
             confirm: Eşitle
             cancel: İptal
+      webdav:
+        title: WebDAV Eşitleme
+        description: Ayarları (sağlayıcı API anahtarları dahil) ve terim sözlüğünü WebDAV sunucunuzla eşitleyin. WebDAV kimlik bilgileri yalnızca bu cihazda saklanır.
+        configure: Yapılandır
+        sync: Şimdi eşitle
+        syncing: Eşitleniyor...
+        syncError: WebDAV eşitleme başarısız oldu, lütfen tekrar deneyin
+        busy: Başka bir WebDAV eşitleme işlemi zaten sürüyor.
+        endpointChangedError: İletişim kutusu açıkken WebDAV sunucusu veya yolu değişti. Hiçbir şey yüklenmedi — lütfen tekrar eşitleyin.
+        autoSyncBadge: Otomatik eşitleme
+        pendingConflictHint: Arka plan eşitlemesi çakışma veya onay gerektiren öğeler buldu. Çözmek için Şimdi eşitleye tıklayın.
+        dialog:
+          title: WebDAV Yapılandırması
+          description: WebDAV sunucu URL'nizi ve kimlik bilgilerinizi girin. Ayarlar yalnızca yerel olarak saklanır.
+          url: Sunucu URL'si
+          username: Kullanıcı adı
+          password: Parola
+          showPassword: Parolayı göster
+          hidePassword: Parolayı gizle
+          remotePath: Uzak dizin
+          allowInsecureHttp: Güvenli olmayan HTTP'ye izin ver
+          allowInsecureHttpDescription: "Uyarı: WebDAV kimlik bilgileri ve API anahtarları şifrelenmeden gönderilir. Yalnızca güvenilir yerel ağlarda etkinleştirin."
+          autoSync: Periyodik otomatik eşitleme
+          autoSyncDescription: Çakışma olmadığında arka planda otomatik olarak eşitle.
+          autoSyncInterval: Eşitleme aralığı
+          intervalMinutes: "Her $1 dk"
+          intervalHours: "Her $1 sa"
+          testConnection: Bağlantıyı test et
+          testing: Test ediliyor...
+          testSuccess: WebDAV sunucusuna başarıyla bağlanıldı
+          testFailed: WebDAV bağlantısı başarısız
+          clear: Temizle
+          clearSuccess: WebDAV yapılandırması temizlendi
+          clearError: WebDAV yapılandırması temizlenemedi
+          cancel: İptal
+          save: Kaydet
+          saveSuccess: WebDAV yapılandırması kaydedildi
+          saveError: WebDAV yapılandırması kaydedilemedi
+        errors:
+          invalidUrl: Lütfen geçerli bir HTTPS WebDAV URL'si ve uzak yol girin.
+          insecureHttp: Varsayılan olarak HTTPS gereklidir. Yalnızca güvenilir yerel ağlarda "Güvenli olmayan HTTP'ye izin ver" seçeneğini açın.
+          urlCredentialsForbidden: Sunucu URL'si gömülü kimlik bilgisi, sorgu parametresi veya parça içeremez.
+          invalidUsername: Kullanıcı adı iki nokta (:) içeremez.
+          invalidRemotePath: Uzak yol ".." öğesi içeremez.
+          authFailed: Kimlik doğrulama başarısız. Kullanıcı adınızı ve parolanızı kontrol edin.
+          forbidden: WebDAV sunucusu erişimi reddetti. Klasör izinlerini kontrol edin.
+          notFound: Sunucuda WebDAV yolu veya kaynağı bulunamadı.
+          preconditionFailed: Eşitleme sırasında uzak dosya değişti. Lütfen tekrar eşitleyin.
+          weakValidator: WebDAV sunucusu güvenli otomatik üzerine yazma için güçlü ETag sağlamıyor. Bunun yerine manuel eşitleme çalıştırın.
+          malformedConfig: Uzak WebDAV yapılandırma dosyası bozuk veya geçersiz.
+          staleConflict: İletişim kutusu açıkken yerel veya uzak ayarlar değişti. Lütfen tekrar eşitleyin.
+          timeout: WebDAV isteği zaman aşımına uğradı. Sunucuyu ve ağı kontrol edin.
+          payloadTooLarge: Uzak WebDAV dosyası izin verilen maksimum boyutu aşıyor.
+          redirectBlocked: WebDAV sunucusundan gelen güvenli olmayan yönlendirme engellendi.
+          unsupportedDav: Sunucu geçerli bir WebDAV yanıtı döndürmedi. URL'yi kontrol edin.
+          glossaryMalformed: Uzak sözlük dosyası okunamadı. Hiçbir değişiklik yapılmadı.
+          network: WebDAV sunucusuna ulaşılamıyor. URL'yi ve ağı kontrol edin.
+          serverError: WebDAV sunucusu bir hata döndürdü. Lütfen daha sonra tekrar deneyin.
       manualSyncPage:
         title: "Manuel senkronizasyon"
-        description: "Ayarlarınızı ve sözlüklerinizi istediğiniz zaman Google Drive veya bir dosya üzerinden senkronize edin"
+        description: "Ayarlarınızı ve sözlüklerinizi istediğiniz zaman Google Drive, WebDAV veya bir dosya üzerinden senkronize edin"
       manualSync:
         title: "Yapılandırma dosyası senkronizasyonu"
         description: "Ayarlarınızı bir dosyaya dışa aktarın veya bir dosyadan içe aktarın, sözlükleriniz de birlikte gelir"
@@ -889,7 +947,7 @@ options:
         glossaryUndone: Sözlükleriniz içe aktarmadan önceki haline döndürüldü
         glossaryUndoUnavailable: Bu geri alma artık kullanılamıyor — sözlükleriniz o zamandan beri değişti.
         glossaryMalformed: O dosyadaki sözlükler okunamadı. Hiçbir şey değişmedi.
-        glossaryVersionTooNew: O dosyadaki sözlükleri Read Frog'un daha yeni bir sürümü yazmış. Önce uzantıyı güncelleyin.
+        glossaryVersionTooNew: O dosyadaki sözlükleri Read Yuri'un daha yeni bir sürümü yazmış. Önce uzantıyı güncelleyin.
         glossaryCapExceeded: "O dosyada $2 sınırından $1 fazla sözlük satırı var. Hiçbir şey değişmedi."
         exportOptions:
           title: Dışa aktarma seçeneklerini seçin
@@ -1546,8 +1604,8 @@ options:
         title: Kullanıcı deneyimi
         analytics:
           title: Kullanıcı deneyimini geliştirmemize yardımcı ol
-          tooltip: Açık olduğunda Read Frog, hataları yakalamak, özelliklerin güvenilir çalıştığını doğrulamak, performansı ve UX ayrıntılarını iyileştirmek ve sıradaki önceliklerimizi belirlemek için anonim kullanım sinyalleri gönderir.
-          description: Hataları bulmamıza, arayüzü iyileştirmemize ve daha fazlasına yardım ederek Read Frog'u geliştirin
+          tooltip: Açık olduğunda Read Yuri, hataları yakalamak, özelliklerin güvenilir çalıştığını doğrulamak, performansı ve UX ayrıntılarını iyileştirmek ve sıradaki önceliklerimizi belirlemek için anonim kullanım sinyalleri gönderir.
+          description: Hataları bulmamıza, arayüzü iyileştirmemize ve daha fazlasına yardım ederek Read Yuri'u geliştirin
     glossary:
       title: Terim sözlüğü
       pageDescription: Sizin için önemli olan sözcüklere sabit bir çeviri verin ve her listenin nerede geçerli olacağını seçin.
@@ -1634,7 +1692,7 @@ options:
       importModeMerge: Listeye ekle
       importModeReplace: Listeyi değiştir
       importEmpty: Bu dosyada terim bulunamadı.
-      importMissingHeader: "Bu dosya bir Read Frog sözlük dışa aktarımı değil. Şu sütunlar gerekli:"
+      importMissingHeader: "Bu dosya bir Read Yuri sözlük dışa aktarımı değil. Şu sütunlar gerekli:"
       importOverflow: "Bu içe aktarma limiti $1 terim aşacak. Hiçbir şey değiştirilmedi."
       importSuccess: "$1 yeni terim içe aktarıldı, $2 terim güncellendi."
       importSkipped: "$1 geçersiz satır ve $2 yinelenen terim atlandı."
@@ -1672,7 +1730,7 @@ options:
       loadError: Okuma seviyeleriniz yüklenemedi. Daha sonra tekrar deneyin.
   contextMenu:
     title: Bağlam Menüsü
-    pageDescription: Tarayıcının sağ tık menüsündeki Read Frog seçeneklerini yönetin.
+    pageDescription: Tarayıcının sağ tık menüsündeki Read Yuri seçeneklerini yönetin.
     demoImageAlt: Bağlam menüsü demosu
   translation:
     title: "Web Sayfaları"
@@ -1749,7 +1807,7 @@ options:
       description: Farklı türde Promptları özelleştirmek, çeviri sırasında Prompt türünü kendiniz ayarlamanıza olanak tanır. Prompt, kullanıcının LLM'ye gönderdiği metni temsil eder.
       managePrompts: Promptları yönet
       communityPrompts: Topluluktan prompt al veya paylaş
-      communityPromptsUrl: https://github.com/mengxi-ream/read-frog/discussions/821
+      communityPromptsUrl: https://github.com/mengxi-ream/read-yuri/discussions/821
       variableReference: Değişken başvurusu
       variableReferenceUrl: https://readfrog.app/tr/docs/page-translation/prompts/variables
       addPrompt: Prompt ekle
@@ -1892,7 +1950,7 @@ options:
       title: "Araç izinleri"
       description: "Yapay zekânın her aracı kullanmadan önce sana sorup sormayacağı. Notları düzenleyen veya silen araçlar varsayılan olarak her seferinde sorar."
       loading: "Araçlar yükleniyor…"
-      unreachable: "Şu anda Read Frog'a ulaşılamıyor, bu yüzden Notebase araçları listelenmedi."
+      unreachable: "Şu anda Read Yuri'a ulaşılamıyor, bu yüzden Notebase araçları listelenmedi."
       signedOut: "Notebase araçlarını da burada ayarlamak için giriş yap."
       defaultIs: "Varsayılan: $1"
       permission:
@@ -1914,13 +1972,13 @@ options:
       stopPreview: "$1 sesini durdur"
       previewFailed: "$1 sesi çalınamadı. Tekrar dene"
       readFrog:
-        title: Read Frog sesini kullan
-        description: Açıkken metni Read Frog, kapalıyken Microsoft Edge sesli okuma hizmeti okur.
+        title: Read Yuri sesini kullan
+        description: Açıkken metni Read Yuri, kapalıyken Microsoft Edge sesli okuma hizmeti okur.
       language:
         title: Dil sesi
-        description: Bir dil seçin, ardından o dili okuyacak sesi belirleyin. Sıfırlamak, Read Frog'un o dil için seçtiği sesi geri getirir.
+        description: Bir dil seçin, ardından o dili okuyacak sesi belirleyin. Sıfırlamak, Read Yuri'un o dil için seçtiği sesi geri getirir.
         reset: Sıfırla
-        previewSample: Read Frog'dan merhaba! Yüksek sesle okurken böyle ses çıkaracağım.
+        previewSample: Read Yuri'dan merhaba! Yüksek sesle okurken böyle ses çıkaracağım.
       fallback:
         title: Yedek ses
         description: Kendine ait bir ses atamadığınız diller bu sesle okunur.
@@ -2076,7 +2134,7 @@ options:
       title: "İpuçları"
       siteIntros:
         title: "Web sitelerinde özellik tanıtımı"
-        description: "ChatGPT, Claude ve makale, e-kitap ve sözlük sitelerinde bir kart, Read Frog'un orada neler yapabildiğini anlatır. Haftada en fazla bir tane."
+        description: "ChatGPT, Claude ve makale, e-kitap ve sözlük sitelerinde bir kart, Read Yuri'un orada neler yapabildiğini anlatır. Haftada en fazla bir tane."
     features:
       title: "Özellikler"
       customActions:
@@ -2096,7 +2154,7 @@ options:
         description: "Herhangi bir giriş alanında boşluk tuşuna hızlıca üç kez ya da belirlediğiniz kısayola basarak yazdıklarınızı çevirin"
       floatingButton:
         title: "Yüzen Buton"
-        description: "Read Frog özelliklerine hızlı erişim için web sayfalarında yüzen butonu görüntüle"
+        description: "Read Yuri özelliklerine hızlı erişim için web sayfalarında yüzen butonu görüntüle"
       selectionToolbar:
         title: "Seçim Araç Çubuğu"
         description: "Web sayfalarında metin seçtiğinizde araç çubuğunu göstererek hızlı çeviri, seslendirme ve AI eylemleri sunar"
@@ -2114,7 +2172,7 @@ options:
           description: "Seçili metni sesli okuyan seslendirme düğmesini araç çubuğunda göster"
       contextMenu:
         title: "Bağlam Menüsü"
-        description: "Tarayıcının sağ tık menüsündeki Read Frog seçenekleri"
+        description: "Tarayıcının sağ tık menüsündeki Read Yuri seçenekleri"
       translationHub:
         title: "Çeviri Merkezi"
         description: "Birden fazla çeviri modeliyle aynı anda metin çevirin"
@@ -2126,7 +2184,7 @@ options:
         description: "Sizin için önemli sözcükleri belirlediğiniz şekilde çevirir"
       fileTranslation:
         title: "Dosya çevirisi"
-        description: "Read Frog web sitesinde PDF çevirin ve e-kitap okuyun"
+        description: "Read Yuri web sitesinde PDF çevirin ve e-kitap okuyun"
       sidePanel:
         title: "Yan panel"
         description: "Sayfanın yanındaki panelde sohbet edin ve çeviri yapın"
@@ -2154,7 +2212,7 @@ options:
       later: "Şimdi değil"
       go: "Hediye et"
     album:
-      title: "Read Frog pul albümü"
+      title: "Read Yuri pul albümü"
       count: "$1 pul"
       stampValue: "1 ay"
       slot:
@@ -2177,7 +2235,7 @@ options:
       copied: "Kopyalandı"
     how:
       title: "Arkadaşların nasıl alır"
-      step1: "Gönderdiğin bağlantıyı açar ve Read Frog'a giriş yapar"
+      step1: "Gönderdiğin bağlantıyı açar ve Read Yuri'a giriş yapar"
       step2: "Bir kart ekleyip bir aylık ücretsiz Pro denemesini başlatır"
       step3: "Bitmeden iptal ederse ödemez; öderse sen 10 milyon token kazanırsın"
       eligibility: "Yalnızca hiç Pro ya da Ultra almamış hesaplar"
@@ -2190,7 +2248,7 @@ options:
   rateUs:
     title: Bizi Değerlendirin
   configMigration:
-    versionTooNew: İçe aktarılan yapılandırma sürümü daha yeni, lütfen Read Frog'u en son sürüme yükseltin
+    versionTooNew: İçe aktarılan yapılandırma sürümü daha yeni, lütfen Read Yuri'u en son sürüme yükseltin
     validationError: Yapılandırma doğrulaması başarısız
 side:
   sourceLang: Kaynak Dil
@@ -2239,8 +2297,8 @@ pageDiagnosis:
   framesNotIncluded: "Gömülü çerçevelerin içindeki metin burada yer almaz."
   hint: "Paragraflarını sayfada işaretlemek için bir nedene tıklayın."
   close: "Kapat"
-  unavailable: "Read Frog bu sayfada çalışamıyor"
-  refreshNeeded: "Read Frog'un bu sayfada çalışması için sayfayı yenileyin"
+  unavailable: "Read Yuri bu sayfada çalışamıyor"
+  refreshNeeded: "Read Yuri'un bu sayfada çalışması için sayfayı yenileyin"
   refresh: "Yenile"
   reasons:
     noProse: "Çevrilecek kelime yok"
@@ -2265,8 +2323,8 @@ annotation:
   failed: "Anlam alınamadı"
   remove: "Notu kaldır"
   askChat: "Sohbette sor"
-  chatWaiting: "Not eklediğiniz kelimeler hakkında sohbet etmek için Read Frog yan panelini açın."
-  chatWaitingShortcut: "Not eklediğiniz kelimeler hakkında sohbet etmek için Read Frog yan panelini açın veya $1 tuşlarına basın."
+  chatWaiting: "Not eklediğiniz kelimeler hakkında sohbet etmek için Read Yuri yan panelini açın."
+  chatWaitingShortcut: "Not eklediğiniz kelimeler hakkında sohbet etmek için Read Yuri yan panelini açın veya $1 tuşlarına basın."
   chatFailed: "Sohbet açılamadı. Tekrar deneyin."
 speak:
   readAloudIn: Sesli okuma dili
@@ -2280,9 +2338,9 @@ speak:
   failedToGenerateSpeech: Konuşma oluşturulamadı
   failedToPlaySound: Ses çalınamadı
   playbackBlocked: Safari yalnızca sayfaya tıkladıktan hemen sonra ses çalar. Lütfen yeniden deneyin.
-  useReadFrogVoice: Read Frog sesine geç
-  readFrogVoiceDailyLimit: Read Frog sesi için bugünkü sınıra ulaştınız. Daha sonra yeniden deneyin veya Metinden Konuşmaya ayarlarından kapatın.
-  readFrogVoiceUnavailable: Read Frog sesi şu anda kullanılamıyor. Yeniden deneyin veya Metinden Konuşmaya ayarlarından kapatın.
+  useReadFrogVoice: Read Yuri sesine geç
+  readFrogVoiceDailyLimit: Read Yuri sesi için bugünkü sınıra ulaştınız. Daha sonra yeniden deneyin veya Metinden Konuşmaya ayarlarından kapatın.
+  readFrogVoiceUnavailable: Read Yuri sesi şu anda kullanılamıyor. Yeniden deneyin veya Metinden Konuşmaya ayarlarından kapatın.
   noTextSelected: Metin seçilmedi
   openaiNotConfigured: OpenAI sağlayıcısı yapılandırılmadı veya etkinleştirilmedi
   openaiApiKeyNotConfigured: OpenAI API anahtarı yapılandırılmadı
@@ -2293,7 +2351,7 @@ pdfViewerButton:
   hide: "Bu sayfada gizle"
   openReader: "PDF okuyucuyu aç"
   openTranslation: "PDF çeviriyi aç"
-  readerHint: "Read Frog PDF okuyucuda metin seçerek çevirebilir, Sözlük'te arayabilir, Cümle Analizi yapabilir ya da sesli okutabilirsiniz."
+  readerHint: "Read Yuri PDF okuyucuda metin seçerek çevirebilir, Sözlük'te arayabilir, Cümle Analizi yapabilir ya da sesli okutabilirsiniz."
   translateHint: "PDF'nin tamamını çevirin. Formüller, tablolar ve şekiller yerinde kalır, orijinalin yanında."
   failed: "Bu PDF burada okunamadı. İndirip PDF okuyucuda açın."
   tooLarge: "Bu PDF 100 MB'tan büyük. İndirip PDF okuyucuda açın."
@@ -2316,7 +2374,7 @@ siteIntro:
     action: "PDF'yi çevir"
   ebook:
     title: "Bu kitabı iki dilde okuyun"
-    description: "EPUB'u Read Frog'da açın; her paragraf çevirisinin yanında."
+    description: "EPUB'u Read Yuri'da açın; her paragraf çevirisinin yanında."
     action: "Okuyucuyu aç"
   dictionary:
     title: "Baktığınız kelimeleri saklayın"
@@ -2362,8 +2420,8 @@ action:
   saveToNotebaseMissingNotebaseDescription: Eski Notebase artık yok veya bu hesapla açılamıyor. Yeni bir Notebase oluşturup kaydedin ya da Custom AI Actions içinde mevcut bir Notebase bağlayın.
   saveToNotebaseAccountUnavailableDescription: Giriş yapılan hesap aşağıdaki bağlı hesapla eşleşmiyor. Oluşturup kaydetmek önceki bağlantıyı ve alan eşlemelerini değiştirir. Custom AI Actions içinde mevcut bir Notebase de bağlayabilirsiniz.
   saveToNotebasePendingLogin: Kaydetmeyi tamamlamak için giriş yapın
-  saveToNotebasePendingLoginDescription: Giriş yaptıktan sonra Read Frog Notebase'i oluşturur ve bu sonucu otomatik olarak kaydeder.
-  saveToNotebasePendingConnectedLoginDescription: Girişten sonra Read Frog mümkünse bağlı Notebase'e kaydeder. Bu hesap onu kullanamazsa yeni bir Notebase oluşturup kaydeder.
+  saveToNotebasePendingLoginDescription: Giriş yaptıktan sonra Read Yuri Notebase'i oluşturur ve bu sonucu otomatik olarak kaydeder.
+  saveToNotebasePendingConnectedLoginDescription: Girişten sonra Read Yuri mümkünse bağlı Notebase'e kaydeder. Bu hesap onu kullanamazsa yeni bir Notebase oluşturup kaydeder.
   upgrade: Yükselt
   updatePayment: Ödemeyi güncelle
   buyAiCreditPack: "Yapay zekâ kredi paketi al"
@@ -2387,8 +2445,8 @@ action:
   followUpPlaceholder: Bir devam sorusu sorun
   followUpSend: Sohbette sor
   followUpBack: Geri
-  followUpWaiting: Sohbete gönderildi. Yanıtı görmek için Read Frog yan panelini açın.
-  followUpWaitingShortcut: "Sohbete gönderildi. Yanıtı görmek için Read Frog yan panelini açın veya $1 tuşlarına basın."
+  followUpWaiting: Sohbete gönderildi. Yanıtı görmek için Read Yuri yan panelini açın.
+  followUpWaitingShortcut: "Sohbete gönderildi. Yanıtı görmek için Read Yuri yan panelini açın veya $1 tuşlarına basın."
   followUpFailed: Sorunuz sohbete gönderilemedi. Tekrar deneyin.
 noteEdit:
   edit: Kaydetmeden önce düzenle
@@ -2472,7 +2530,7 @@ subtitles:
     downloadTranslatedComplete: Çevrilmiş altyazılar indirildi
     downloadSource: Kaynak altyazıları indir
   state:
-    loading: Read Frog altyazılar yükleniyor
+    loading: Read Yuri altyazılar yükleniyor
     translating: Çevriliyor…
     error: Bir hata oluştu
   errors:
@@ -2617,8 +2675,8 @@ difficultWords:
   scanTooltip: Muhtemelen bilmediğiniz kelimeleri sürekli vurgular
   clearTooltip: Vurguları kaldırır ve durur
   translationOnlyUnavailable: Sayfada orijinal metin bırakmayan "Yalnızca çeviri" modunda kullanılamaz
-  unavailableHere: Read Frog bu sayfada açık değil
-  unavailableHereHint: Sayfa Read Frog yüklenmeden veya güncellenmeden önce açıldıysa yenileyip tekrar deneyin.
+  unavailableHere: Read Yuri bu sayfada açık değil
+  unavailableHereHint: Sayfa Read Yuri yüklenmeden veya güncellenmeden önce açıldıysa yenileyip tekrar deneyin.
   known: Biliyorum
   knownDescription: Bilinen olarak işaretle. Ne bu sayfada ne de diğerlerinde bir daha vurgulanmaz.
   markKnown: Bu kelimeyi biliyorum
@@ -2665,11 +2723,11 @@ connectedApps:
     goConnect: "Bağla"
     goEnable: "Aç"
     changeDefault: "Varsayılan hedefi değiştir"
-  maimemoNotepadBrief: "Read Frog'dan kaydedilen kelimeler"
+  maimemoNotepadBrief: "Read Yuri'dan kaydedilen kelimeler"
   maimemoNotepadCreated: "Maimemo'da “$1” listesi oluşturuldu"
   maimemoNotepadLimit: "Maimemo hesabınızda daha fazla liste oluşturmaya izin vermiyor. Var olan bir listeyi seçin."
   anki:
-    modelName: "Read Frog · $1"
+    modelName: "Read Yuri · $1"
     originField: "Kaynak"
   toast:
     notSaved: "Kaydedilmedi."
@@ -2695,7 +2753,7 @@ connectedApps:
       notConnected: "Anki bağlı değil"
       notConnectedDescription: "Kaydedilmedi. Önce ayarlardan Anki'yi bağlayın."
       badKeyDescription: "Kaydedilmedi. AnkiConnect API anahtarı yanlış."
-      permissionDeniedDescription: "Kaydedilmedi. Anki, Read Frog'un bağlanmasına izin vermedi."
+      permissionDeniedDescription: "Kaydedilmedi. Anki, Read Yuri'un bağlanmasına izin vermedi."
       addonOutdatedDescription: "Kaydedilmedi. AnkiConnect güncel değil. Güncelleyip yeniden deneyin."
       modelMissingDescription: "Kaydedilmedi. Anki'de “$1” not türü yok."
       modelFieldMissingDescription: "Kaydedilmedi. “$1” not türünde “$2” alanı yok."
@@ -2713,7 +2771,7 @@ connectedApps:
       notConnected: "Maimemo bağlı değil"
       notConnectedDescription: "Kaydedilmedi. Maimemo'yu ayarlardan yeniden bağlayın."
       rejected: "Maimemo bu kelimeyi kabul etmedi"
-      forbidden: "Maimemo, Read Frog'un isteğini reddetti"
+      forbidden: "Maimemo, Read Yuri'un isteğini reddetti"
       emptyFieldDescription: "“$1” boş."
       rejectedMessage: "Kaydedilmedi. Maimemo'nun yanıtı: $1"
       unknownWord: "Maimemo sözlüğünde “$1” yok"
@@ -2743,7 +2801,7 @@ connectedApps:
       stepOpen: "Bu bilgisayarda Anki'yi açın"
       stepInstall: "Araçlar → Eklentiler → Eklenti Al, AnkiConnect'i kurmak için $1 kodunu girin"
       stepRestart: "Anki'yi yeniden başlatın ve açık bırakın"
-      permissionDenied: "Anki, Read Frog'un bağlanmasına izin vermedi. AnkiConnect ayarlarından izin verip yeniden deneyin."
+      permissionDenied: "Anki, Read Yuri'un bağlanmasına izin vermedi. AnkiConnect ayarlarından izin verip yeniden deneyin."
       outdated: "AnkiConnect güncel değil. Anki'de Araçlar → Eklentiler'den güncellemeleri denetleyip yeniden deneyin"
       refused: "AnkiConnect'in yanıtı: $1. AnkiConnect'i güncelleyip yeniden deneyin"
       badKey: "AnkiConnect bir API anahtarı istiyor"
@@ -2770,9 +2828,9 @@ connectedApps:
       skipUndecidedOne: "Bu alanı kaydetme"
       skipUndecidedMany: "Bunların hiçbirini kaydetme"
     maimemo:
-      connectHelp: "Maimemo'nun izin sayfasını yeni sekmede açar: orada Read Frog'a izin verin, sonra buraya dönün. Bağlantı Read Frog hesabınıza aittir; oturum açtığınız her tarayıcıda çalışır."
-      needsAccount: "Maimemo'yu bağlamak için Read Frog'a giriş yapmanız gerekir. Bağla'ya tıklayınca önce giriş yaparsınız."
-      disconnectEverywhere: "Read Frog'un Maimemo erişimi, bu hesapla oturum açılmış tüm tarayıcılarda geri alınır."
+      connectHelp: "Maimemo'nun izin sayfasını yeni sekmede açar: orada Read Yuri'a izin verin, sonra buraya dönün. Bağlantı Read Yuri hesabınıza aittir; oturum açtığınız her tarayıcıda çalışır."
+      needsAccount: "Maimemo'yu bağlamak için Read Yuri'a giriş yapmanız gerekir. Bağla'ya tıklayınca önce giriş yaparsınız."
+      disconnectEverywhere: "Read Yuri'un Maimemo erişimi, bu hesapla oturum açılmış tüm tarayıcılarda geri alınır."
       disconnectFailed: "Maimemo bağlantısı kesilemedi. Biraz sonra yeniden deneyin."
       actionsTitle: "Maimemo'ya kaydedebilen eylemler"
       actionsHint: "Maimemo yalnızca kelimenin kendisini saklar; diğer alanlar kaydedilmez."
@@ -2799,7 +2857,7 @@ connectedApps:
       createNoteType: "Yeni: “$1”"
       offline: "Anki'ye ulaşılamıyor. Başka bir deste veya not türü seçmek için Anki'yi açın."
       fieldsHint: "Her alan Anki'de kendi alanını alır: ön yüzde ilki, arka yüzde diğerleri görünür. Alanları tek tek eşlemek için kendi not türünüzü seçin."
-      undecidedHint: "Bu alanlar henüz not türünde yok. Read Frog, Anki'deki bir not türünü asla değiştirmez: alanlarını değiştirmek, Anki'nin bir sonraki eşitlemede tüm koleksiyonu yüklemesine yol açar."
+      undecidedHint: "Bu alanlar henüz not türünde yok. Read Yuri, Anki'deki bir not türünü asla değiştirmez: alanlarını değiştirmek, Anki'nin bir sonraki eşitlemede tüm koleksiyonu yüklemesine yol açar."
       mappingAction: "Eylem alanı"
       mappingAnki: "Anki'de kaydedildiği alan"
       skip: "Kaydetme"

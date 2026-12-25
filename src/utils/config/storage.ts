@@ -4,7 +4,6 @@ import type { ConfigMeta, ConfigValueAndMeta } from "@/types/config/meta"
 import { storage } from "#imports"
 import { configSchema } from "@/types/config/config"
 import { addBackup, isInBackups } from "@/utils/backup/storage"
-import { changesCloudSyncedParts } from "@/utils/config-sync/synced-parts"
 import { EXTENSION_VERSION } from "@/utils/constants/app"
 import { getItemWithMeta, setItemWithMeta } from "@/utils/item-with-meta"
 import { createLogger } from "@/utils/logging/logger"
@@ -154,15 +153,12 @@ export async function setLocalConfig(
   if (!parsedConfig.success) {
     throw new Error("Config is invalid")
   }
-  const stored = options.repairsKept ? null : await backUpStoredConfigIfRepaired("setLocalConfig")
-  const changesSyncedParts =
-    !options.ownWrite &&
-    stored !== null &&
-    changesCloudSyncedParts(stored.config, parsedConfig.data)
+  if (!options.repairsKept) {
+    await backUpStoredConfigIfRepaired("setLocalConfig")
+  }
   const writtenAt = Date.now()
   const meta = {
     lastModifiedAt: writtenAt,
-    ...(changesSyncedParts && { syncedPartsModifiedAt: writtenAt, syncedPartsFromDrive: false }),
   }
   if (options.ownWrite) {
     // Moves nothing that dates a change: the meta goes in a write of its own,

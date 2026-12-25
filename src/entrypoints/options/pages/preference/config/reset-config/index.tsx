@@ -14,10 +14,9 @@ import {
 } from "@/components/ui/base-ui/alert-dialog"
 import { Button } from "@/components/ui/base-ui/button"
 import { writeConfigAtom } from "@/utils/atoms/config"
-import { backUpConfig } from "@/utils/config-sync/browser-storage"
-import { clearProviderKeys } from "@/utils/config-sync/synced-parts"
-import { useConfigSyncActive } from "@/utils/config-sync/use-config-sync"
+import { addBackup } from "@/utils/backup/storage"
 import { readStoredConfig } from "@/utils/config/storage"
+import { EXTENSION_VERSION } from "@/utils/constants/app"
 import { buildFreshDefaultConfig } from "@/utils/constants/config"
 import { i18n } from "@/utils/i18n"
 import { ConfigItem } from "../../../../components/config-item"
@@ -25,18 +24,11 @@ import { ConfigItem } from "../../../../components/config-item"
 export function ResetConfigItem() {
   const [open, setOpen] = useState(false)
   const setConfig = useSetAtom(writeConfigAtom)
-  const syncActive = useConfigSyncActive()
+
   async function resetToDefaultConfig() {
-    // What was there goes into the backups first.
     const stored = await readStoredConfig()
-    if (stored) await backUpConfig(stored.config)
-    // The API keys and headers go too, as a value Google Drive sync takes to
-    // the user's other browsers: left out, they would come back from there.
-    const defaults = stored
-      ? clearProviderKeys(buildFreshDefaultConfig(), stored.config)
-      : buildFreshDefaultConfig()
-    // A change like any other, which cloud sync sends to the other devices.
-    await setConfig(defaults)
+    if (stored) await addBackup(stored.config, EXTENSION_VERSION)
+    await setConfig(buildFreshDefaultConfig())
     setOpen(false)
   }
 
@@ -58,7 +50,6 @@ export function ResetConfigItem() {
             </AlertDialogTitle>
             <AlertDialogDescription>
               {i18n.t("options.preference.config.reset.dialog.description")}
-              {syncActive && <> {i18n.t("options.preference.config.reset.dialog.syncNote")}</>}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

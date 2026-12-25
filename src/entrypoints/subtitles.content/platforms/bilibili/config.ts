@@ -1,5 +1,4 @@
 import type { PlatformConfig } from "@/entrypoints/subtitles.content/platforms"
-import type { AiSubtitlesContext } from "@/utils/subtitles/ai/request-ai-subtitles"
 import {
   BILIBILI_CONTROL_BUTTON_HEIGHT,
   BILIBILI_CONTROLS_BAR_SELECTOR,
@@ -9,30 +8,9 @@ import {
   BILIBILI_VIDEO_AREA_SELECTOR,
   DEFAULT_CONTROLS_HEIGHT,
 } from "@/utils/constants/subtitles"
-import { resolveAiSubtitlesContext } from "@/utils/subtitles/ai/ai-subtitles-context"
-import { bilibiliSubtitlesNeedLogin } from "@/utils/subtitles/fetchers/bilibili"
-import { requestBilibiliPlayingPart } from "@/utils/subtitles/fetchers/bilibili/playing-part"
 import { getBilibiliPartId } from "@/utils/subtitles/video-id"
 
 const BILIBILI_VIDEO_SELECTOR = `${BILIBILI_VIDEO_AREA_SELECTOR} video`
-
-// Sent under its BV page, even from an av link: the server keys a part by its cid.
-async function createBilibiliAiSubtitlesContext(): Promise<AiSubtitlesContext | null> {
-  const partId = getBilibiliPartId()
-  const part = partId ? await requestBilibiliPlayingPart(partId) : null
-  return part
-    ? resolveAiSubtitlesContext({
-        url: `https://www.bilibili.com/video/${part.bvid}/?p=${part.p}`,
-        mediaId: String(part.cid),
-        video: document.querySelector<HTMLVideoElement>(BILIBILI_VIDEO_SELECTOR),
-      })
-    : null
-}
-
-async function canOfferBilibiliAiSubtitles(): Promise<boolean> {
-  const partId = getBilibiliPartId()
-  return !partId || !(await bilibiliSubtitlesNeedLogin(partId))
-}
 
 export function getBilibiliConfig(): PlatformConfig {
   return {
@@ -55,7 +33,5 @@ export function getBilibiliConfig(): PlatformConfig {
     },
     translateButtonHeight: BILIBILI_CONTROL_BUTTON_HEIGHT,
     getVideoId: getBilibiliPartId,
-    createAiSubtitlesContext: createBilibiliAiSubtitlesContext,
-    canOfferAiSubtitles: canOfferBilibiliAiSubtitles,
   }
 }

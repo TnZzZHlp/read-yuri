@@ -3,10 +3,10 @@ import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { redactSecrets } from "@/utils/logging/sanitize"
 import { getObjectWithoutAPIKeys, hasAPIKey } from "../api"
 
-// The AnkiConnect key is how the reader's own Anki lets Read Frog in: it syncs
+// The AnkiConnect key is how the reader's own Anki lets Read Yuri in: it syncs
 // and stays in an export "without API keys", which drops only AI provider
 // keys. Diagnostics still hide it. Maimemo's connection is kept with the
-// reader's Read Frog account, so no config holds it.
+// reader's Read Yuri account, so no config holds it.
 const config = {
   ...DEFAULT_CONFIG,
   providersConfig: [],

@@ -7,10 +7,10 @@ export default defineContentScript({
   world: "MAIN",
   runAt: "document_start",
   main() {
-    if ((window as any).__READ_FROG_NETFLIX_INTERCEPTOR_INJECTED__) {
+    if ((window as any).__READ_YURI_NETFLIX_INTERCEPTOR_INJECTED__) {
       return
     }
-    ;(window as any).__READ_FROG_NETFLIX_INTERCEPTOR_INJECTED__ = true
+    ;(window as any).__READ_YURI_NETFLIX_INTERCEPTOR_INJECTED__ = true
 
     setupTtmlCapture()
     listenForSubtitlesRequests()

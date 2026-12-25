@@ -189,11 +189,11 @@ function readingToolCallOf(part: ChatUIMessage["parts"][number]): ReadingToolCal
 }
 
 /**
- * Whether a page is on Read Frog's own site. Its pages show the user's notes,
+ * Whether a page is on Read Yuri's own site. Its pages show the user's notes,
  * which the model may have written itself with the notebook tools, in this
  * conversation or an earlier one.
  */
-function isReadFrogPage(url: string): boolean {
+function isReadYuriPage(url: string): boolean {
   try {
     return env.WXT_OFFICIAL_SITE_ORIGINS.includes(new URL(url).origin)
   } catch {
@@ -212,7 +212,7 @@ function isReadFrogPage(url: string): boolean {
  * that does say its input back whole, in double quotes, where every reading
  * of an address stops.
  *
- * Nor what read_page reads on Read Frog's own site, which shows the notes the
+ * Nor what read_page reads on Read Yuri's own site, which shows the notes the
  * model wrote: such a note could hold an address it made up. read_page reads
  * the page of the user's latest message, and nothing when it came without one.
  */
@@ -237,7 +237,7 @@ export function seenWebAddresses(messages: readonly ChatUIMessage[]): Set<string
         continue
       }
       const call = readingToolCallOf(part)
-      if (!call || (call.name === "read_page" && page !== null && isReadFrogPage(page))) continue
+      if (!call || (call.name === "read_page" && page !== null && isReadYuriPage(page))) continue
       const asked = new Set(
         stringsIn(call.input)
           .flatMap((string) => [string, JSON.stringify(string)])

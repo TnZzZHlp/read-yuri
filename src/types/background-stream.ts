@@ -1,39 +1,14 @@
-import type { HostedAiFeature } from "@read-frog/api-contract"
-import type {
-  AISDKReasoning,
-  BuiltInAiProviderId,
-  HostedAiReasoning,
-  LLMProviderConfig,
-} from "@read-frog/providers"
+import type { AISDKReasoning, LLMProviderConfig } from "@read-frog/providers"
 import type { JSONValue, StreamTextOnErrorCallback } from "ai"
 import type { Browser } from "#imports"
 import type { AnalyticsFailureReason } from "@/types/analytics"
 import type { SelectionToolbarCustomActionOutputType } from "@/types/config/selection-toolbar"
 import type { ErrorAction } from "@/utils/error-action"
-import type { BuiltInAiPromptDiagnostics } from "@/utils/hosted-ai/diagnostics"
 import type { NoteSuggestionEnvelope } from "@/utils/note-suggestion/types"
 import type { PromptInstructions } from "@/utils/prompts/instructions"
 
 interface BaseBackgroundStreamSerializablePayload {
   providerId: string
-  /**
-   * Built-in AI only: the reasoning level a provider ref resolved together with
-   * the cache identity this request's output is filed under, so the entry holds
-   * what that level wrote. Null asks for none. Left out by a request no cache
-   * keeps, for which the background asks for the level picked for the
-   * request's use on the model (`builtInAiReasoningUse`), else the use's
-   * default.
-   */
-  builtInAiReasoning?: HostedAiReasoning | null
-  /**
-   * Built-in AI only: the use whose level a request without `builtInAiReasoning`
-   * runs at (`HostedAiReasoningUse`): an AI action's id, or the Translation
-   * Hub's own use. Left out, the request's feature.
-   */
-  builtInAiReasoningUse?: string
-  /** Built-in AI only: what the prompt was made of, for the request's ledger row. */
-  builtInAiDiagnostics?: BuiltInAiPromptDiagnostics
-  /** Hosted billing idempotency key. Ignored by local/BYOK providers. */
   requestId?: string
   /** Blocks get Claude cache breakpoints on a BYOK request; see `InstructionBlocks`. */
   instructions?: PromptInstructions
@@ -50,42 +25,19 @@ interface BaseBackgroundStreamSerializablePayload {
   providerOptions?: Record<string, Record<string, JSONValue>>
 }
 
-/** The hosted features that stream plain text through the `stream-text` port. */
-export type HostedAiTextStreamFeature = Extract<
-  HostedAiFeature,
+export type HostedAiTextStreamRoute =
   | "pageTranslation"
   | "selectionTranslation"
   | "videoSubtitles"
   | "inputTranslation"
   | "languageDetection"
->
+  | "videoSubtitlesSegmentation"
 
-/**
- * Which hosted text route to call — normally one per feature, but video
- * subtitles has two: line/summary translation and segmentation, which is a
- * separate route because it carries a much larger output budget (and so a
- * larger credit reservation) than a subtitle line should ever reserve.
- *
- * So this is a superset of `HostedAiTextStreamFeature`: the server still bills
- * both subtitle routes against the single `videoSubtitles` feature.
- */
-export type HostedAiTextStreamRoute = HostedAiTextStreamFeature | "videoSubtitlesSegmentation"
-
-export type BackgroundStreamTextSerializablePayload = BaseBackgroundStreamSerializablePayload &
-  (
-    | {
-        providerKind: "local"
-        /** Model and generation settings captured with the caller's cache identity. */
-        providerConfig?: LLMProviderConfig
-        hostedFeature?: never
-      }
-    | {
-        providerKind: "system"
-        providerId: BuiltInAiProviderId
-        providerConfig?: never
-        hostedFeature: HostedAiTextStreamRoute
-      }
-  )
+export type BackgroundStreamTextSerializablePayload = BaseBackgroundStreamSerializablePayload & {
+  providerKind: "local"
+  /** Model and generation settings captured with the caller's cache identity. */
+  providerConfig?: LLMProviderConfig
+}
 
 export interface BackgroundStructuredObjectOutputField {
   name: string
@@ -136,12 +88,8 @@ export interface BackgroundStreamResponseMap {
 
 export interface StreamPortErrorPayload {
   message: string
-  /** What the user can do about it, when the background knows. */
   action?: ErrorAction
-  /** Classified where the original error still exists, for failure analytics. */
   reason?: AnalyticsFailureReason
-  /** A failed Built-in AI call's id on the server, for the user to quote in a report. */
-  builtInAiRequestId?: string
 }
 
 export type StreamPortResponse<T = string> =

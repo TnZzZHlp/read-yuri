@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { browser } from "#imports"
 import { getReviewUrl } from "../utils"
 
-const CHROME_LISTING = "https://chromewebstore.google.com/detail/read-frog-translate-learn/"
-const EDGE_LISTING = "https://microsoftedge.microsoft.com/addons/detail/read-frog-translate-l/"
-const AMO_LISTING = "https://addons.mozilla.org/firefox/addon/read-frog-open-ai-translator/"
+const CHROME_LISTING = "https://chromewebstore.google.com/detail/read-yuri-translate-learn/"
+const EDGE_LISTING = "https://microsoftedge.microsoft.com/addons/detail/read-yuri-translate-l/"
+const AMO_LISTING = "https://addons.mozilla.org/firefox/addon/read-yuri-open-ai-translator/"
 
 const testRuntimeId = browser.runtime.id
 

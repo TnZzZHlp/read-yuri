@@ -1,25 +1,39 @@
 import { ALL_PROVIDER_TYPES, PROVIDER_INFO } from "@read-frog/providers"
 import { describe, expect, it } from "vitest"
-import { PROVIDER_ITEMS } from "../providers"
+import {
+  AI_API_PROTOCOL_INFO,
+  AI_API_PROTOCOL_TYPES,
+  getDefaultProviderDescription,
+  getProviderItemName,
+  PROVIDER_ITEMS,
+} from "../providers"
 
 describe("provider items", () => {
-  it("adds a logo to every provider's shared info", () => {
+  it("adds a logo to every provider's shared info without sponsor metadata", () => {
     for (const provider of ALL_PROVIDER_TYPES) {
       const info = PROVIDER_INFO[provider]
       expect(PROVIDER_ITEMS[provider]).toEqual(
         expect.objectContaining({
           ...info,
-          sponsor: provider === "jalapenocloud" ? undefined : info.sponsor,
+          sponsor: undefined,
           logo: expect.any(Function),
         }),
       )
     }
   })
 
-  it("shows Jalapeno Cloud like any provider, and IF API as the sponsor", () => {
-    expect(PROVIDER_ITEMS.jalapenocloud.sponsor).toBeUndefined()
-    expect(PROVIDER_ITEMS.ifapi.sponsor).toEqual(PROVIDER_INFO.ifapi.sponsor)
-    expect(PROVIDER_ITEMS.ifapi.sponsor?.sponsoring).toBe(true)
+  it("exposes only protocol-level AI API interfaces without vendor descriptions", () => {
+    expect(AI_API_PROTOCOL_TYPES).toEqual([
+      "openai-compatible",
+      "open-responses",
+      "anthropic",
+      "google",
+      "ollama",
+    ])
+    for (const protocol of AI_API_PROTOCOL_TYPES) {
+      expect(getProviderItemName(protocol)).toBe(AI_API_PROTOCOL_INFO[protocol].name)
+      expect(getDefaultProviderDescription(protocol)).toBeUndefined()
+    }
   })
 
   it("uses the original custom provider SVG shape for both custom protocols", () => {

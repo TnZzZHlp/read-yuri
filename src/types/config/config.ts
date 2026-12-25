@@ -20,7 +20,6 @@ import { MIN_SIDE_CONTENT_WIDTH } from "@/utils/constants/side"
 import { DEFAULT_TRANSLATION_HUB_SHORTCUT_KEY } from "@/utils/constants/translation-hub"
 import { normalizeSelectionToolbarLists } from "@/utils/selection-toolbar-order"
 import { betaExperienceSchema } from "./beta-experience"
-import { builtInAiConfigSchema } from "./built-in-ai"
 import { connectedAppsSchema } from "./connected-apps"
 import { floatingButtonSchema } from "./floating-button"
 import { glossaryConfigSchema } from "./glossary"
@@ -156,7 +155,7 @@ const fileTranslationSchema = z
   })
   .default({ enabled: true })
 
-// Cards on certain websites that say what Read Frog can do there. `.default()` lets a config
+// Cards on certain websites that say what Read Yuri can do there. `.default()` lets a config
 // stored before v137 parse in UI contexts that load ahead of the background migration.
 const siteIntrosSchema = z
   .object({
@@ -331,7 +330,6 @@ export const configSchema = z.object({
   theme: themeModeSchema.default(DEFAULT_THEME_MODE),
   translationHub: translationHubSchema,
   glossary: glossaryConfigSchema,
-  builtInAi: builtInAiConfigSchema,
   difficultWords: difficultWordsSchema,
   pdf: pdfSchema,
   fileTranslation: fileTranslationSchema,

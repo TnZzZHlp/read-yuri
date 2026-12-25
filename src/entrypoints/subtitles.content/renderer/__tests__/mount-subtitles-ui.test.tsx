@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type { SubtitlesProvidersAdapter } from "../../adapter/subtitles-providers-adapter"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { READ_FROG_SUBTITLES_UI_HOST_ID } from "@/utils/constants/subtitles"
+import { READ_YURI_SUBTITLES_UI_HOST_ID } from "@/utils/constants/subtitles"
 import { mountSubtitlesUI, unmountSubtitlesUI } from "../mount-subtitles-ui"
 
 vi.mock("../../ui/subtitles-container", () => ({ SubtitlesContainer: () => null }))
@@ -30,7 +30,7 @@ function mount(playerId: string) {
 }
 
 function hosts() {
-  return document.querySelectorAll(`#${READ_FROG_SUBTITLES_UI_HOST_ID}`)
+  return document.querySelectorAll(`#${READ_YURI_SUBTITLES_UI_HOST_ID}`)
 }
 
 describe("mountSubtitlesUI", () => {
@@ -42,7 +42,7 @@ describe("mountSubtitlesUI", () => {
   it("replaces a host left in the player by a dead instance of the script", async () => {
     const player = addPlayer("player")
     const staleHost = document.createElement("div")
-    staleHost.id = READ_FROG_SUBTITLES_UI_HOST_ID
+    staleHost.id = READ_YURI_SUBTITLES_UI_HOST_ID
     const staleCleanup = vi.fn<() => void>()
     ;(staleHost as any).__reactShadowContainerCleanup = staleCleanup
     player.appendChild(staleHost)

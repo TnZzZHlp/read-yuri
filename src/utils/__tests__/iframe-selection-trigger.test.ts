@@ -4,7 +4,7 @@ import {
   DEFERRED_SELECTION_OPEN_EVENT,
   SELECTION_TOOLBAR_READY_EVENT,
 } from "../constants/selection"
-import { isReadFrogEbookSection } from "../ebook-section"
+import { isReadYuriEbookSection } from "../ebook-section"
 import { registerIframeSelectionTrigger } from "../iframe-selection-trigger"
 
 describe("iframe selection trigger", () => {
@@ -26,12 +26,12 @@ describe("iframe selection trigger", () => {
     gesture({ type: "mouseup", isTrusted: true, clientX: 80, clientY: 120 } as MouseEvent)
   }
   function ready() {
-    window.__READ_FROG_SELECTION_TOOLBAR_READY__ = true
+    window.__READ_YURI_SELECTION_TOOLBAR_READY__ = true
     window.dispatchEvent(new CustomEvent(SELECTION_TOOLBAR_READY_EVENT))
   }
 
   beforeEach(() => {
-    delete window.__READ_FROG_SELECTION_TOOLBAR_READY__
+    delete window.__READ_YURI_SELECTION_TOOLBAR_READY__
     select("First selection")
     open = vi.fn<(event: Event) => void>()
     window.addEventListener(DEFERRED_SELECTION_OPEN_EVENT, open)
@@ -49,7 +49,7 @@ describe("iframe selection trigger", () => {
   afterEach(() => {
     cleanup()
     window.removeEventListener(DEFERRED_SELECTION_OPEN_EVENT, open)
-    delete window.__READ_FROG_SELECTION_TOOLBAR_READY__
+    delete window.__READ_YURI_SELECTION_TOOLBAR_READY__
   })
 
   it("does no work at startup or on page-generated mouse events", () => {
@@ -111,13 +111,13 @@ describe("iframe selection trigger", () => {
   })
 })
 
-describe("isReadFrogEbookSection", () => {
+describe("isReadYuriEbookSection", () => {
   afterEach(() => {
-    document.documentElement.removeAttribute("data-read-frog-ebook-section")
+    document.documentElement.removeAttribute("data-read-yuri-ebook-section")
   })
   it("recognises a section document the readfrog.app reader marked", () => {
-    expect(isReadFrogEbookSection(document)).toBe(false)
+    expect(isReadYuriEbookSection(document)).toBe(false)
     document.documentElement.setAttribute("data-read-frog-ebook-section", "")
-    expect(isReadFrogEbookSection(document)).toBe(true)
+    expect(isReadYuriEbookSection(document)).toBe(true)
   })
 })

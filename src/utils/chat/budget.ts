@@ -1,11 +1,5 @@
-import type { HostedAiChatStepLimits } from "@read-frog/api-contract"
 import type { ModelMessage } from "ai"
 import type { ChatImageFamily } from "./images"
-import {
-  HOSTED_AI_CHAT_STEP_LIMITS,
-  HOSTED_AI_CHAT_STEP_MAX_LIMITS,
-  hostedAiChatJsonValues,
-} from "@read-frog/api-contract"
 import {
   base64Length,
   CHAT_IMAGE_MAX_EDGE,
@@ -14,6 +8,74 @@ import {
   readWebpSize,
 } from "./images"
 import { estimateTokens } from "./tokens"
+
+interface HostedAiChatStepLimits {
+  messages: number
+  chars: number
+  providerOptionsChars: number
+  jsonBytes: number
+  jsonValues: number
+  imageBytes: number
+}
+
+const HOSTED_AI_CHAT_STEP_MAX_LIMITS: HostedAiChatStepLimits = {
+  messages: 2000,
+  chars: 600000,
+  providerOptionsChars: 320000,
+  jsonBytes: 2097152,
+  jsonValues: 65536,
+  imageBytes: 4194304,
+}
+
+const HOSTED_AI_CHAT_STEP_LIMITS: Record<"free" | "pro" | "ultra", HostedAiChatStepLimits> = {
+  free: {
+    messages: 200,
+    chars: 96000,
+    providerOptionsChars: 64000,
+    jsonBytes: 512000,
+    jsonValues: 16384,
+    imageBytes: 4194304,
+  },
+  pro: HOSTED_AI_CHAT_STEP_MAX_LIMITS,
+  ultra: HOSTED_AI_CHAT_STEP_MAX_LIMITS,
+}
+
+const NUMBER_KEY = /^(?:0|[1-9]\d*)$/
+const SHARED_SHAPE_MAX_KEYS = 32
+function isDouble(value: unknown): boolean {
+  return typeof value === "number" && !Number.isInteger(value)
+}
+
+function hostedAiChatJsonValues(value: unknown): number {
+  let count = 0
+  const shapes = new Set<string>()
+  const left: unknown[] = [value]
+  while (left.length > 0) {
+    const next = left.pop()
+    if (typeof next !== "object" || next === null) {
+      count += 1
+      continue
+    }
+    count += 2
+    if (Array.isArray(next)) {
+      for (const inside of next) left.push(inside)
+      continue
+    }
+    const entries = Object.entries(next)
+    let sharesShape = false
+    if (entries.length <= SHARED_SHAPE_MAX_KEYS) {
+      const shape = JSON.stringify(entries.map(([key, inside]) => (isDouble(inside) ? [key] : key)))
+      sharesShape = shapes.has(shape)
+      shapes.add(shape)
+    }
+    for (const [key, inside] of entries) {
+      if (NUMBER_KEY.test(key)) count += 6
+      else if (!sharesShape) count += 2
+      left.push(inside)
+    }
+  }
+  return count
+}
 
 /** How much of a conversation a model step would carry, in every unit something limits. */
 export interface ContextSize {

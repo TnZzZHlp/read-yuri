@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-// Apps outside Read Frog an AI action's result can be saved to, in place of
+// Apps outside Read Yuri an AI action's result can be saved to, in place of
 // the Notebase: one destination per save. Every call to them is made by the
 // background (src/entrypoints/background/connected-apps.ts).
 
@@ -56,9 +56,9 @@ export const actionAnkiSettingsSchema = z.object({
   enabled: z.boolean(),
   deckName: z.string().trim().min(1),
   modelName: z.string().trim().min(1),
-  // Present when Read Frog makes this note type, with these fields in this
+  // Present when Read Yuri makes this note type, with these fields in this
   // order, on the first save that finds Anki without it. Left out when the
-  // reader picked a note type of their own. Read Frog never changes a note
+  // reader picked a note type of their own. Read Yuri never changes a note
   // type that exists: in Anki, changing its fields forces a full one-way sync.
   createdModelFields: z.array(z.string().trim().min(1)).min(1).optional(),
   mappings: z.array(ankiFieldMappingSchema),
@@ -83,7 +83,7 @@ export const actionMaimemoSettingsSchema = z.object({
   wordFieldId: z.string().nonempty().optional(),
 })
 
-// Maimemo has nothing here: its connection is kept with the reader's Read Frog
+// Maimemo has nothing here: its connection is kept with the reader's Read Yuri
 // account, on the server (utils/connected-apps/maimemo/connection.ts).
 // `.default()` lets a config stored before v159 parse in UI contexts that load
 // ahead of the background migration.

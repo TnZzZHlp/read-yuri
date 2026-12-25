@@ -8,26 +8,19 @@ import type { MatchedTerm } from "@/utils/glossary/types"
 import type { PromptResolver } from "@/utils/host/translate/api/ai"
 import type { BatchFormat } from "@/utils/prompts/batch-format"
 import type { SerializableProviderRef } from "@/utils/providers/provider-ref"
-import { LANGUAGE_ENGLISH_NAMES } from "@read-frog/definitions"
 import { isLLMProviderConfig } from "@read-frog/providers"
 import { storage } from "#imports"
 import { putBatchRequestRecord } from "@/utils/batch-request-record"
 import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG } from "@/utils/constants/config"
 import { BATCH_TIMEOUT_PER_CHAR_MS, MAX_BATCH_EXTRA_TIMEOUT_MS } from "@/utils/constants/translate"
-import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { Sha256Hex } from "@/utils/hash"
 import { executeTranslate } from "@/utils/host/translate/execute-translate"
-import { getTranslationDiagnostics } from "@/utils/hosted-ai/diagnostics"
-import { withBuiltInAiRequestId } from "@/utils/hosted-ai/request-id"
-import { logFirstBuiltInAiRetry } from "@/utils/hosted-ai/retry-log"
-import { requireHostedFeature } from "@/utils/hosted-ai/routing"
 import { createLogger } from "@/utils/logging/logger"
 import { getSubtitlesTranslatePrompt, SUBTITLE_BATCH_FORMAT } from "@/utils/prompts/subtitles"
 import { getTranslatePrompt, PAGE_BATCH_FORMAT } from "@/utils/prompts/translate"
 import { BatchQueue } from "@/utils/request/batch-queue"
 import { CancelledScopeRegistry, isTranslationCancelledError } from "@/utils/request/cancellation"
-import { RequestQueue, RequestQueueTimeoutError } from "@/utils/request/request-queue"
-import { runStreamTextInBackground } from "./background-stream"
+import { RequestQueue } from "@/utils/request/request-queue"
 import { ensureInitializedConfig } from "./config"
 
 const log = createLogger("background/translation-queues")
@@ -44,39 +37,23 @@ type QueuedTranslationRouting =
 export function getQueuedTranslationRouting(
   request: ProviderRequestRouting,
 ): QueuedTranslationRouting {
-  if (request.providerRef.kind === "local" && request.hostedFeature === undefined) {
-    return { provider: request.providerRef }
-  }
-  return {
-    provider: request.providerRef,
-    hostedFeature: requireHostedFeature(request.hostedFeature),
-  }
+  return { provider: request.providerRef }
 }
 
 function isSerializedPageProvider(
   provider: QueuedTranslationProvider,
 ): provider is SerializableProviderRef {
-  return "kind" in provider && (provider.kind === "local" || provider.kind === "system")
+  return "kind" in provider && provider.kind === "local"
 }
 
 export function getLocalProviderConfig(provider: QueuedTranslationProvider): ProviderConfig | null {
   if (!isSerializedPageProvider(provider)) return provider
-  return provider.kind === "local" ? provider.config : null
+  return provider.config
 }
 
-/**
- * The provider part of a batch key. A batch goes out as one request, sent with
- * its first item's provider, so two items share one only when that request is
- * right for both: the same provider and, for a Built-in AI model, the same
- * reasoning level, which each request carries on its own.
- */
 function getQueuedProviderBatchKey(provider: QueuedTranslationProvider): string {
   const local = getLocalProviderConfig(provider)
-  if (local) {
-    return local.id
-  }
-  const system = provider as Extract<SerializableProviderRef, { kind: "system" }>
-  return `${system.providerId}:${system.reasoning ?? ""}`
+  return local ? local.id : ""
 }
 
 async function executeQueuedTranslation<TContext>(
@@ -86,62 +63,19 @@ async function executeQueuedTranslation<TContext>(
   promptResolver: PromptResolver<TContext>,
   options: {
     isBatch?: boolean
-    /** How many paragraphs or cues `text` joins; 1 when it is not a batch. */
     batchSize?: number
     context?: TContext
     textFormat?: import("@/types/config/translate").TranslationTextFormat
     preserveLineBreaks?: boolean
     signal?: AbortSignal
-    hostedRequestId?: string
     glossaryTerms?: readonly MatchedTerm[]
   } = {},
 ): Promise<string> {
-  const { provider, hostedFeature } = routing
-  const local = getLocalProviderConfig(provider)
-  if (local) {
-    return executeTranslate(text, langConfig, local, promptResolver, options)
+  const local = getLocalProviderConfig(routing.provider)
+  if (!local) {
+    throw new Error("No local translation provider configured")
   }
-
-  const system = provider as Extract<SerializableProviderRef, { kind: "system" }>
-  if (!options.hostedRequestId) {
-    throw new Error("Hosted page translation requires a stable requestId")
-  }
-  const route = requireHostedFeature(hostedFeature)
-  const targetLangName = LANGUAGE_ENGLISH_NAMES[langConfig.targetCode]
-  const { systemPromptBlocks, prompt, diagnostics } = await promptResolver(targetLangName, text, {
-    isBatch: options.isBatch,
-    context: options.context,
-    glossaryTerms: options.glossaryTerms,
-  })
-  const result = await runStreamTextInBackground(
-    {
-      providerKind: "system",
-      providerId: system.providerId,
-      builtInAiReasoning: system.reasoning,
-      builtInAiDiagnostics: getTranslationDiagnostics(route, diagnostics, options.batchSize ?? 1),
-      requestId: options.hostedRequestId,
-      hostedFeature: route,
-      instructions: systemPromptBlocks,
-      prompt,
-    },
-    { signal: options.signal },
-  )
-  return result.output.trim()
-}
-
-/**
- * Rethrows a queued Built-in AI request's timeout tagged with the id its attempts shared.
- * The call tags its own failures; a timeout is the one the queue raises for the request
- * itself. Nothing else is tagged here: an error the queue fails its whole backlog with is
- * one object handed to every task, raised by whichever provider's task failed, so it is
- * not this request's to name.
- */
-function rethrowWithHostedRequestId(hostedRequestId: string | undefined) {
-  return (error: unknown): never => {
-    throw hostedRequestId !== undefined && error instanceof RequestQueueTimeoutError
-      ? withBuiltInAiRequestId(error, hostedRequestId)
-      : error
-  }
+  return executeTranslate(text, langConfig, local, promptResolver, options)
 }
 
 /**
@@ -254,7 +188,6 @@ export async function executeBatchTranslation<TContext>(
   promptResolver: PromptResolver<TContext>,
   batchFormat: BatchFormat,
   signal?: AbortSignal,
-  hostedRequestId?: string,
 ): Promise<string[]> {
   const { langConfig, context } = dataList[0]!
   const batchText = batchFormat.join(dataList.map((d) => d.text))
@@ -268,7 +201,6 @@ export async function executeBatchTranslation<TContext>(
       batchSize: dataList.length,
       context,
       signal,
-      hostedRequestId,
       glossaryTerms: mergeBatchGlossaryTerms(dataList),
     },
   )
@@ -377,11 +309,6 @@ async function createTranslationQueues<TContext>(config: TranslationQueueSetupCo
     isScopeCancelled,
     executeBatch: async (dataList, meta) => {
       const { provider } = dataList[0]!
-      // Stable for this RequestQueue task: automatic retries must reuse the
-      // idempotency key because the first hosted response may have been lost.
-      // A BatchQueue retry/fallback invokes this adapter again and gets a new
-      // key for that new real model call.
-      const hostedRequestId = getLocalProviderConfig(provider) ? undefined : getRandomUUID()
       const hash = Sha256Hex(...dataList.map((d) => d.hash))
       const earliestScheduleAt = Math.min(...dataList.map((d) => d.scheduleAt))
       const totalCharacters = dataList.reduce((sum, d) => sum + d.text.length, 0)
@@ -394,28 +321,15 @@ async function createTranslationQueues<TContext>(config: TranslationQueueSetupCo
             providerConfig: localProvider,
           })
         }
-        // Homogeneous per batch: hostedFeature is part of the batch key.
-        return await executeBatchTranslation(
-          dataList,
-          promptResolver,
-          batchFormat,
-          signal,
-          hostedRequestId,
-        )
+        return await executeBatchTranslation(dataList, promptResolver, batchFormat, signal)
       }
 
-      return requestQueue
-        .enqueue(batchThunk, earliestScheduleAt, hash, meta.scopes, {
-          extraTimeoutMs: getBatchExtraTimeoutMs(totalCharacters),
-          onRetry: logFirstBuiltInAiRetry(queueLog, hostedRequestId),
-        })
-        .catch(rethrowWithHostedRequestId(hostedRequestId))
+      return requestQueue.enqueue(batchThunk, earliestScheduleAt, hash, meta.scopes, {
+        extraTimeoutMs: getBatchExtraTimeoutMs(totalCharacters),
+      })
     },
     executeIndividual: async (data) => {
       const { text, langConfig, provider, hash, scheduleAt, context, scope, glossaryTerms } = data
-      // This individual fallback is its own model call, but any automatic
-      // retries of its RequestQueue thunk reuse the same idempotency key.
-      const hostedRequestId = getLocalProviderConfig(provider) ? undefined : getRandomUUID()
       const thunk = async (signal?: AbortSignal) => {
         const localProvider = getLocalProviderConfig(provider)
         if (localProvider) {
@@ -424,20 +338,10 @@ async function createTranslationQueues<TContext>(config: TranslationQueueSetupCo
         return executeQueuedTranslation(text, langConfig, data, promptResolver, {
           context,
           signal,
-          hostedRequestId,
-          // The sender's own terms, NOT the batch union: this is one item again.
-          // Dropping them here would let a batch that fell back translate
-          // without the glossary and then cache that result under a hash taken
-          // over a prompt that HAD the terms in it — a mismatch that outlives
-          // the failure by a week.
           glossaryTerms,
         })
       }
-      return requestQueue
-        .enqueue(thunk, scheduleAt, hash, scope ? [scope] : undefined, {
-          onRetry: logFirstBuiltInAiRetry(queueLog, hostedRequestId),
-        })
-        .catch(rethrowWithHostedRequestId(hostedRequestId))
+      return requestQueue.enqueue(thunk, scheduleAt, hash, scope ? [scope] : undefined)
     },
     onError: (error, context) => {
       // Turning page translation off cancels its batches on purpose: no failure to keep.

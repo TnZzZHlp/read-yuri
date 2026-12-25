@@ -124,10 +124,10 @@ export function PagePreviewFrame({ children, className }: PagePreviewFrameProps)
     if (!body) return
 
     const doc = body.ownerDocument
-    let style = doc.getElementById("read-frog-preview-base")
+    let style = doc.getElementById("read-yuri-preview-base")
     if (!style) {
       style = doc.createElement("style")
-      style.id = "read-frog-preview-base"
+      style.id = "read-yuri-preview-base"
       doc.head.prepend(style)
     }
     style.textContent = buildFrameCSS(theme)

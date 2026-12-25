@@ -73,7 +73,7 @@ function AutoStartRow() {
 
   return (
     <SwitchRow
-      id="read-frog-subtitles-auto-start"
+      id="read-yuri-subtitles-auto-start"
       label={i18n.t("subtitles.autoStartOnPlatform", [SUBTITLES_PLATFORM_NAMES[platform]])}
       checked={config.platforms[platform] === "auto"}
       onCheckedChange={(checked) => {
@@ -159,7 +159,7 @@ export function SettingsView({ onNavigate }: { onNavigate: NavigateToSubpage }) 
 
         {displayMode !== "originalOnly" && (
           <SwitchRow
-            id="read-frog-subtitles-blur-translation"
+            id="read-yuri-subtitles-blur-translation"
             label={i18n.t("options.videoSubtitles.style.blurTranslation")}
             checked={blurTranslation}
             onCheckedChange={(checked) => updateStyle({ blurTranslation: checked })}

@@ -13,6 +13,7 @@ import {
   getBuiltInAiProviderId,
   MICROSOFT_TRANSLATE_PROVIDER_ID,
 } from "@read-frog/providers"
+import { DEFAULT_BUILT_IN_AI_PROVIDER_ID } from "@read-frog/providers"
 import { DEFAULT_ANKI_CONNECT_URL } from "@/types/config/connected-apps"
 import { FLOATING_BUTTON_TOOL_IDS } from "@/types/config/floating-button"
 import {
@@ -20,7 +21,6 @@ import {
   buildImproveWritingActionLayout,
   buildSentenceAnalysisActionLayout,
 } from "@/utils/layout-host/slots"
-import { DEFAULT_BUILT_IN_AI_PROVIDER_ID } from "@/utils/providers/provider-registry"
 import {
   BUILT_IN_ACTION_DEFAULT_SHORTCUTS,
   BUILT_IN_ACTION_IDS,
@@ -381,7 +381,6 @@ export const DEFAULT_CONFIG: Config = {
     noteSuggestion: false,
   },
   glossary: { ...DEFAULT_GLOSSARY_CONFIG },
-  builtInAi: { models: {} },
   difficultWords: {
     enabled: true,
     shortcut: DEFAULT_DIFFICULT_WORDS_SHORTCUT_KEY,

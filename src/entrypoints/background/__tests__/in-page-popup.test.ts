@@ -83,28 +83,15 @@ describe("the popup in a page", () => {
 
   it("asks the top frame of the popup's own tab what the popup can't ask it in Firefox and Safari", async () => {
     const { ask } = setup()
-    vi.mocked(sendMessage).mockResolvedValue({ enabled: true, count: 12 })
 
-    await expect(ask("getOwnTabDifficultWordsState", { tab, frameId: 4 })).resolves.toEqual({
-      enabled: true,
-      count: 12,
-    })
-    expect(sendMessage).toHaveBeenLastCalledWith("getDifficultWordsState", undefined, {
-      tabId: 7,
-      frameId: 0,
-    })
-    await ask("setOwnTabDifficultWordsEnabled", { tab, frameId: 4 }, { enabled: false })
-    expect(sendMessage).toHaveBeenLastCalledWith(
-      "setDifficultWordsEnabled",
-      { enabled: false },
-      { tabId: 7, frameId: 0 },
-    )
     await ask("toggleOwnTabPageTranslationDiagnostics", { tab, frameId: 4 })
     expect(sendMessage).toHaveBeenLastCalledWith("togglePageTranslationDiagnostics", undefined, {
       tabId: 7,
       frameId: 0,
     })
 
-    expect(() => ask("getOwnTabDifficultWordsState", {})).toThrow("The popup's tab is unknown")
+    expect(() => ask("toggleOwnTabPageTranslationDiagnostics", {})).toThrow(
+      "The popup's tab is unknown",
+    )
   })
 })

@@ -17,7 +17,7 @@ import { toastManager } from "@/components/ui/base-ui/toast"
 import { useExportConfig } from "@/hooks/use-export-config"
 import { configSchema } from "@/types/config/config"
 import { configAtom } from "@/utils/atoms/config"
-import { resetConfigForReinstall } from "@/utils/config-sync/reinstall-reset"
+import { setLocalConfig } from "@/utils/config/storage"
 import { buildFreshDefaultConfig, CONFIG_SCHEMA_VERSION } from "@/utils/constants/config"
 import { i18n } from "@/utils/i18n"
 import { Alert, AlertDescription, AlertTitle } from "../ui/base-ui/alert"
@@ -40,10 +40,8 @@ export function RecoveryFallback({ error, onRecovered }: RecoveryFallbackProps) 
   const handleResetConfig = async () => {
     setIsResetting(true)
     try {
-      // As a reinstall: this browser only, with a backup first. Cloud sync
-      // connects again later and deletes nothing in the cloud for it.
       const defaults = configSchema.parse(buildFreshDefaultConfig())
-      await resetConfigForReinstall(defaults)
+      await setLocalConfig(defaults)
       // The page renders again at once: with the defaults, not with the
       // config that failed, which its storage watcher has not replaced yet.
       setConfig(defaults)

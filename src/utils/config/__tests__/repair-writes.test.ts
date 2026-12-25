@@ -8,7 +8,6 @@ import { configSchema } from "@/types/config/config"
 import { writeConfigAtom } from "@/utils/atoms/config"
 import { getAllBackupsWithMetadata } from "@/utils/backup/storage"
 import { buildAllBetaFeaturesConfig } from "@/utils/beta-features"
-import { createBrowserConfigSyncStorage } from "@/utils/config-sync/browser-storage"
 import { CONFIG_SCHEMA_VERSION, DEFAULT_CONFIG } from "@/utils/constants/config"
 import { getBuiltInDictionaryAction } from "@/utils/custom-actions"
 import { initializeConfig } from "../init"
@@ -146,25 +145,6 @@ describe("writing over a stored config that needs repairs keeps it in the backup
     expect(await backups()).toMatchObject([
       { schemaVersion: CONFIG_SCHEMA_VERSION, config: broken },
     ])
-  })
-
-  it("the sync's landing, before the check it makes right before writing", async () => {
-    const broken = brokenUserConfig()
-    await store(broken)
-    const syncStorage = createBrowserConfigSyncStorage()
-
-    await syncStorage.keepRepairedConfig()
-    expect(await backups()).toMatchObject([{ config: broken }])
-
-    // Nothing is read between the check and the write.
-    const reads = vi.spyOn(fakeBrowser.storage.local, "get")
-    const writes = vi.spyOn(fakeBrowser.storage.local, "set")
-    const next = { ...repairedUserConfig(), uiLanguage: "ja" as const }
-    await syncStorage.writeConfig(next)
-    const firstWrite = Math.min(...writes.mock.invocationCallOrder)
-    expect(reads.mock.invocationCallOrder.filter((order) => order < firstWrite)).toEqual([])
-    expect(await stored()).toEqual(next)
-    expect(await backups()).toHaveLength(1)
   })
 
   it("backs up nothing when the stored config is valid", async () => {

@@ -115,7 +115,7 @@ export function leaveOutLargeToolResults(
 ): ModelMessage[] {
   // A result inside an answer came from a provider's own tool, which the
   // provider reads back only in its own JSON shape (Anthropic drops any other
-  // with a warning). Only the results of Read Frog's tools are cleared.
+  // with a warning). Only the results of Read Yuri's tools are cleared.
   return mapToolResults(messages, ({ role, output }) =>
     role === "tool" ? leaveOutIfLarge(output, maxTokens) : undefined,
   )

@@ -8,10 +8,10 @@ import { deepQueryTopLevelSelector } from "../find"
 import { walkAndLabelElement, walkAndLabelElementChunked } from "../traversal"
 
 const WALK_ATTRIBUTES = [
-  "data-read-frog-walked",
-  "data-read-frog-paragraph",
-  "data-read-frog-block-node",
-  "data-read-frog-inline-node",
+  "data-read-yuri-walked",
+  "data-read-yuri-paragraph",
+  "data-read-yuri-block-node",
+  "data-read-yuri-inline-node",
 ] as const
 
 function config(): Config {
@@ -76,7 +76,7 @@ function snapshotLabels(root: HTMLElement, walkId: string): string[] {
       const value = element.getAttribute(attribute)
       if (value === null) return `${attribute}=∅`
       // Normalize walk ids so runs with different ids compare equal.
-      return attribute === "data-read-frog-walked"
+      return attribute === "data-read-yuri-walked"
         ? `${attribute}=${value === walkId ? "SET" : "OTHER"}`
         : `${attribute}=${value}`
     }).join(" ")
@@ -111,13 +111,13 @@ describe("walkAndLabelElementChunked parity", () => {
       snapshotLabels(syncHost, "sync-walk"),
     )
     for (const host of [syncHost, chunkedHost]) {
-      expect(host.querySelector(".style-block-only")).toHaveAttribute("data-read-frog-inline-node")
+      expect(host.querySelector(".style-block-only")).toHaveAttribute("data-read-yuri-inline-node")
       expect(host.querySelector(".style-block-only")).not.toHaveAttribute(
-        "data-read-frog-block-node",
+        "data-read-yuri-block-node",
       )
-      expect(host.querySelector(".style-inline-only")).toHaveAttribute("data-read-frog-block-node")
+      expect(host.querySelector(".style-inline-only")).toHaveAttribute("data-read-yuri-block-node")
       expect(host.querySelector(".style-inline-only")).not.toHaveAttribute(
-        "data-read-frog-inline-node",
+        "data-read-yuri-inline-node",
       )
     }
 
@@ -163,16 +163,16 @@ describe("walkAndLabelElementChunked parity", () => {
 
     expect(result).toBeNull()
 
-    const walked = host.querySelectorAll('[data-read-frog-walked="aborted-walk"]').length
+    const walked = host.querySelectorAll('[data-read-yuri-walked="aborted-walk"]').length
     const total = host.querySelectorAll("*").length
     // A prefix was labeled, the rest was never touched, and no element got a
     // paragraph/block/inline label without the walked marker.
     expect(walked).toBeGreaterThan(0)
     expect(walked).toBeLessThan(total)
     for (const labeled of host.querySelectorAll(
-      "[data-read-frog-paragraph], [data-read-frog-block-node], [data-read-frog-inline-node]",
+      "[data-read-yuri-paragraph], [data-read-yuri-block-node], [data-read-yuri-inline-node]",
     )) {
-      expect(labeled.getAttribute("data-read-frog-walked")).toBe("aborted-walk")
+      expect(labeled.getAttribute("data-read-yuri-walked")).toBe("aborted-walk")
     }
 
     host.remove()
@@ -195,7 +195,7 @@ describe("walkAndLabelElementChunked parity", () => {
       isInlineBlockCard: false,
     })
     expect(reported).toEqual([host])
-    expect(host.hasAttribute("data-read-frog-walked")).toBe(false)
+    expect(host.hasAttribute("data-read-yuri-walked")).toBe(false)
 
     host.remove()
   })

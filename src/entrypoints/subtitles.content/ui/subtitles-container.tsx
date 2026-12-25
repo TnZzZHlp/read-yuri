@@ -8,13 +8,11 @@ import {
 } from "@/utils/subtitles/toast"
 import { subtitlesDisplayAtom, subtitlesShowContentAtom, subtitlesShowStateAtom } from "../atoms"
 import { WordLookupCard } from "../learning/word-lookup-card"
-import { NoSubtitlesPrompt } from "./no-subtitles-prompt"
 import { StateMessage } from "./state-message"
 import { SubtitlesSettingsPanel } from "./subtitles-settings-panel"
 import { isMenuInControls } from "./subtitles-settings-panel/menu-placement"
 import { useSubtitlesUI } from "./subtitles-ui-context"
 import { SubtitlesView } from "./subtitles-view"
-import { useAiSubtitlesWaitMessage } from "./use-ai-subtitles-wait-message"
 import { useSubtitlesCustomCSS } from "./use-subtitles-custom-css"
 
 export function SubtitlesContainer() {
@@ -23,7 +21,6 @@ export function SubtitlesContainer() {
   const showContent = useAtomValue(subtitlesShowContentAtom)
   const { embedded } = useSubtitlesUI()
   const menuInControls = isMenuInControls(embedded)
-  const aiWaitMessage = useAiSubtitlesWaitMessage(showState === "loading")
   // Portals into this host rather than the docked toast host, which hangs off
   // document.body: this one lives inside the player, so an anchored toast can
   // reach its trigger and survives the player going fullscreen.
@@ -37,15 +34,7 @@ export function SubtitlesContainer() {
         {isVisible && (
           <>
             <SubtitlesView showContent={showContent} />
-            {showState === "error" && stateData?.offersAiSubtitles ? (
-              <NoSubtitlesPrompt />
-            ) : (
-              <StateMessage
-                state={showState}
-                message={aiWaitMessage ?? stateData?.message}
-                requestId={stateData?.requestId}
-              />
-            )}
+            <StateMessage state={showState} message={stateData?.message} />
           </>
         )}
       </div>

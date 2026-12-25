@@ -5,13 +5,11 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { atom, createStore, Provider } from "jotai"
 import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest"
 import { configAtom, configFieldsAtomMap } from "@/utils/atoms/config"
-import { difficultWordsTab } from "@/utils/difficult-words/tab-state"
 import { sendMessage } from "@/utils/message"
 import FloatingButton from ".."
 
 const toastAddMock = vi.fn<(...args: any[]) => any>()
 const toastCloseMock = vi.fn<(...args: any[]) => any>()
-const signedInMock = vi.hoisted(() => ({ data: false }))
 
 vi.mock("#imports", () => ({
   browser: {
@@ -38,7 +36,7 @@ vi.mock("@/utils/atoms/config", async () => {
       clickAction: "panel",
       disabledFloatingButtonPatterns: [],
       locked: false,
-      order: ["sidePanel", "difficultWords", "translate"],
+      order: ["sidePanel", "translate"],
       unpinned: [],
     },
   })
@@ -56,15 +54,9 @@ vi.mock("@/utils/atoms/config", async () => {
       floatingButton: floatingButtonAtom,
       sideContent: atom({ width: 360 }),
       uiLanguage: atom("en"),
-      difficultWords: atom({ enabled: true, lookupActionId: "default-dictionary" }),
     },
   }
 })
-
-vi.mock("@/utils/difficult-words/tab-state", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/utils/difficult-words/tab-state")>()),
-  useDifficultWordsSignedIn: () => ({ data: signedInMock.data }),
-}))
 
 vi.mock("../../../atoms", () => ({
   enablePageTranslationAtom: atom({ enabled: false }),
@@ -130,8 +122,6 @@ beforeAll(() => {
 afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
-  signedInMock.data = false
-  difficultWordsTab.update({ enabled: false, count: 0 })
   vi.mocked(sendMessage).mockReset()
   for (const port of popupFrameParts.ports) port.close()
   popupFrameParts.frames.length = 0
@@ -354,23 +344,6 @@ describe("floatingButton controls", () => {
       )
     },
   )
-
-  it("leaves the difficult-words button out for a signed-out reader", () => {
-    signedInMock.data = false
-    renderFloatingButton()
-
-    expect(screen.queryByRole("button", { name: "difficultWords.scanTooltip" })).toBeNull()
-  })
-
-  it("keeps the way to clear the marks once the reader is signed out", () => {
-    signedInMock.data = false
-    const setEnabled = vi.spyOn(difficultWordsTab, "setEnabled")
-    renderFloatingButton()
-    act(() => difficultWordsTab.update({ enabled: true, count: 7 }))
-
-    fireEvent.click(screen.getByRole("button", { name: "difficultWords.clearCount" }))
-    expect(setEnabled).toHaveBeenCalledWith(false, "floating_button")
-  })
 
   it("says page translation is off, with a way to its switch, when a click is set to translate the page", () => {
     vi.useFakeTimers()
@@ -610,16 +583,12 @@ describe("toolkit", () => {
     return event.defaultPrevented
   }
 
-  const DEFAULT_ORDER = ["sidePanel", "difficultWords", "translate"]
+  const DEFAULT_ORDER = ["sidePanel", "translate"]
 
   it("cancels a keyboard reorder on Escape and keeps the panel open", async () => {
-    signedInMock.data = true
     const { store } = renderFloatingButton({ clickAction: "translate" }, { sidePanelOn: true })
     const panel = openToolkit()
-    const grip = await startKeyboardDrag(
-      panel,
-      "options.floatingButton.toolkit.tools.difficultWords",
-    )
+    const grip = await startKeyboardDrag(panel, "options.floatingButton.toolkit.tools.sidePanel")
     fireEvent.keyDown(grip, { code: "Escape", key: "Escape" })
 
     expect(screen.getByRole("dialog", { name: TOOLKIT })).toBeInTheDocument()
@@ -631,13 +600,9 @@ describe("toolkit", () => {
   })
 
   it("does not run a tool clicked during a keyboard reorder, and closes once it ends", async () => {
-    signedInMock.data = true
     renderFloatingButton({ clickAction: "panel" }, { sidePanelOn: true })
     const panel = openToolkit()
-    const grip = await startKeyboardDrag(
-      panel,
-      "options.floatingButton.toolkit.tools.difficultWords",
-    )
+    const grip = await startKeyboardDrag(panel, "options.floatingButton.toolkit.tools.translate")
 
     fireEvent.click(within(panel).getByText("options.floatingButton.toolkit.tools.translate"))
     expect(actionMessages()).toEqual([])
@@ -649,12 +614,12 @@ describe("toolkit", () => {
   })
 
   it("still closes and runs tools after a flick of a row's grip", async () => {
-    signedInMock.data = true
     const { store } = renderFloatingButton({ clickAction: "panel" }, { sidePanelOn: true })
     const panel = openToolkit()
-    const grip = within(
-      rowOf(panel, "options.floatingButton.toolkit.tools.difficultWords"),
-    ).getByRole("button", { name: "action.dragToReorder" })
+    const grip = within(rowOf(panel, "options.floatingButton.toolkit.tools.translate")).getByRole(
+      "button",
+      { name: "action.dragToReorder" },
+    )
     const pointer = { pointerId: 1, pointerType: "mouse", button: 0, isPrimary: true, clientX: 100 }
     fireEvent.pointerDown(grip, { ...pointer, clientY: 100 })
     // The move and the release reach the page before React renders the drag.
@@ -676,13 +641,12 @@ describe("toolkit", () => {
   })
 
   it("ends a keyboard reorder when a drag of the frog takes the panel away", async () => {
-    signedInMock.data = true
     const { store } = renderFloatingButton(
       { clickAction: "translate", side: "right", position: 0.5 },
       { sidePanelOn: true },
     )
     const panel = openToolkit()
-    await startKeyboardDrag(panel, "options.floatingButton.toolkit.tools.difficultWords")
+    await startKeyboardDrag(panel, "options.floatingButton.toolkit.tools.sidePanel")
 
     const frog = getMainButton()
     const pointer = { pointerId: 1, pointerType: "mouse", button: 0, clientY: 400 }
@@ -705,7 +669,7 @@ describe("the gear's popup", () => {
   const SETTINGS = "options.floatingButton.tooltips.settings"
 
   const gear = () => screen.getByRole("button", { name: SETTINGS })
-  const popupFrames = () => document.querySelectorAll("read-frog-popup")
+  const popupFrames = () => document.querySelectorAll("read-yuri-popup")
 
   function answerTokens(...tokens: string[]) {
     vi.mocked(sendMessage).mockImplementation(async (type: string) =>

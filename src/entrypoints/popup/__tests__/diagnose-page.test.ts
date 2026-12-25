@@ -57,7 +57,7 @@ describe("diagnoseCurrentPage", () => {
     expect(mocks.toastAdd).not.toHaveBeenCalled()
   })
 
-  it("offers a refresh where Read Frog can run but nothing on the page answered", async () => {
+  it("offers a refresh where Read Yuri can run but nothing on the page answered", async () => {
     mocks.sendMessage.mockRejectedValue(NO_RECEIVER)
 
     await diagnoseCurrentPage()
@@ -79,7 +79,7 @@ describe("diagnoseCurrentPage", () => {
     await vi.waitFor(() => expect(closeSpy).toHaveBeenCalledOnce())
   })
 
-  it("says Read Frog can't run where the browser keeps extensions out", async () => {
+  it("says Read Yuri can't run where the browser keeps extensions out", async () => {
     mocks.sendMessage.mockRejectedValue(NO_RECEIVER)
     vi.mocked(browser.scripting.executeScript).mockRejectedValue(
       new Error("The extensions gallery cannot be scripted."),
@@ -93,7 +93,7 @@ describe("diagnoseCurrentPage", () => {
     })
   })
 
-  it("says Read Frog can't run on a site the user turned it off for", async () => {
+  it("says Read Yuri can't run on a site the user turned it off for", async () => {
     mocks.sendMessage.mockRejectedValue(NO_RECEIVER)
     mocks.getLocalConfig.mockResolvedValue(blacklisting("x.com"))
 
@@ -106,7 +106,7 @@ describe("diagnoseCurrentPage", () => {
     })
   })
 
-  it("says Read Frog can't run when there is no tab to diagnose", async () => {
+  it("says Read Yuri can't run when there is no tab to diagnose", async () => {
     vi.mocked(browser.tabs.query).mockResolvedValue([] as any)
 
     await diagnoseCurrentPage()

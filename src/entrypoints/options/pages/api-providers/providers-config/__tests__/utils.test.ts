@@ -4,11 +4,11 @@ import { describe, expect, it, vi } from "vitest"
 import { initI18n } from "@/utils/i18n"
 import { addProvider, duplicateProvider } from "../utils"
 
-type AlibabaProviderConfig = Extract<APIProviderConfig, { provider: "alibaba" }>
+type AnthropicProviderConfig = Extract<APIProviderConfig, { provider: "anthropic" }>
 type OpenAICompatibleProviderConfig = Extract<APIProviderConfig, { provider: "openai-compatible" }>
 
 describe("api provider utils", () => {
-  it("adds the OpenAI-compatible provider with its localized default description", async () => {
+  it("adds the OpenAI-compatible protocol provider with custom model mode and empty baseURL", async () => {
     await initI18n("en")
     let updatedProviders: Config["providersConfig"] | undefined
     const setProvidersConfig = vi.fn<(...args: any[]) => any>(async (config) => {
@@ -20,13 +20,17 @@ describe("api provider utils", () => {
     expect(updatedProviders?.[0]).toEqual(
       expect.objectContaining({
         provider: "openai-compatible",
-        name: "options.apiProviders.providers.name.customChatComplete",
-        description: "options.apiProviders.providers.description.openaiCompatible",
+        name: "OpenAI Chat Completions",
+        baseURL: "",
+        model: expect.objectContaining({
+          isCustomModel: true,
+          customModel: null,
+        }),
       }),
     )
   })
 
-  it("adds Custom Responses without changing an existing custom provider name", async () => {
+  it("adds OpenAI Responses without changing an existing custom provider name", async () => {
     await initI18n("en")
     const existingProvider: OpenAICompatibleProviderConfig = {
       id: "legacy-custom-provider",
@@ -51,34 +55,38 @@ describe("api provider utils", () => {
     expect(updatedProviders?.[1]).toEqual(
       expect.objectContaining({
         provider: "open-responses",
-        name: "options.apiProviders.providers.name.customResponses",
-        url: "https://api.example.com/v1/responses",
+        name: "OpenAI Responses",
+        url: "",
+        model: expect.objectContaining({
+          isCustomModel: true,
+          customModel: null,
+        }),
       }),
     )
   })
 
   it("duplicates an existing provider config with a fresh id and unique name", async () => {
-    const sourceProvider: AlibabaProviderConfig = {
-      id: "alibaba-original",
-      name: "Alibaba Cloud",
+    const sourceProvider: AnthropicProviderConfig = {
+      id: "anthropic-original",
+      name: "Anthropic Messages",
       description: "shared credentials",
       enabled: true,
-      provider: "alibaba",
+      provider: "anthropic",
       apiKey: "[REDACTED]",
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://api.anthropic.com/v1",
       temperature: 0.3,
-      providerOptions: { extraBody: { enable_thinking: false } },
+      providerOptions: { extraBody: { thinking: false } },
       headers: { "x-test": "enabled" },
       model: {
-        model: "qwen3.8-max",
+        model: "claude-sonnet-4-6",
         isCustomModel: true,
-        customModel: "qwen3.8-max",
+        customModel: "claude-sonnet-4-5",
       },
     }
-    const existingCopy: AlibabaProviderConfig = {
+    const existingCopy: AnthropicProviderConfig = {
       ...sourceProvider,
-      id: "alibaba-copy",
-      name: "Alibaba Cloud 1",
+      id: "anthropic-copy",
+      name: "Anthropic Messages 1",
     }
     const providersConfig = [sourceProvider, existingCopy] as Config["providersConfig"]
     let updatedProviders: Config["providersConfig"] | undefined
@@ -100,11 +108,11 @@ describe("api provider utils", () => {
     expect(setProvidersConfig).toHaveBeenCalledOnce()
     expect(updatedProviders).toHaveLength(3)
 
-    const duplicatedProvider = updatedProviders?.[2] as AlibabaProviderConfig
+    const duplicatedProvider = updatedProviders?.[2] as AnthropicProviderConfig
     expect(duplicatedProvider).toEqual({
       ...sourceProvider,
       id: newProviderId,
-      name: "Alibaba Cloud 2",
+      name: "Anthropic Messages 2",
     })
     expect(duplicatedProvider).not.toBe(sourceProvider)
     expect(duplicatedProvider.model).not.toBe(sourceProvider.model)

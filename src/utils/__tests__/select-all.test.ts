@@ -73,9 +73,9 @@ describe("protectSelectAllShadowRoot", () => {
   it.each([
     ["the toolbar's listener runs first", false],
     ["the floating button's listener runs first", true],
-  ])("selects the page without any Read Frog UI when %s", (_, floatingButtonFirst) => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  ])("selects the page without any Read Yuri UI when %s", (_, floatingButtonFirst) => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     for (const host of floatingButtonFirst
       ? [floatingButton, toolbar]
       : [toolbar, floatingButton]) {
@@ -92,9 +92,9 @@ describe("protectSelectAllShadowRoot", () => {
     expect(range.intersectsNode(floatingButton.shadowHost)).toBe(false)
   })
 
-  it("selects only the Read Frog UI under the pointer, whichever listener runs last", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("selects only the Read Yuri UI under the pointer, whichever listener runs last", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     hover(toolbar)
@@ -107,14 +107,14 @@ describe("protectSelectAllShadowRoot", () => {
     expect(addRange).toHaveBeenCalledTimes(1)
     const range = addRange.mock.calls[0]![0]
     expect(range.startContainer).toBe(toolbar.wrapper)
-    expect(range.toString()).toBe("read-frog-selection text")
+    expect(range.toString()).toBe("read-yuri-selection text")
   })
 
   // Firefox counts the pointer over the side panel's frame as over the frame's host.
   it("selects the page without the side panel in it while the pointer is over the panel", () => {
-    const toolbar = createHost("read-frog-selection")
+    const toolbar = createHost("read-yuri-selection")
     protect(toolbar)
-    const panel = createHost("read-frog-side-panel")
+    const panel = createHost("read-yuri-side-panel")
     panel.shadowHost.setAttribute(PROTECTED_HOST_ATTRIBUTE, PROTECTED_FRAME_HOST)
     hover(panel)
 
@@ -128,9 +128,9 @@ describe("protectSelectAllShadowRoot", () => {
   })
 
   // Opening the translation card puts the focus on one of its buttons.
-  it("selects the page without any Read Frog UI while a button in it has the focus", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("selects the page without any Read Yuri UI while a button in it has the focus", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     toolbar.button.focus()
@@ -154,8 +154,8 @@ describe("protectSelectAllShadowRoot", () => {
     document.body.classList.add("simpread-hidden")
     const reader = document.createElement("sr-read")
     reader.textContent = "Reader text"
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     document.documentElement.append(reader, toolbar.shadowHost, floatingButton.shadowHost)
     protect(toolbar)
     protect(floatingButton)
@@ -172,9 +172,9 @@ describe("protectSelectAllShadowRoot", () => {
   })
 
   // jsdom keeps only the first range of a selection, as Chrome does.
-  it("selects page content added after the Read Frog UI (#2563)", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("selects page content added after the Read Yuri UI (#2563)", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     const banner = document.createElement("div")
@@ -200,9 +200,9 @@ describe("protectSelectAllShadowRoot", () => {
   })
 
   // moveBefore keeps a focused button in the card focused; a plain move drops the focus.
-  it("moves the Read Frog UI with moveBefore when the browser has it", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("moves the Read Yuri UI with moveBefore when the browser has it", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     const loginPrompt = document.createElement("div")
@@ -233,10 +233,10 @@ describe("protectSelectAllShadowRoot", () => {
     document.body.classList.add("simpread-hidden")
     const reader = document.createElement("sr-read")
     reader.textContent = "Reader text"
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     const space = document.createElement("style")
-    const panel = createHost("read-frog-side-panel")
+    const panel = createHost("read-yuri-side-panel")
     panel.shadowHost.setAttribute(PROTECTED_HOST_ATTRIBUTE, PROTECTED_FRAME_HOST)
     document.documentElement.append(
       reader,
@@ -287,9 +287,9 @@ describe("protectSelectAllShadowRoot", () => {
     expect(window.getSelection()!.getRangeAt(0).intersectsNode(reader)).toBe(true)
   })
 
-  it("leaves the Read Frog UI in place when nothing follows it", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("leaves the Read Yuri UI in place when nothing follows it", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     const observer = new MutationObserver(() => {})
@@ -301,9 +301,9 @@ describe("protectSelectAllShadowRoot", () => {
     observer.disconnect()
   })
 
-  it("leaves Ctrl+A to a text field in Read Frog UI", () => {
-    const toolbar = createHost("read-frog-selection")
-    const floatingButton = createHost("read-frog")
+  it("leaves Ctrl+A to a text field in Read Yuri UI", () => {
+    const toolbar = createHost("read-yuri-selection")
+    const floatingButton = createHost("read-yuri")
     protect(toolbar)
     protect(floatingButton)
     toolbar.input.focus()
@@ -312,7 +312,7 @@ describe("protectSelectAllShadowRoot", () => {
   })
 
   it("leaves Ctrl+A to a text field on the page", () => {
-    const toolbar = createHost("read-frog-selection")
+    const toolbar = createHost("read-yuri-selection")
     protect(toolbar)
     hover(toolbar)
     const input = document.createElement("input")

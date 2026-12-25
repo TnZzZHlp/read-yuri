@@ -9,7 +9,6 @@ import type {
 } from "ai"
 import type { ChatModel } from "./model"
 import type { ChatToolEntry } from "./tools"
-import type { FeatureProviderAnalytics } from "@/types/analytics"
 import type { StepRun } from "@/utils/chat/endings"
 import type { ChatStepImage } from "@/utils/chat/images"
 import type { ProjectionOptions } from "@/utils/chat/projection"
@@ -37,11 +36,7 @@ import {
   streamText,
   toUIMessageStream,
 } from "ai"
-import { browser } from "#imports"
-import { ANALYTICS_FEATURE } from "@/types/analytics"
-import { buildFeatureUsedEventProperties } from "@/utils/analytics"
 import { classifyFailureReason } from "@/utils/analytics-failure-reason"
-import { UNKNOWN_FEATURE_PROVIDER } from "@/utils/analytics-provider"
 import {
   measureContext,
   roomLeft,
@@ -95,19 +90,15 @@ import { chatSystemPrompt } from "@/utils/chat/system-prompt"
 import { dropSurplusClosers } from "@/utils/chat/tool-input"
 import { admitToolOutputs } from "@/utils/chat/tool-output"
 import { getRandomUUID } from "@/utils/crypto-polyfill"
-import { upgradeAction } from "@/utils/error-action"
 import { extractAISDKErrorMessage } from "@/utils/error/extract-message"
 import { getLocalDayKey, recordFeatureActiveDay } from "@/utils/feature-active-days"
-import { getBuiltInAiRequestId } from "@/utils/hosted-ai/request-id"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
 import { truncateText } from "@/utils/truncate-text"
-import { captureFeatureUsedEventInBackground } from "../analytics"
 import { BackgroundStreamError } from "../background-stream"
 import { refreshChatBadge } from "./badge"
 import { previewCall } from "./call-preview"
 import { resolveChatModel } from "./model"
-import { createNotebookTools, listNotebookTools } from "./notebook-tools"
 import { createPageTools } from "./page-tools"
 import { readToolPermissionChoices } from "./tool-permissions"
 import { toToolSet } from "./tools"
@@ -147,16 +138,9 @@ export interface ChatTurn {
 /** Thrown for a turn that took every step one may: it has no error of its own. */
 class ChatTooManyStepsError extends Error {}
 
-/** What the user can do about a failure: what the error names, or the way past a plan's wall. */
 function failureAction(error: unknown): ErrorAction | undefined {
   if (!(error instanceof BackgroundStreamError)) return undefined
-  if (error.action) return error.action
-  // The model menu grays out a model the plan does not include, but a turn can
-  // still be set on one: a plan that ended, a model the server moved up a tier.
-  // The server's refusal names no way past the wall, so it gets one here.
-  return error.code === "HOSTED_AI_TIER_RESTRICTED"
-    ? upgradeAction("extension_upgrade", ANALYTICS_FEATURE.CHAT)
-    : undefined
+  return error.action
 }
 
 function failureMessage(error: unknown): string {
@@ -169,13 +153,11 @@ function failureMessage(error: unknown): string {
 
 /** `imagesSent`: the step that failed sent its model images. */
 function toErrorPayload(error: unknown, imagesSent = false): ChatErrorPayload {
-  const builtInAiRequestId = getBuiltInAiRequestId(error)
   const action = failureAction(error)
   return {
     message: failureMessage(error),
     ...(action && { action }),
     reason: classifyFailureReason(error),
-    ...(builtInAiRequestId && { builtInAiRequestId }),
     ...(imagesSent && isImageRefusal(error) && { imagesRefused: true }),
   }
 }
@@ -536,38 +518,15 @@ export async function startChatTurn(
   const question = earlier.findLast((message) => message.role === "user")
   const tabId = question?.metadata?.tabId ?? null
 
-  const startedAt = Date.now()
-  let provider: FeatureProviderAnalytics = UNKNOWN_FEATURE_PROVIDER
   /**
-   * Whether the model was called at all, and the steps that finished with the
-   * tool calls in them: one that was stopped or cut off is kept, not counted.
+   * Whether the model was called at all, and the steps that finished.
    */
   let modelCalled = false
   let stepCount = 0
-  let toolCallCount = 0
 
-  /** One `feature_used` event a turn, as every other feature sends one a run. */
   const reportTurn = async (turn: ChatTurnState) => {
     const failure = turn.status === "failed" ? turn.error : null
-    try {
-      const tab = tabId === null ? undefined : await browser.tabs.get(tabId).catch(() => undefined)
-      if (!failure) void recordFeatureActiveDay()
-      await captureFeatureUsedEventInBackground(
-        buildFeatureUsedEventProperties({
-          feature: "chat",
-          surface: "side_panel",
-          startedAt,
-          ...provider,
-          outcome: failure ? "failure" : "success",
-          ...(failure?.reason && { failure_reason: failure.reason }),
-          step_count: stepCount,
-          tool_call_count: toolCallCount,
-        }),
-        tab,
-      )
-    } catch (error) {
-      log.warn("Could not report the turn", { error })
-    }
+    if (!failure) void recordFeatureActiveDay()
   }
 
   async function answerTurn(emit: (chunk: ChatUIMessageChunk) => void): Promise<void> {
@@ -609,7 +568,6 @@ export async function startChatTurn(
       await fail("error", error)
       return
     }
-    provider = chatModel.provider
     update({ model: chatModel.name })
     emit({ type: "message-metadata", messageMetadata: { model: chatModel.name } })
 
@@ -628,21 +586,15 @@ export async function startChatTurn(
     }
 
     const page = pageOf(question)
-    const [notebookTools, choices] = await Promise.all([
-      listNotebookTools(signal),
-      readToolPermissionChoices(),
-    ])
-    // Stopped before the turn had its tools.
+    const choices = await readToolPermissionChoices()
     if (signal.aborted) {
       await end({ status: "stopped" })
       return
     }
 
-    // The model is not told of a tool the user keeps from it, and a call of
-    // one the user is asked about waits for them (`toolPermission`).
     const given = (entry: ChatToolEntry) =>
       toolPermission(entry.name, entry.effect, choices) !== "off"
-    const notebookEntries = createNotebookTools(notebookTools ?? [], { page })
+    const notebookEntries: ChatToolEntry[] = []
     const entries = [
       ...createPageTools({
         tabId,
@@ -664,7 +616,7 @@ export async function startChatTurn(
     const tools = toToolSet(entries, (output, readOnly) => admit(output, readOnly))
     const toolSpecs = await describeTools(tools)
     const system = chatSystemPrompt(Object.keys(tools), {
-      notebooksUnreachable: notebookTools === null,
+      notebooksUnreachable: false,
       notebookTools: notebookEntries.map((entry) => entry.name),
       readsImages: chatModel.imageInput,
     })
@@ -1094,7 +1046,6 @@ export async function startChatTurn(
 
       recovered = false
       stepCount += 1
-      toolCallCount += ending.parts.filter(isToolUIPart).length
       if (step.scale !== null) {
         scale = step.scale
         update({ tokenScale: { model: chatModel.key, scale } })

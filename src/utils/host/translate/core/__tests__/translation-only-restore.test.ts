@@ -629,7 +629,7 @@ describe("the page's own text in a copy of it (restoreSourceInCopy)", () => {
     const createWrapper = (translation: string, originals: ChildNode[]) => {
       const wrapper = document.createElement("span")
       wrapper.className = CONTENT_WRAPPER_CLASS
-      wrapper.setAttribute("data-read-frog-translation-mode", "translationOnly")
+      wrapper.setAttribute("data-read-yuri-translation-mode", "translationOnly")
       wrapper.textContent = translation
       registerTranslationOnlyOriginals(wrapper, originals)
       return wrapper
@@ -709,7 +709,7 @@ describe("the page's own text in a copy of it (restoreSourceInCopy)", () => {
     const p = document.createElement("p")
     const wrapper = document.createElement("span")
     wrapper.className = CONTENT_WRAPPER_CLASS
-    wrapper.setAttribute("data-read-frog-translation-mode", "translationOnly")
+    wrapper.setAttribute("data-read-yuri-translation-mode", "translationOnly")
     wrapper.textContent = "别处的译文"
     p.append(wrapper, document.createTextNode(" and what follows it"))
     document.body.append(p)

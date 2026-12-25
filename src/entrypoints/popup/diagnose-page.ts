@@ -9,7 +9,7 @@ import { popupHost } from "./host"
 const log = createLogger("popup/diagnose-page")
 
 /**
- * Whether Read Frog would run in the tab once the page loads again: the user has not turned
+ * Whether Read Yuri would run in the tab once the page loads again: the user has not turned
  * it off for the site, and the browser lets the extension into the page, which it does not
  * for its own pages, the extension store and sites the user or a policy keeps extensions off.
  */
@@ -33,8 +33,8 @@ async function refreshTab(tabId: number): Promise<void> {
 /**
  * Opens the page diagnosis on the page itself, then gets out of its way.
  *
- * Nothing on the page answering does not always mean Read Frog can't run there. A tab that was
- * open when the extension updated, or before it was installed, keeps no Read Frog of its own
+ * Nothing on the page answering does not always mean Read Yuri can't run there. A tab that was
+ * open when the extension updated, or before it was installed, keeps no Read Yuri of its own
  * until it loads again: Chrome and Edge do not put an extension's scripts back into open tabs.
  * There a refresh is the way out, so the popup offers one.
  */

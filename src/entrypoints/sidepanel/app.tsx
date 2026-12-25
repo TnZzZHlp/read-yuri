@@ -6,11 +6,9 @@ import type { SidePanelShortcutId } from "@/utils/constants/side-panel-shortcuts
 import { HotkeyManager } from "@tanstack/hotkeys"
 import { useAtomValue } from "jotai"
 import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react"
-import { useReviewDue } from "@/hooks/use-review-due-count"
 import { trackSidePanelEvent } from "@/utils/analytics"
 import { configAtom } from "@/utils/atoms/config"
 import { getSidePanelShortcuts } from "@/utils/constants/side-panel-shortcuts"
-import { i18n } from "@/utils/i18n"
 import { isShortcutEmpty, isValidShortcut } from "@/utils/shortcut"
 import { cn } from "@/utils/styles/utils"
 import { ChatTool } from "./chat/chat-tool"
@@ -18,7 +16,6 @@ import { NarrowNotice } from "./components/narrow-notice"
 import { SidePanelRail } from "./components/rail"
 import { usePanelHost } from "./host/context"
 import { usePanelReady, usePanelSide, usePanelTarget, useRequestedTool } from "./host/hooks"
-import { REVIEW_REFETCH_INTERVAL_MS, ReviewTool } from "./review/review-tool"
 import { PanelSelection } from "./selection/panel-selection"
 import { DEFAULT_SIDE_PANEL_TOOL_ID, getSidePanelTools, SIDE_PANEL_TOOLS } from "./tools"
 import { TranslateTool } from "./translate/translate-tool"
@@ -84,33 +81,13 @@ export function SidePanelApp() {
     tools.find((tool) => tool.id === toolId) ?? tools[0] ?? SIDE_PANEL_TOOLS[0]
   const hasTranslate = tools.some((tool) => tool.id === "translate")
   const target = usePanelTarget()
-  // Review's cards due, for its badge on the rail. Signed out, loading or when the first load
-  // fails, there is none; a refresh that fails keeps the last count.
-  const due = useReviewDue({ refetchInterval: REVIEW_REFETCH_INTERVAL_MS })
-  const dueBadge =
-    due.status === "ready" && due.count > 0
-      ? {
-          count: due.count,
-          label: i18n.t(
-            due.count === 1
-              ? "sidePanel.chat.reviewSummary.dueOne"
-              : "sidePanel.chat.reviewSummary.dueOther",
-            [due.count],
-          ),
-        }
-      : undefined
 
   const openTool = (id: SidePanelToolId, via: SidePanelToolOpenVia) => {
-    // The tool shown, or one simple mode took off the rail (its shortcut still asks for it).
     if (id === activeTool.id || !tools.some((tool) => tool.id === id)) return
     setToolId(id)
     void trackSidePanelEvent({
       event: "side_panel_tool_opened",
-      properties: {
-        tool: id,
-        via,
-        ...(id === "review" && due.status === "ready" ? { due_count: due.count } : {}),
-      },
+      properties: { tool: id, via },
     })
   }
   useRequestedTool(target, (request) => openTool(request.tool, request.via))
@@ -145,14 +122,12 @@ export function SidePanelApp() {
             shown={!narrow && hasTranslate && activeTool.id === "translate"}
           />
           <ChatTool target={target} shown={!narrow && activeTool.id === "chat"} />
-          {!narrow && activeTool.id === "review" && <ReviewTool />}
         </main>
         <SidePanelRail
           tools={tools}
           activeToolId={activeTool.id}
           onToolChange={(id) => openTool(id, "rail")}
           side={side}
-          badges={dueBadge ? { review: dueBadge } : undefined}
           onClose={close}
         />
       </div>

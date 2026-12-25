@@ -474,8 +474,8 @@ export function SelectionToolbar() {
 
         const selectionSnapshot = readSelectionSnapshot(selection)
 
-        // https://github.com/mengxi-ream/read-frog/issues/547
-        // https://github.com/mengxi-ream/read-frog/pull/790
+        // https://github.com/TnZzZHlp/read-yuri/issues/547
+        // https://github.com/TnZzZHlp/read-yuri/pull/790
         if (
           !isInputOrTextarea &&
           interactiveTarget &&
@@ -591,7 +591,7 @@ export function SelectionToolbar() {
       // then: reading each one would walk a long selection on every change.
       // `type` can't decide it either: Firefox reports "Caret" for text
       // selected in a text control or a shadow root.
-      // https://github.com/mengxi-ream/read-frog/issues/2385
+      // https://github.com/TnZzZHlp/read-yuri/issues/2385
       if (
         !selection ||
         (normalizeSelectedText(selection.toString()) === "" && !readSelectionSnapshot(selection))
@@ -629,11 +629,11 @@ export function SelectionToolbar() {
     document.addEventListener("mousedown", handleMouseDownCapture, { capture: true })
     document.addEventListener("selectionchange", handleSelectionChange)
     window.addEventListener(DEFERRED_SELECTION_OPEN_EVENT, handleDeferredSelection)
-    window.__READ_FROG_SELECTION_TOOLBAR_READY__ = true
+    window.__READ_YURI_SELECTION_TOOLBAR_READY__ = true
     window.dispatchEvent(new CustomEvent(SELECTION_TOOLBAR_READY_EVENT))
 
     return () => {
-      window.__READ_FROG_SELECTION_TOOLBAR_READY__ = false
+      window.__READ_YURI_SELECTION_TOOLBAR_READY__ = false
       window.removeEventListener(DEFERRED_SELECTION_OPEN_EVENT, handleDeferredSelection)
       document.removeEventListener("mouseup", handleMouseUp)
       document.removeEventListener("mousedown", handleMouseDown)

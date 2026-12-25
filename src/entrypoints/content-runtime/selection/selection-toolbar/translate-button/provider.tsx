@@ -19,10 +19,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { isSaveToNotebaseDialogOpenAtom } from "@/components/custom-action/save-to-notebase-dialog-atom"
 import { TranslateIcon } from "@/components/icons/translate-icon"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
-import { useHostedAiProviderOptions } from "@/components/llm-providers/use-hosted-ai-provider-options"
 import { NoteSuggestionCard } from "@/components/note-suggestion/note-suggestion-card"
 import { useNoteSuggestion } from "@/components/note-suggestion/use-note-suggestion"
 import { ReadAloudSourceContext } from "@/components/read-aloud-language/use-read-aloud-selection"
@@ -34,7 +31,6 @@ import {
   createSelectionToolbarRuntimeError,
   isAbortError,
 } from "@/components/ui/selection-popover/inline-error"
-import { ReviewDueTab } from "@/components/ui/selection-popover/review-due-tab"
 import { SelectionToolbarErrorAlert } from "@/components/ui/selection-popover/selection-toolbar-error-alert"
 import {
   SelectionToolbarFooterContent,
@@ -101,8 +97,7 @@ function TranslateProviderSelect({
   providers,
   ...props
 }: ComponentProps<typeof SelectionToolbarProviderSelect>) {
-  const translateProviders = useHostedAiProviderOptions("selectionTranslation", providers)
-  return <SelectionToolbarProviderSelect providers={translateProviders} {...props} />
+  return <SelectionToolbarProviderSelect providers={providers} {...props} />
 }
 
 interface SelectionTranslationContextValue {
@@ -176,24 +171,12 @@ export function SelectionTranslationProvider({ children }: { children: ReactNode
     [activeSession, selectionText],
   )
   const titleText = getPageSourceTitle(cardPage.page) || null
-  // This provider mounts on every page and in every frame, so status is asked
-  // for only once the popover opens. Closed, the stored list is enough: it only
-  // names the models, and a model resolves without it.
-  const { models: builtInAiModels } = useBuiltInAiModels({ enabled: isOpen })
-  const selectedTranslateProviderId = selectionToolbar.features.translate.providerId
   const translateProviders = useMemo(
-    () =>
-      getSelectableProvidersForCapability(
-        "selectionTranslation",
-        providersConfig,
-        builtInAiModels,
-        [selectedTranslateProviderId],
-      ),
-    [providersConfig, builtInAiModels, selectedTranslateProviderId],
+    () => getSelectableProvidersForCapability("selectionTranslation", providersConfig),
+    [providersConfig],
   )
   const translateRequestKey = useMemo(() => JSON.stringify(translateRequest), [translateRequest])
   const followUpOn = useSelectionFollowUpOn()
-  const isSaveToNotebaseDialogOpen = useAtomValue(isSaveToNotebaseDialogOpenAtom)
   const {
     suggestion: noteSuggestion,
     maybeFire: maybeFireNoteSuggestion,
@@ -356,7 +339,7 @@ export function SelectionTranslationProvider({ children }: { children: ReactNode
       try {
         // Hosted and LLM providers stream, thinking first; a pure translate
         // provider answers in one go.
-        const streams = provider.kind === "system" || isLLMProviderConfig(provider.config)
+        const streams = isLLMProviderConfig(provider.config)
         setThinking(streams ? { status: "thinking", text: "" } : null)
 
         const result = await translateSelection({
@@ -433,8 +416,8 @@ export function SelectionTranslationProvider({ children }: { children: ReactNode
     if (
       preparedText !== "" &&
       suggestionProvider &&
-      (suggestionProvider.kind === "system" ||
-        (suggestionProvider.config.enabled && isLLMProviderConfig(suggestionProvider.config)))
+      suggestionProvider.config.enabled &&
+      isLLMProviderConfig(suggestionProvider.config)
     ) {
       fireNoteSuggestion(preparedText, suggestionProvider)
     }
@@ -646,7 +629,6 @@ export function SelectionTranslationProvider({ children }: { children: ReactNode
         onAnchorChange={setAnchor}
         actionsRef={popoverActionsRef}
         onReuseRequest={handleReuseRequest}
-        disablePointerDismissal={isSaveToNotebaseDialogOpen}
       >
         {children}
         <SelectionPopover.Content
@@ -689,7 +671,6 @@ export function SelectionTranslationProvider({ children }: { children: ReactNode
               )}
             <SelectionToolbarErrorAlert error={error} className="-mt-3" />
           </SelectionPopover.Body>
-          <ReviewDueTab source="extension_selection_translation" />
           <SelectionToolbarFooterContent
             start={
               <TranslateProviderSelect

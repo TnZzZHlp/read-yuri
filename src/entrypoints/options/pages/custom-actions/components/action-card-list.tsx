@@ -4,17 +4,14 @@ import { IconPlus } from "@tabler/icons-react"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useMemo, useState } from "react"
 import { useLocation } from "react-router"
-import { ConfigSyncLockedBadge } from "@/components/config-sync/locked-badge"
 import { requestEditorNavigationAtom } from "@/components/form/autosave-navigation"
 import { Icon } from "@/components/icon"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
 import { SortableList } from "@/components/sortable-list"
 import { Badge } from "@/components/ui/base-ui/badge"
 import { Button } from "@/components/ui/base-ui/button"
 import { Dialog, DialogTrigger } from "@/components/ui/base-ui/dialog"
 import { isCustomActionConsistent } from "@/types/config/selection-toolbar"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
-import { configSyncLockedAtom, isLockedAction } from "@/utils/config-sync/locked"
 import {
   BUILT_IN_DICTIONARY_ACTION_ID,
   BUILT_IN_IMPROVE_WRITING_ACTION_ID,
@@ -26,10 +23,7 @@ import { i18n } from "@/utils/i18n"
 import { createLayoutSampleData } from "@/utils/layout-host/sample"
 import { getUniqueName } from "@/utils/name"
 import { CUSTOM_ACTION_ADD_QUERY_PARAM } from "@/utils/navigation"
-import {
-  DEFAULT_BUILT_IN_AI_PROVIDER_ID,
-  getSelectableProvidersForCapability,
-} from "@/utils/providers/provider-registry"
+import { getSelectableProvidersForCapability } from "@/utils/providers/provider-registry"
 import { setSelectionToolbarCustomActions } from "@/utils/selection-toolbar-items"
 import { EntityListItem } from "../../../components/entity-list-item"
 import { EntityListRail } from "../../../components/entity-list-rail"
@@ -54,18 +48,11 @@ export function CustomActionCardList() {
   const customActions = selectionToolbarConfig.customActions
   const builtInActions = getBuiltInActions(selectionToolbarConfig)
 
-  const { models: builtInAiModels } = useBuiltInAiModels()
   const customActionProviders = useMemo(
-    () => getSelectableProvidersForCapability("customAction", providersConfig, builtInAiModels),
-    [providersConfig, builtInAiModels],
+    () => getSelectableProvidersForCapability("customAction", providersConfig),
+    [providersConfig],
   )
-  // A new action starts on the model new installs start on, not on whichever
-  // model the server happens to list first.
-  const newActionProviderId = customActionProviders.some(
-    (provider) => provider.id === DEFAULT_BUILT_IN_AI_PROVIDER_ID,
-  )
-    ? DEFAULT_BUILT_IN_AI_PROVIDER_ID
-    : customActionProviders[0]?.id
+  const newActionProviderId = customActionProviders[0]?.id
 
   const handleTemplateSelect = (template: CustomActionTemplate) => {
     if (newActionProviderId === undefined) return
@@ -153,7 +140,6 @@ export function CustomActionCardList() {
 function BuiltInActionCard({ action }: { action: SelectionToolbarCustomAction }) {
   const setSelectionToolbarConfig = useSetAtom(configFieldsAtomMap.selectionToolbar)
   const [selectedCustomActionId, setSelectedCustomActionId] = useAtom(selectedCustomActionIdAtom)
-  const locked = isLockedAction(useAtomValue(configSyncLockedAtom), action.id)
 
   return (
     <EntityListItem.Root
@@ -172,7 +158,6 @@ function BuiltInActionCard({ action }: { action: SelectionToolbarCustomAction })
         {action.id === BUILT_IN_IMPROVE_WRITING_ACTION_ID && (
           <RecentChangeBadge kind="new" date="2026-09-27" />
         )}
-        {locked && <ConfigSyncLockedBadge />}
       </EntityListItem.Badges>
       <EntityListItem.Content>
         <EntityListItem.Identity>
@@ -181,7 +166,6 @@ function BuiltInActionCard({ action }: { action: SelectionToolbarCustomAction })
         </EntityListItem.Identity>
         <EntityListItem.Toggle
           aria-label={action.name}
-          disabled={locked}
           checked={action.enabled !== false}
           onCheckedChange={(enabled) => {
             void setSelectionToolbarConfig((current) =>
@@ -214,7 +198,6 @@ function ActionNeedsFixBadge({ action }: { action: SelectionToolbarCustomAction 
 function CustomActionCard({ action }: { action: SelectionToolbarCustomAction }) {
   const setSelectionToolbarConfig = useSetAtom(configFieldsAtomMap.selectionToolbar)
   const [selectedCustomActionId, setSelectedCustomActionId] = useAtom(selectedCustomActionIdAtom)
-  const locked = isLockedAction(useAtomValue(configSyncLockedAtom), action.id)
 
   return (
     <EntityListItem.Root
@@ -223,7 +206,7 @@ function CustomActionCard({ action }: { action: SelectionToolbarCustomAction }) 
       onClick={() => setSelectedCustomActionId(action.id)}
     >
       <EntityListItem.Badges>
-        {locked ? <ConfigSyncLockedBadge /> : <ActionNeedsFixBadge action={action} />}
+        <ActionNeedsFixBadge action={action} />
       </EntityListItem.Badges>
       <EntityListItem.Content>
         <EntityListItem.Identity>
@@ -234,7 +217,6 @@ function CustomActionCard({ action }: { action: SelectionToolbarCustomAction }) 
         </EntityListItem.Identity>
         <EntityListItem.Toggle
           aria-label={action.name}
-          disabled={locked}
           checked={action.enabled !== false}
           onCheckedChange={(enabled) => {
             void setSelectionToolbarConfig((current) =>

@@ -6,9 +6,8 @@ import type { Config } from "@/types/config/config"
 import type { TranslationTextFormat } from "@/types/config/translate"
 import type { WebPagePromptContext } from "@/types/content"
 import type { MatchedTerm } from "@/utils/glossary/types"
-import type { HostedAiReasoning } from "@/utils/hosted-ai/types"
 import type { PromptableProviderRef, SerializableProviderRef } from "@/utils/providers/provider-ref"
-import type { ResolvedProviderRef, SystemProviderRef } from "@/utils/providers/provider-registry"
+import type { ResolvedProviderRef } from "@/utils/providers/provider-registry"
 import { isSameLanguage, LANGUAGE_ENGLISH_NAMES } from "@read-frog/definitions"
 import { isAPIProviderConfig, isLLMProviderConfig } from "@read-frog/providers"
 import { toastManager } from "@/components/ui/base-ui/toast"
@@ -17,7 +16,6 @@ import { isNoTranslationSentinel } from "@/utils/constants/prompt"
 import { detectLanguage } from "@/utils/content/language"
 import { resolveGlossaryTerms } from "@/utils/glossary/active-matcher"
 import { trackGlossaryUsed } from "@/utils/glossary/analytics"
-import { readHostedAiReasoningChoice } from "@/utils/hosted-ai/models"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
 import { getTranslatePrompt } from "@/utils/prompts/translate"
@@ -31,11 +29,7 @@ import { Sha256Hex } from "../../hash"
 import { sendMessage } from "../../message"
 import { getInMemoryTranslation, storeInMemoryTranslation } from "./in-memory-translation-cache"
 import { prepareTranslationText } from "./text-preparation"
-import {
-  getPageTranslationSessionId,
-  getPageTranslationSessionProviderRef,
-  setPageTranslationSessionProviderRef,
-} from "./translation-session"
+import { getPageTranslationSessionId } from "./translation-session"
 
 const log = createLogger("host/translate/translate-text")
 
@@ -182,47 +176,6 @@ async function buildWebPageHashComponents(
  * on one status snapshot: no per-paragraph status fetches, and a mid-session
  * status blip cannot fail in-flight paragraphs.
  */
-function getSessionProviderRefFor(
-  provider: SystemProviderRef,
-  reasoningChoice: HostedAiReasoning | undefined,
-): SerializableProviderRef | null {
-  const session = getPageTranslationSessionProviderRef()
-  if (!session) {
-    return null
-  }
-  const { providerRef } = session
-  // The provider id names the model, so a switch to another model misses. So
-  // does another reasoning level: it is a user setting, not status.
-  if (
-    providerRef.kind !== "system" ||
-    providerRef.providerId !== provider.id ||
-    session.reasoningChoice !== reasoningChoice
-  ) {
-    return null
-  }
-  return providerRef
-}
-
-const pendingSystemSerializes = new Map<string, Promise<SerializableProviderRef>>()
-/**
- * Most recently requested system-provider key. Stale stragglers — paragraphs
- * that captured the previous provider from config before a mid-session switch
- * and resolve late — must not adopt their ref back over the snapshot the
- * newer paragraphs converged on, which would evict it and force refetch
- * ping-pong.
- */
-let lastRequestedSystemKey: string | null = null
-
-/**
- * Resolve the transport ref for the requested provider. Snapshot misses do
- * happen off the happy path — a mid-session switch of model or reasoning
- * level, node translation without an active session — and each translation
- * unit resolves independently, so without coalescing a dense batch would fan
- * out one hosted-status fetch per paragraph. Concurrent misses for the same system
- * provider share one serialization (per-key, so interleaved keys cannot evict
- * each other's in-flight fetch), and an active session adopts the result so
- * later paragraphs skip the network entirely.
- */
 export async function resolvePageProviderRef(
   provider: ResolvedProviderRef<LLMProviderConfig>,
   sessionId: string | undefined,
@@ -235,60 +188,10 @@ export async function resolvePageProviderRef(
 ): Promise<SerializableProviderRef>
 export async function resolvePageProviderRef(
   provider: ResolvedProviderRef<TranslateProviderConfig>,
-  sessionId: string | undefined,
+  _sessionId: string | undefined,
   feature: HostedAiTextStreamRoute,
 ): Promise<SerializableProviderRef> {
-  if (provider.kind === "local") {
-    return serializeProviderRef(provider, feature)
-  }
-
-  // Page translation compares the stored reasoning choice with the one its
-  // session snapshot was made from. Read here, before any ref is made below;
-  // see setPageTranslationSessionProviderRef.
-  const reasoningChoice =
-    feature === "pageTranslation"
-      ? await readHostedAiReasoningChoice(provider.model, "pageTranslation")
-      : undefined
-
-  // The feature is part of the key: two features on the same model gate on
-  // different tier statuses, so they must not share an in-flight fetch. The
-  // reasoning choice is too: a ref made for the old level must not be shared
-  // with, or adopted for, a paragraph that read the new one.
-  const key = `${provider.id}:${feature}:${reasoningChoice ?? ""}`
-  lastRequestedSystemKey = key
-
-  // The session snapshot belongs to the page-translation run; other features
-  // must not adopt it, and must not overwrite it below.
-  const sessionRef =
-    feature === "pageTranslation" ? getSessionProviderRefFor(provider, reasoningChoice) : null
-  if (sessionRef) {
-    return sessionRef
-  }
-
-  let promise = pendingSystemSerializes.get(key)
-  if (!promise) {
-    const created = serializeProviderRef(provider, feature)
-    promise = created
-    pendingSystemSerializes.set(key, created)
-    void created
-      .catch(() => undefined)
-      .finally(() => {
-        if (pendingSystemSerializes.get(key) === created) {
-          pendingSystemSerializes.delete(key)
-        }
-      })
-  }
-
-  const providerRef = await promise
-  if (
-    feature === "pageTranslation" &&
-    sessionId !== undefined &&
-    getPageTranslationSessionId() === sessionId &&
-    key === lastRequestedSystemKey
-  ) {
-    setPageTranslationSessionProviderRef(providerRef, reasoningChoice)
-  }
-  return providerRef
+  return serializeProviderRef(provider, feature)
 }
 
 export interface TranslateTextOptions {

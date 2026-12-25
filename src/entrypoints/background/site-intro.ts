@@ -5,7 +5,6 @@ import { storage } from "#imports"
 import { SITE_INTRO_ACTIONS } from "@/types/analytics"
 import { onMessage } from "@/utils/message"
 import { isSiteIntroId } from "@/utils/site-intro/registry"
-import { captureSiteIntroEventInBackground } from "./analytics"
 
 /** How many times one feature is introduced: once more if the first card was left unopened. */
 export const SITE_INTRO_MAX_SHOWS = 2
@@ -117,7 +116,7 @@ function isSiteIntroAction(value: unknown): value is SiteIntroAction {
 }
 
 export function setupSiteIntroHandlers(): void {
-  onMessage("claimSiteIntro", async ({ data, sender }) => {
+  onMessage("claimSiteIntro", async ({ data }) => {
     // A content script of another version may name an intro this one doesn't have.
     if (!isSiteIntroId(data.introId)) {
       return false
@@ -126,25 +125,14 @@ export function setupSiteIntroHandlers(): void {
     if (showCount === 0) {
       return false
     }
-    void captureSiteIntroEventInBackground(
-      { event: "site_intro_shown", properties: { intro_id: data.introId, show_count: showCount } },
-      sender.tab,
-    )
     return true
   })
 
-  onMessage("reportSiteIntroAction", async ({ data, sender }) => {
+  onMessage("reportSiteIntroAction", async ({ data }) => {
     const { introId, action } = data
     if (!isSiteIntroId(introId) || !isSiteIntroAction(action)) {
       return
     }
-    const showCount = await recordSiteIntroAction(introId, action)
-    const properties = { intro_id: introId, show_count: showCount }
-    await captureSiteIntroEventInBackground(
-      action === "open"
-        ? { event: "site_intro_clicked", properties }
-        : { event: "site_intro_dismissed", properties: { ...properties, method: action } },
-      sender.tab,
-    )
+    await recordSiteIntroAction(introId, action)
   })
 }

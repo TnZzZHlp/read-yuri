@@ -3,7 +3,6 @@ import type { ConfigMeta } from "@/types/config/meta"
 import { isAPIProviderConfig } from "@read-frog/providers"
 import { storage } from "#imports"
 import { BETA_FEATURE_IDS, buildAllBetaFeaturesConfig } from "@/utils/beta-features"
-import { expectConfigWrite, writeChangesNothing } from "@/utils/config-sync/own-writes"
 import { initI18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
 import {
@@ -90,19 +89,14 @@ export async function initializeConfig(): Promise<InitializeConfigResult> {
 
   /** Writes `value` if it changes what is stored, and the meta if it is behind. */
   async function store(value: unknown, changed: boolean) {
-    // A write that leaves the value as stored fires no change, and must not
-    // be announced (`writeChangesNothing`).
-    const writesConfig = changed && !writeChangesNothing(value, storedConfig)
-    if (writesConfig) {
-      // Not a change the user made: cloud sync must not send it as one.
-      expectConfigWrite(value)
+    if (changed) {
       await storage.setItem(`local:${CONFIG_STORAGE_KEY}`, value)
     }
     const isMetaBehind =
       configMeta?.schemaVersion !== currentVersion ||
       configMeta?.lastModifiedAt === undefined ||
       configMeta?.syncedPartsModifiedAt === undefined
-    if (writesConfig || isMetaBehind) {
+    if (changed || isMetaBehind) {
       const lastModifiedAt = configMeta?.lastModifiedAt ?? Date.now()
       await storage.setMeta<ConfigMeta>(`local:${CONFIG_STORAGE_KEY}`, {
         schemaVersion: currentVersion,

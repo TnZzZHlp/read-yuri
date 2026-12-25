@@ -1,7 +1,6 @@
 import type { Config } from "@/types/config/config"
 import { env } from "@/env"
 import { CHATGPT_DIRECTORY_URL, CLAUDE_DIRECTORY_URL } from "@/utils/constants/mcp"
-import { hasNotebaseConnection } from "@/utils/notebase/connection"
 
 /**
  * The features a card on a website can introduce. The rules count them per feature, not
@@ -208,8 +207,6 @@ const SITE_INTRO_ENTRIES: readonly SiteIntroEntry[] = [
       copy: "dictionary",
       href: websiteLink("/docs/notebase/save-from-extension", "dictionary"),
       external: true,
-      // The card is about saving words to a notebase, which they have set up already.
-      isKnown: (config) => hasNotebaseConnection(config.selectionToolbar),
     },
     matches: isDictionarySite,
   },

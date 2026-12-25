@@ -248,7 +248,7 @@ describe("seenWebAddresses", () => {
   /** The addresses on the made-up host that `seen` has. */
   const leaked = (seen: Set<string>) => [...seen].filter((seenKey) => seenKey.includes("evil"))
 
-  it("counts nothing read_page reads on Read Frog's own site, which shows the notes the model wrote", () => {
+  it("counts nothing read_page reads on Read Yuri's own site, which shows the notes the model wrote", () => {
     const fromPage = (url: string): ChatUIMessage[] => [
       {
         id: "u1",

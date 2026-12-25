@@ -1,6 +1,6 @@
 import type { AnnotationRegistry } from "./registry"
 import type { PageHighlight } from "@/utils/chat/types"
-import { sentenceWith } from "@/utils/difficult-words/sentence"
+import { sentenceWith } from "./sentence"
 import { getBlockText } from "./text-offsets"
 
 /**

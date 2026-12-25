@@ -3,7 +3,7 @@ import { formatHotkeyParts } from "@/utils/os"
 import { isShortcutEmpty } from "@/utils/shortcut"
 
 // A toolbar button's tooltip: its name, then its keys as key caps when it has
-// a key. `parts` are the caps already made, for keys that aren't Read Frog's own.
+// a key. `parts` are the caps already made, for keys that aren't Read Yuri's own.
 export function ShortcutTooltipLabel({
   label,
   shortcut,

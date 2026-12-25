@@ -1,4 +1,4 @@
-import type { NoteEditField, NoteEdits, NoteValues } from "@/utils/notebase/note-edit"
+import type { NoteEditField, NoteEdits, NoteValues } from "@/utils/note-edit"
 import { IconPencil } from "@tabler/icons-react"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { Button, buttonVariants } from "@/components/ui/base-ui/button"
@@ -13,7 +13,7 @@ import {
   textEditKeyHandlers,
 } from "@/components/ui/selection-popover/text-edit"
 import { i18n } from "@/utils/i18n"
-import { noteValueToText } from "@/utils/notebase/note-edit"
+import { noteValueToText } from "@/utils/note-edit"
 import { formatHotkeyParts } from "@/utils/os"
 import { cn } from "@/utils/styles/utils"
 

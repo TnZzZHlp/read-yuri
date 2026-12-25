@@ -1,9 +1,6 @@
 import { IconSettings } from "@tabler/icons-react"
 import { useAtom, useAtomValue } from "jotai"
 import { browser } from "#imports"
-import { ProviderOptionContent } from "@/components/llm-providers/provider-selector"
-import { useBuiltInAiModels } from "@/components/llm-providers/use-built-in-ai-models"
-import { useHostedAiProviderOptions } from "@/components/llm-providers/use-hosted-ai-provider-options"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { Button } from "@/components/ui/base-ui/button"
@@ -27,7 +24,7 @@ import {
 import { PROVIDER_ITEMS } from "@/utils/constants/providers"
 import { i18n } from "@/utils/i18n"
 import { createLogger } from "@/utils/logging/logger"
-import { getProviderLogo, isSystemProviderSelectorItem } from "@/utils/providers/provider-display"
+import { getProviderLogo } from "@/utils/providers/provider-display"
 import { getSelectableProvidersForCapability } from "@/utils/providers/provider-registry"
 import { cn } from "@/utils/styles/utils"
 import { isAvailableHubProviderId, selectedProviderIdsAtom } from "../atoms"
@@ -85,18 +82,11 @@ function ProviderSettingsButton() {
 export function AiModelSelect({ className }: { className?: string }) {
   const { theme } = useTheme()
   const [selectedIds, setSelectedIds] = useAtom(selectedProviderIdsAtom)
-  const { models: builtInAiModels } = useBuiltInAiModels()
   const providersConfig = useAtomValue(configFieldsAtomMap.providersConfig)
-  const selectableProviders = getSelectableProvidersForCapability(
-    "customAction",
-    providersConfig,
-    builtInAiModels,
-    selectedIds,
-  ).filter((provider) => isAvailableHubProviderId({ providersConfig }, provider.id))
-  const providerOptions = useHostedAiProviderOptions("customAction", selectableProviders)
-  const builtInProviders = providerOptions.filter(isSystemProviderSelectorItem)
-  const llmProviders = providerOptions.filter((provider) => !isSystemProviderSelectorItem(provider))
-  const modelIds = new Set(providerOptions.map((provider) => provider.id))
+  const llmProviders = getSelectableProvidersForCapability("customAction", providersConfig).filter(
+    (provider) => isAvailableHubProviderId({ providersConfig }, provider.id),
+  )
+  const modelIds = new Set(llmProviders.map((provider) => provider.id))
   const selectedModelIds = selectedIds.filter((id) => modelIds.has(id))
 
   // The translators keep their places; a model added goes last, as in the services picker.
@@ -122,20 +112,6 @@ export function AiModelSelect({ className }: { className?: string }) {
         </SelectValue>
       </SelectTrigger>
       <SelectContent>
-        {builtInProviders.length > 0 && (
-          <SelectGroup>
-            <SelectLabel>{i18n.t("translateService.builtInModels")}</SelectLabel>
-            {builtInProviders.map((provider) => (
-              <SelectItem key={provider.id} value={provider.id} disabled={provider.disabled}>
-                <ProviderOptionContent
-                  provider={provider}
-                  providers={builtInProviders}
-                  theme={theme}
-                />
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        )}
         {llmProviders.length > 0 && (
           <SelectGroup>
             <SelectLabel>{i18n.t("translateService.llmModels")}</SelectLabel>
@@ -162,7 +138,6 @@ export function AiModelSelect({ className }: { className?: string }) {
 export function TranslationServiceSelect({ className }: { className?: string }) {
   const { theme } = useTheme()
   const [selectedIds, setSelectedIds] = useAtom(selectedProviderIdsAtom)
-  const { models: builtInAiModels } = useBuiltInAiModels()
   const providersConfig = useAtomValue(configFieldsAtomMap.providersConfig)
   const translateProviders = getTranslateProvidersConfig(providersConfig)
   const filteredProvidersConfig = filterEnabledProvidersConfig(translateProviders)
@@ -170,14 +145,6 @@ export function TranslationServiceSelect({ className }: { className?: string }) 
   const llmProviders = getLLMProvidersConfig(filteredProvidersConfig)
   const nonAPIProviders = getNonAPIProvidersConfig(filteredProvidersConfig)
   const pureAPIProviders = getPureAPIProvidersConfig(filteredProvidersConfig)
-  const selectableProviders = getSelectableProvidersForCapability(
-    "pageTranslation",
-    providersConfig,
-    builtInAiModels,
-    selectedIds,
-  )
-  const providerOptions = useHostedAiProviderOptions("pageTranslation", selectableProviders)
-  const builtInProviders = providerOptions.filter(isSystemProviderSelectorItem)
 
   return (
     <Select multiple value={selectedIds} onValueChange={setSelectedIds}>
@@ -198,20 +165,6 @@ export function TranslationServiceSelect({ className }: { className?: string }) 
         </SelectValue>
       </SelectTrigger>
       <SelectContent>
-        {builtInProviders.length > 0 && (
-          <SelectGroup>
-            <SelectLabel>{i18n.t("translateService.builtInModels")}</SelectLabel>
-            {builtInProviders.map((provider) => (
-              <SelectItem key={provider.id} value={provider.id} disabled={provider.disabled}>
-                <ProviderOptionContent
-                  provider={provider}
-                  providers={builtInProviders}
-                  theme={theme}
-                />
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        )}
         {(nonAPIProviders.length > 0 || pureAPIProviders.length > 0) && (
           <SelectGroup>
             <SelectLabel>{i18n.t("translateService.normalTranslator")}</SelectLabel>

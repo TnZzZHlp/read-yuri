@@ -26,7 +26,7 @@ declare global {
      * runtime the new version started (Firefox runs an extension's content scripts in the
      * tabs that are open when it starts), which has no record of those translations.
      */
-    __READ_FROG_RESTORE_SOURCE_IN_COPY__?: (live: Node, copy: Node) => void
+    __READ_YURI_RESTORE_SOURCE_IN_COPY__?: (live: Node, copy: Node) => void
   }
 }
 
@@ -86,7 +86,7 @@ function serializeSourceDocument(): string | null {
     .createHTMLDocument()
     .importNode(document.documentElement, true)
   try {
-    window.__READ_FROG_RESTORE_SOURCE_IN_COPY__?.(document.documentElement, copy)
+    window.__READ_YURI_RESTORE_SOURCE_IN_COPY__?.(document.documentElement, copy)
   } catch (error) {
     log.warn("Failed to put the page's own text back in its copy", { error })
   }
